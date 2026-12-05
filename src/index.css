@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* 90년대 후반~2000년대 초반 한국 PC 게임 잡지 아카이브 다크 레트로 토큰 */
+:root {
+  --bg-ground: #0f0e0c;
+  --bg-sheet: #181613;
+  --bg-inset: #211e19;
+  --bg-hover: #28241e;
+  --rule-subtle: #2d2923;
+  --rule-strong: #413a31;
+  --ink-primary: #efe8dc;
+  --ink-secondary: #b4aa99;
+  --ink-muted: #82796b;
+  --accent-crimson: #c94a2f;
+  --accent-crimson-hover: #df5b3f;
+  --accent-amber: #d49b35;
+  --accent-sage: #6f9469;
+  --accent-steel: #6d8fa8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-ground);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(201, 74, 47, 0.06), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(212, 155, 53, 0.05), transparent 40%);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Noto Serif KR', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 잡지 아카이브 종이 지면 카드 */
+.archive-sheet {
+  background-color: var(--bg-sheet);
+  border: 1px solid var(--rule-subtle);
+  box-shadow: 0 1px 0 rgba(255, 248, 235, 0.03) inset, 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+.archive-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--rule-subtle);
+}
+
+/* 미세한 스크롤바 커스터마이징 */
+.archive-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.archive-scroll::-webkit-scrollbar-track {
+  background: #141210;
+}
+
+.archive-scroll::-webkit-scrollbar-thumb {
+  background: #3a342c;
+  border-radius: 3px;
+}
+
+.archive-scroll::-webkit-scrollbar-thumb:hover {
+  background: #534a3f;
+}
+
+/* 클립 시크 슬라이더 */
+input[type='range'].archive-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].archive-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #2e2923;
+}
+
+input[type='range'].archive-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-crimson);
+  border: 2px solid #efe8dc;
+}
+
+input[type='range'].archive-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #2e2923;
+}
+
+input[type='range'].archive-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-crimson);
+  border: 2px solid #efe8dc;
+}
