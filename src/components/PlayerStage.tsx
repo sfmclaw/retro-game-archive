@@ -15,8 +15,8 @@ import type { FlatClipItem, PlayerLifecycle, SceneType, StitchToast } from '../t
 import { buildYouTubeWatchUrl, formatTime } from '../utils/time';
 
 interface PlayerStageProps {
-  iframeRef: React.RefObject<HTMLIFrameElement | null>;
-  initialIframeSrc: string | null;
+  playerContainerRef: React.RefObject<HTMLDivElement | null>;
+  initialVideoId: string | null;
   activeItem: FlatClipItem | null;
   totalFilteredClips: number;
   lifecycle: PlayerLifecycle;
@@ -84,8 +84,8 @@ function getLifecycleLabel(lifecycle: PlayerLifecycle): string {
  * 절대 겹치지 않으며, 모든 컨트롤·해설·알림은 플레이어 바깥(상단 또는 하단)에만 배치합니다.
  */
 export function PlayerStage({
-  iframeRef,
-  initialIframeSrc,
+  playerContainerRef,
+  initialVideoId,
   activeItem,
   totalFilteredClips,
   lifecycle,
@@ -223,17 +223,8 @@ export function PlayerStage({
         className="w-full overflow-hidden rounded-lg border border-[#3a332b] bg-black shadow-lg"
       >
         <div className="aspect-video w-full sm:min-h-[270px] lg:min-w-[480px]">
-          {initialIframeSrc ? (
-            <iframe
-              ref={iframeRef}
-              id="yt-stitch-iframe"
-              title="1996~2003 명작 게임 유튜브 가상 짜깁기 플레이어"
-              src={initialIframeSrc}
-              className="block h-full w-full border-0"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+          {initialVideoId ? (
+            <div ref={playerContainerRef} className="h-full w-full" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-sm text-[#82796b]">
               아카이브 플레이리스트를 불러오는 중입니다...

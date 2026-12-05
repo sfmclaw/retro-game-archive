@@ -27,8 +27,10 @@ class MockPlayer {
   volumeCalls: number[] = [];
   private iframeEl: HTMLIFrameElement;
 
-  constructor(iframeEl: HTMLIFrameElement) {
-    this.iframeEl = iframeEl;
+  constructor(hostEl: HTMLElement) {
+    const iframe = document.createElement('iframe');
+    hostEl.replaceWith(iframe);
+    this.iframeEl = iframe;
   }
 
   loadVideoById(args: { videoId: string; startSeconds?: number; endSeconds?: number }) {
@@ -246,13 +248,8 @@ describe('YouTube 가상 짜깁기(Virtual Stitching) 하이브리드 상태 머
         },
       });
       latestHook = hook;
-      return hook.initialIframeSrc ? (
-        <iframe
-          ref={hook.iframeRef}
-          src={hook.initialIframeSrc}
-          referrerPolicy="strict-origin-when-cross-origin"
-          title="test-iframe"
-        />
+      return hook.initialVideoId ? (
+        <div ref={hook.playerContainerRef} className="h-full w-full" />
       ) : null;
     }
 

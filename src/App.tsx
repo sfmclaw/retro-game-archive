@@ -299,8 +299,8 @@ export function App() {
         {/* 메인 2단 구성: 좌측 상영 극장 + 우측 구간 목차/플레이리스트 편집기 */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(520px,1.58fr)_minmax(340px,1fr)] lg:items-start">
           <PlayerStage
-            iframeRef={stitcher.iframeRef}
-            initialIframeSrc={stitcher.initialIframeSrc}
+            playerContainerRef={stitcher.playerContainerRef}
+            initialVideoId={stitcher.initialVideoId}
             activeItem={activeItem}
             totalFilteredClips={flatClips.length}
             lifecycle={stitcher.lifecycle}

@@ -39,6 +39,9 @@ interface YTGlobal {
   Player: new (
     element: HTMLElement | string,
     options: {
+      width?: string | number;
+      height?: string | number;
+      videoId?: string;
       playerVars?: YTPlayerVars;
       events?: {
         onReady?: (event: YTPlayerEvent) => void;
@@ -136,8 +139,8 @@ interface UseYouTubeStitcherParams {
 }
 
 export interface UseYouTubeStitcherResult {
-  iframeRef: React.RefObject<HTMLIFrameElement | null>;
-  initialIframeSrc: string | null;
+  playerContainerRef: React.RefObject<HTMLDivElement | null>;
+  initialVideoId: string | null;
   lifecycle: PlayerLifecycle;
   hasStartedSession: boolean;
   isPlayerReady: boolean;
@@ -159,6 +162,7 @@ export interface UseYouTubeStitcherResult {
 
 /**
  * YouTube IFrame Player API 기반 하이브리드 가상 짜깁기(Virtual Stitching) 재생 훅.
+ * - iOS Chrome/Safari(WebKit)에서도 onReady 누락 없이 안정적으로 동작하는 컨테이너 마운트 방식
  * - 객체 문법 loadVideoById({ videoId, startSeconds, endSeconds })
  * - PLAYING(1) 상태 전용 200ms 간격 getCurrentTime() 폴링
  * - isTransitioning 전환 잠금 플래그로 ENDED(0) 중복 발화 스킵 버그 차단
@@ -173,24 +177,17 @@ export function useYouTubeStitcher({
   onActiveFlatIndexChange,
   onClipWatched,
 }: UseYouTubeStitcherParams): UseYouTubeStitcherResult {
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const playerContainerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
 
   const firstAvailableVideoId =
     flatClips[Math.min(activeFlatIndex, Math.max(0, flatClips.length - 1))]?.resolvedVideoId ?? null;
 
-  // 최초 1회 확정된 초기 iframe src (이후에는 loadVideoById / seekTo로만 전환하여 iframe 재생성 방지)
-  const [initialIframeSrc, setInitialIframeSrc] = useState<string | null>(() => {
-    if (!firstAvailableVideoId || typeof window === 'undefined') return null;
-    const origin = encodeURIComponent(window.location.origin);
-    return `https://www.youtube.com/embed/${firstAvailableVideoId}?enablejsapi=1&playsinline=1&rel=0&origin=${origin}`;
-  });
+  // 최초 1회 확정된 초기 videoId (이후 전환은 loadVideoById / seekTo로만 처리)
+  const [initialVideoId, setInitialVideoId] = useState<string | null>(() => firstAvailableVideoId);
 
-  if (!initialIframeSrc && firstAvailableVideoId && typeof window !== 'undefined') {
-    const origin = encodeURIComponent(window.location.origin);
-    setInitialIframeSrc(
-      `https://www.youtube.com/embed/${firstAvailableVideoId}?enablejsapi=1&playsinline=1&rel=0&origin=${origin}`,
-    );
+  if (!initialVideoId && firstAvailableVideoId) {
+    setInitialVideoId(firstAvailableVideoId);
   }
 
   const [lifecycle, setLifecycle] = useState<PlayerLifecycle>('loading-api');
@@ -534,20 +531,39 @@ export function useYouTubeStitcher({
     [executeClipPlayback, pushToast, stopPolling],
   );
 
-  // YouTube IFrame Player API 로드 및 기존 <iframe> 바인딩
+  // YouTube IFrame Player API 로드 및 바닐라 자식 노드에 플레이어 생성 (iOS Chrome/Safari onReady 레이스 방지)
   useEffect(() => {
-    if (!initialIframeSrc || !iframeRef.current) return;
+    const container = playerContainerRef.current;
+    if (!initialVideoId || !container) return;
 
     let cancelled = false;
 
+    const enforceIframePolicy = (iframe: HTMLIFrameElement | null | undefined) => {
+      if (!iframe) return;
+      iframe.id = 'yt-stitch-iframe';
+      iframe.title = '1996~2003 명작 게임 유튜브 가상 짜깁기 플레이어';
+      iframe.className = 'block h-full w-full border-0';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute(
+        'allow',
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+      );
+      iframe.setAttribute('allowfullscreen', '');
+    };
+
     loadYouTubeIframeAPI()
       .then((YT) => {
-        if (cancelled || !iframeRef.current) return;
+        if (cancelled) return;
 
-        // 리퍼러 정책 명시 보장
-        iframeRef.current.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        container.innerHTML = '';
+        const mountNode = document.createElement('div');
+        mountNode.id = 'yt-stitch-iframe';
+        container.appendChild(mountNode);
 
-        const player = new YT.Player(iframeRef.current, {
+        const player = new YT.Player(mountNode, {
+          width: '100%',
+          height: '100%',
+          videoId: initialVideoId,
           playerVars: {
             playsinline: 1,
             enablejsapi: 1,
@@ -559,7 +575,7 @@ export function useYouTubeStitcher({
               if (cancelled) return;
               playerRef.current = event.target;
               try {
-                event.target.getIframe()?.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                enforceIframePolicy(event.target.getIframe());
               } catch {
                 // 무시
               }
@@ -649,13 +665,14 @@ export function useYouTubeStitcher({
               setLifecycle('paused');
               pushToast(
                 'warn',
-                '브라우저 자동재생 정책으로 재생이 일시 차단되었습니다. 아래 "소리 켜고 재생" 버튼을 눌러 주세요.',
+                '브라우저 자동재생 정책으로 재생이 일시 차단되었습니다. 아래 "소리 켜고 바로 재생" 버튼을 눌러 주세요.',
               );
             },
           },
         });
 
         playerRef.current = player;
+        enforceIframePolicy(container.querySelector('iframe'));
       })
       .catch(() => {
         if (!cancelled) {
@@ -674,10 +691,11 @@ export function useYouTubeStitcher({
         // 무시
       }
       playerRef.current = null;
+      container.innerHTML = '';
     };
-    // 최초 iframe 마운트 시 1회만 플레이어 인스턴스를 생성합니다.
+    // 최초 videoId 확정 시 1회만 플레이어 인스턴스를 생성합니다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialIframeSrc]);
+  }, [initialVideoId]);
 
   // 재생 시작 전 필터/선택이 바뀐 경우 구간 ref만 조용히 동기화
   useEffect(() => {
@@ -784,8 +802,8 @@ export function useYouTubeStitcher({
     : (currentClipCandidate?.clip.startSeconds ?? currentTime);
 
   return {
-    iframeRef,
-    initialIframeSrc,
+    playerContainerRef,
+    initialVideoId,
     lifecycle,
     hasStartedSession,
     isPlayerReady,
