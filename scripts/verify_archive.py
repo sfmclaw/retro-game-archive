@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""
+1996~2003 명작 PC 게임 스크린샷 아카이브 무결성 검증 스크립트.
+- public/data/archive.json 스키마 및 12편 게임 필수 필드 검증
+- 모든 로컬 WebP 스크린샷 파일 존재, 손상 여부, 최소 해상도(>=320x220) 검증
+- 금지된 YouTube API 통계 필드(viewCount, likeCount 등) 미포함 검증
+"""
+import json
+import os
+import sys
+from PIL import Image
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARCHIVE_JSON = os.path.join(REPO_ROOT, "public", "data", "archive.json")
+PUBLIC_DIR = os.path.join(REPO_ROOT, "public")
+FORBIDDEN_KEYS = {
+    "viewCount",
+    "likeCount",
+    "dislikeCount",
+    "favoriteCount",
+    "commentCount",
+    "subscriberCount",
+    "statistics",
+}
+VALID_SCENE_TYPES = {"오프닝", "명장면", "보스전", "엔딩"}
+
+
+def check_forbidden(obj, path="root"):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in FORBIDDEN_KEYS:
+                raise ValueError(f"금지된 통계 키 발견: {path}.{k}")
+            check_forbidden(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            check_forbidden(item, f"{path}[{i}]")
+
+
+def verify_image(rel_src: str, label: str) -> int:
+    if not rel_src.startswith("./screenshots/"):
+        raise ValueError(f"{label}: 로컬 ./screenshots/ 경로가 아닙니다: {rel_src}")
+    disk_path = os.path.join(PUBLIC_DIR, rel_src[2:])
+    if not os.path.isfile(disk_path):
+        raise FileNotFoundError(f"{label}: 파일이 존재하지 않습니다: {disk_path}")
+    size = os.path.getsize(disk_path)
+    if size < 4000:
+        raise ValueError(f"{label}: 파일 크기가 비정상적으로 작습니다 ({size} bytes)")
+    with Image.open(disk_path) as im:
+        im.verify()
+    with Image.open(disk_path) as im:
+        w, h = im.size
+        if w < 320 or h < 220:
+            raise ValueError(f"{label}: 해상도가 너무 낮습니다 ({w}x{h})")
+    return size
+
+
+def main():
+    with open(ARCHIVE_JSON, encoding="utf-8") as f:
+        data = json.load(f)
+
+    check_forbidden(data)
+
+    games = data.get("games", [])
+    if len(games) != 12:
+        raise ValueError(f"12편의 게임이 필요하지만 {len(games)}편이 등록되어 있습니다.")
+
+    total_frames = 0
+    total_bytes = 0
+    seen_files = set()
+
+    for g in games:
+        gid = g["gameId"]
+        cover = g["coverImage"]
+        verify_image(cover, f"{gid}.coverImage")
+
+        scenes = g.get("scenes", [])
+        scene_types = {s["sceneType"] for s in scenes}
+        if scene_types != VALID_SCENE_TYPES:
+            raise ValueError(f"{gid}: 4개 막({VALID_SCENE_TYPES})이 모두 필요합니다. 현재: {scene_types}")
+
+        game_frames = 0
+        for sc in scenes:
+            for fr in sc.get("frames", []):
+                size = verify_image(fr["src"], f"{gid}/{sc['sceneId']}/{fr['id']}")
+                if fr["src"] not in seen_files:
+                    seen_files.add(fr["src"])
+                    total_bytes += size
+                game_frames += 1
+                total_frames += 1
+
+        if game_frames < 8:
+            raise ValueError(f"{gid}: 최소 8장 이상의 스크린샷이 필요합니다. 현재 {game_frames}장")
+        print(f"PASS  {gid:22s} ({g['year']}) — {len(scenes)}막 / {game_frames:2d}장 검증 완료")
+
+    print(
+        f"\n[검증 통과] 총 {len(games)}편, {total_frames}장 원작 WebP 스크린샷 무결성 확인 완료 "
+        f"(총 용량 {total_bytes / (1024 * 1024):.2f} MB, 금지 통계 키 0건)"
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"[검증 실패] {exc}", file=sys.stderr)
+        sys.exit(1)

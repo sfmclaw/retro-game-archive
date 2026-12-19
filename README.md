@@ -1,56 +1,32 @@
-# 1996~2003 명작 게임 추억 정주행 아카이브
+# 1996~2003 명작 PC 게임 원작 스크린샷 화보 아카이브
 
-1996~2003년 명작 PC 게임 12편의 원작 그대로의 주요 플레이 장면(오프닝·명장면·보스전·엔딩)을 순차적으로 이어 볼 수 있는 **유튜브 가상 짜깁기(Virtual Stitching) 정적 웹앱**입니다.
+유튜브 영상 임베드·버퍼링·모바일 자동재생 제약 없이, 1996~2003년 명작 PC 게임 12편의 **원작 오리지널 스크린샷 131장**과 90년대 PC 게임 잡지 스타일의 추억 해설·작품 도시에를 아이폰 크롬과 데스크톱 어디서나 쾌적하게 정주행할 수 있는 정적 웹앱입니다.
 
-## 수록 명작 12편 (연도순, 총 48개 핵심 장면)
-1. **1996** 창세기전 2 (SRPG)
-2. **1996** 바람의 나라 (MMORPG)
-3. **1996** 디아블로 1 (액션 RPG)
-4. **1996** 워크래프트 2 (RTS)
-5. **1998** 창세기전 외전 서풍의 광시곡 (RPG)
-6. **1998** 스타크래프트 (RTS)
-7. **1998** 리니지 (MMORPG)
-8. **1999** 창세기전 3 (SRPG)
-9. **2000** 임진록 2 (RTS)
-10. **2000** 악튜러스 (RPG)
-11. **2001** 화이트데이 (1인칭 호러)
-12. **2003** 메이플스토리 (2D MMORPG)
+## 수록 작품 (1996~2003 연도순, 총 12편 · 131장 원작 WebP 화보)
+1. **창세기전 2** (1996, PC DOS, SRPG) — 11장
+2. **바람의 나라** (1996, PC Windows, MMORPG) — 10장
+3. **디아블로 1** (1996, PC Windows, 액션 RPG) — 12장
+4. **워크래프트 2** (1996, PC DOS/Windows, RTS) — 10장
+5. **창세기전 외전 서풍의 광시곡** (1998, PC Windows, RPG) — 10장
+6. **스타크래프트** (1998, PC Windows, RTS) — 12장
+7. **리니지** (1998, PC Windows, MMORPG) — 11장
+8. **창세기전 3** (1999, PC Windows, SRPG) — 12장
+9. **임진록 2** (2000, PC Windows, RTS) — 11장
+10. **악튜러스** (2000, PC Windows, RPG) — 11장
+11. **화이트데이** (2001, PC Windows, 1인칭 호러) — 10장
+12. **메이플스토리** (2003, PC Windows, 2D MMORPG) — 11장
 
 ## 주요 기능
-- **하이브리드 연속 재생 엔진(YouTube IFrame Player API)**:
-  - 객체 문법 `loadVideoById({ videoId, startSeconds, endSeconds })`와 `PLAYING(1)` 상태 `200ms` 간격 `getCurrentTime()` 폴링 결합
-  - 전환 잠금 플래그(`isTransitioning`)로 `ENDED(0)` 중복 발화 스킵 버그 차단
-  - 동일 `videoId` 내 장면 이동 시 `seekTo(nextStart, true)` 즉시 전환
-  - `onAutoplayBlocked` 대응(사용자 제스처 음소거 해제 시작 + 복구 안내)
-  - `referrerpolicy="strict-origin-when-cross-origin"` 적용 및 `onError`(코드 2, 5, 100, 101, 150) 발생 시 `fallbackVideoIds` 자동 전환·스킵
-- **YouTube 정책 준수 레트로 UI**:
-  - 16:9 YouTube 플레이어 영상 및 컨트롤 바 위 오버레이 0% (완전 비움, 데스크톱 최소 480×270px 유지)
-  - 1996→2003 연대기 타임라인, 연도/장르 필터, 당시 게이머 감성 추억 해설, 게임별 구간 목차
-  - 인라인 플레이리스트 편집기(유튜브 URL + `MM:SS` 구간 편집/추가/삭제) 및 JSON 가져오기/내보내기
-  - `localStorage` 기반 시청 완료 체크 및 이어보기
-- **정책 및 보안 준수**:
-  - 조회수·좋아요·댓글 수 등 YouTube API 통계 영구 저장 금지
-  - API 키·시크릿 커밋 금지 (선택적 수집 스크립트 `scripts/build_playlist.py`는 환경변수에서만 키를 읽음)
+- **화보 정주행 극장**: 원본 4:3 화면비를 자르지 않는(`object-contain`) 뮤지엄 매트 뷰포트, 하단 필름스트립 썸네일 레일, 인접 프레임 백그라운드 프리로딩, 자동 슬라이드쇼(`3초/5초/8초/12초`), 작품 반복, 선택형 CRT 브라운관 스캔라인 & 도트 선명화 토글.
+- **전체 화보 갤러리 (컨택트 시트)**: 131장의 원작 스크린샷을 연도·장르·장면 막(`오프닝/명장면/보스전/엔딩`)·키워드 검색·추억 스크랩북으로 한눈에 탐색.
+- **아이폰 크롬 모바일 최적화**: 좌우 터치 스와이프, 원탭 전체화면 확대 라이트박스(`1×/1.5×/2.2×`), 모바일 접이식 필터, 하단 고정 한 손 엄지 컨트롤 독 바(`safe-area-inset-bottom`).
+- **인라인 아카이브 편집기 & 개인화**: `localStorage` 기반 감상 완료 진행률·이어보기·스크랩북, 그리고 이미지 URL 또는 로컬 사진 파일 업로드·JSON 백업/가져오기 지원.
 
-## 로컬 실행 및 검증
-
+## 개발 및 검증 명령어
 ```bash
-# 의존성 설치
 npm install
-
-# 개발 서버 실행
-npm run dev
-
-# 프로덕션 빌드 (상대 경로 base: './' 적용)
-npm run build
-
-# 린트 점검
-npm run lint
-
-# 플레이리스트 임베드 가능 여부 및 스키마 검증 (API 키 불필요)
-python3 scripts/build_playlist.py --verify
+python3 scripts/verify_archive.py  # 131장 WebP 무결성 및 금지 통계 필드 검사
+npm test                           # Vitest 단위/통합 테스트
+npm run lint                       # oxlint 정적 검사
+npm run build                      # TypeScript + Vite 정적 프로덕션 빌드
 ```
-
-## 배포
-- **GitHub Pages**: 저장소 `Settings → Pages → Build and deployment → Source: GitHub Actions`를 선택하면 `.github/workflows/deploy.yml`을 통해 `main` 브랜치 푸시 시 자동 배포됩니다.
-- **Cloudflare Pages / Vercel**: 저장소를 연결한 뒤 빌드 명령 `npm run build`, 출력 디렉터리 `dist`로 지정하면 상대 경로(`base: './'`)로 즉시 배포됩니다.

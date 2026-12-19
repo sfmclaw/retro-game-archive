@@ -1,271 +1,467 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Film, ListVideo, SlidersHorizontal } from 'lucide-react';
-import { ChronologyTimeline } from './components/ChronologyTimeline';
-import { ClipIndexPanel } from './components/ClipIndexPanel';
-import { PlayerStage } from './components/PlayerStage';
-import { PlaylistEditor } from './components/PlaylistEditor';
-import { useYouTubeStitcher } from './hooks/useYouTubeStitcher';
-import type { FlatClipItem, PlaylistData, WatchProgressState } from './types/playlist';
 import {
-  clearCustomPlaylist,
-  loadCustomPlaylist,
-  loadWatchProgress,
-  saveCustomPlaylist,
-  saveWatchProgress,
-  validateAndSanitizePlaylist,
-} from './utils/storage';
+  BookOpen,
+  Camera,
+  Film,
+  LayoutGrid,
+  List,
+  SlidersHorizontal,
+  Star,
+} from 'lucide-react';
+import { ArchiveEditor } from './components/ArchiveEditor';
+import { ChronologyTimeline } from './components/ChronologyTimeline';
+import { GalleryGridView } from './components/GalleryGridView';
+import { LightboxModal } from './components/LightboxModal';
+import { MobileDockBar } from './components/MobileDockBar';
+import { SceneIndexPanel } from './components/SceneIndexPanel';
+import { ScreenshotStage } from './components/ScreenshotStage';
+import { useArchiveTheater } from './hooks/useArchiveTheater';
+import type {
+  ArchiveData,
+  ArchiveUserState,
+  FlatFrameItem,
+  SceneType,
+  SlideshowIntervalSec,
+  ViewMode,
+} from './types/archive';
+import {
+  clearCustomArchive,
+  loadCustomArchive,
+  loadUserState,
+  saveCustomArchive,
+  saveUserState,
+  validateAndSanitizeArchive,
+} from './utils/archiveStorage';
 
 type SidebarTab = 'index' | 'editor';
 
 export function App() {
-  const [defaultPlaylist, setDefaultPlaylist] = useState<PlaylistData | null>(null);
-  const [playlist, setPlaylist] = useState<PlaylistData | null>(null);
+  const [defaultArchive, setDefaultArchive] = useState<ArchiveData | null>(null);
+  const [archive, setArchive] = useState<ArchiveData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
+  const [viewMode, setViewMode] = useState<ViewMode>('theater');
   const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
   const [selectedGenre, setSelectedGenre] = useState<string>('all');
-  const [activeFlatIndex, setActiveFlatIndex] = useState<number>(0);
-  const [isLooping, setIsLooping] = useState<boolean>(false);
-  const [autoAdvance, setAutoAdvance] = useState<boolean>(true);
-  const [sidebarTab, setSidebarTab] = useState<SidebarTab>('index');
-  const [watchProgress, setWatchProgress] = useState<WatchProgressState>(() => loadWatchProgress());
+  const [selectedSceneType, setSelectedSceneType] = useState<SceneType | 'all'>('all');
+  const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // 상대 경로(./data/playlist.json)로 기본 검증 플레이리스트 로드
+  const [activeFlatIndex, setActiveFlatIndex] = useState<number>(0);
+  const [loopCurrentGame, setLoopCurrentGame] = useState<boolean>(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
+  const [sidebarTab, setSidebarTab] = useState<SidebarTab>('index');
+  const [editorResetVersion, setEditorResetVersion] = useState<number>(0);
+
+  const [userState, setUserState] = useState<ArchiveUserState>(() => loadUserState());
+
+  // 상대 경로(./data/archive.json)로 시각 검증 완료된 원작 스크린샷 아카이브 로드
   useEffect(() => {
-    let active = true;
-    fetch('./data/playlist.json')
+    let mounted = true;
+    fetch('./data/archive.json')
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((raw) => {
-        if (!active) return;
-        const { data, error } = validateAndSanitizePlaylist(raw);
+        if (!mounted) return;
+        const { data, error } = validateAndSanitizeArchive(raw);
         if (error || !data) {
-          setLoadError(error ?? '플레이리스트 데이터를 해석하지 못했습니다.');
+          setLoadError(error ?? '아카이브 데이터를 해석하지 못했습니다.');
           return;
         }
-        setDefaultPlaylist(data);
-        const custom = loadCustomPlaylist();
-        setPlaylist(custom ?? data);
+        setDefaultArchive(data);
+        const custom = loadCustomArchive();
+        setArchive(custom ?? data);
       })
       .catch(() => {
-        if (active) {
-          setLoadError('public/data/playlist.json 파일을 불러오지 못했습니다.');
+        if (mounted) {
+          setLoadError('public/data/archive.json 파일을 불러오지 못했습니다.');
         }
       });
 
     return () => {
-      active = false;
+      mounted = false;
     };
   }, []);
 
-  const allGames = useMemo(() => playlist?.games ?? [], [playlist]);
+  const allGames = useMemo(() => archive?.games ?? [], [archive]);
 
   const years = useMemo(
     () => Array.from(new Set(allGames.map((g) => g.year))).sort((a, b) => a - b),
     [allGames],
   );
 
-  const genres = useMemo(
-    () => Array.from(new Set(allGames.map((g) => g.genre))),
+  const genres = useMemo(() => Array.from(new Set(allGames.map((g) => g.genre))), [allGames]);
+
+  const viewedSet = useMemo(
+    () => new Set(userState.viewedFrameKeys),
+    [userState.viewedFrameKeys],
+  );
+
+  const favoriteSet = useMemo(
+    () => new Set(userState.favoriteFrameKeys),
+    [userState.favoriteFrameKeys],
+  );
+
+  // 전체 아카이브 프레임 총합
+  const totalAllFrames = useMemo(
+    () =>
+      allGames.reduce(
+        (sum, g) => sum + g.scenes.reduce((scSum, sc) => scSum + sc.frames.length, 0),
+        0,
+      ),
     [allGames],
   );
 
-  const filteredGames = useMemo(
-    () =>
-      allGames.filter((g) => {
-        if (selectedYear !== 'all' && g.year !== selectedYear) return false;
-        if (selectedGenre !== 'all' && g.genre !== selectedGenre) return false;
-        return true;
-      }),
-    [allGames, selectedYear, selectedGenre],
-  );
+  // 연도·장르·장면 유형·검색어·스크랩북 조건에 맞는 1차원 정주행 프레임 시퀀스 생성
+  const { filteredGames, flatFrames } = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    const matchedGames = [];
+    const list: FlatFrameItem[] = [];
 
-  const flatClips: FlatClipItem[] = useMemo(() => {
-    const list: FlatClipItem[] = [];
-    filteredGames.forEach((game, gameIndex) => {
-      game.clips.forEach((clip, clipIndex) => {
-        list.push({
-          clipKey: `${game.gameId}::${clipIndex}`,
-          flatIndex: list.length,
-          gameIndex,
-          clipIndex,
-          game,
-          clip,
-          resolvedVideoId: clip.videoId ?? game.videoId,
+    for (let gIdx = 0; gIdx < allGames.length; gIdx += 1) {
+      const game = allGames[gIdx];
+      if (selectedYear !== 'all' && game.year !== selectedYear) continue;
+      if (selectedGenre !== 'all' && game.genre !== selectedGenre) continue;
+
+      const gameMatchesQuery =
+        !query ||
+        game.title.toLowerCase().includes(query) ||
+        (game.originalTitle?.toLowerCase().includes(query) ?? false) ||
+        game.genre.toLowerCase().includes(query) ||
+        String(game.year).includes(query) ||
+        game.dossier.developer.toLowerCase().includes(query) ||
+        game.dossier.keywords.some((kw) => kw.toLowerCase().includes(query));
+
+      const gameFramesTemp: Array<{
+        sceneIndex: number;
+        frameIndexInScene: number;
+        scene: (typeof game.scenes)[number];
+        frame: (typeof game.scenes)[number]['frames'][number];
+      }> = [];
+
+      game.scenes.forEach((scene, sIdx) => {
+        if (selectedSceneType !== 'all' && scene.sceneType !== selectedSceneType) return;
+        const sceneMatchesQuery =
+          gameMatchesQuery ||
+          scene.sceneTitle.toLowerCase().includes(query) ||
+          scene.nostalgiaNote.toLowerCase().includes(query) ||
+          scene.sceneType.includes(query);
+
+        scene.frames.forEach((frame, fIdx) => {
+          const frameKey = `${game.gameId}::${scene.sceneId}::${frame.id}`;
+          if (favoritesOnly && !favoriteSet.has(frameKey)) return;
+          const frameMatchesQuery =
+            sceneMatchesQuery ||
+            frame.caption.toLowerCase().includes(query) ||
+            (frame.momentTag?.toLowerCase().includes(query) ?? false);
+          if (!frameMatchesQuery) return;
+
+          gameFramesTemp.push({
+            sceneIndex: sIdx,
+            frameIndexInScene: fIdx,
+            scene,
+            frame,
+          });
         });
       });
-    });
-    return list;
-  }, [filteredGames]);
 
-  // 전체 플레이리스트 기준 클립 총합 및 시청 완료 세트
-  const totalAllClips = useMemo(
-    () => allGames.reduce((sum, g) => sum + g.clips.length, 0),
-    [allGames],
-  );
-
-  const watchedSet = useMemo(
-    () => new Set(watchProgress.watchedClipKeys),
-    [watchProgress.watchedClipKeys],
-  );
-
-  // 필터 변경으로 인덱스가 범위를 벗어나면 0으로 보정
-  const safeActiveIndex =
-    flatClips.length > 0 ? Math.min(activeFlatIndex, flatClips.length - 1) : 0;
-  const activeItem = flatClips[safeActiveIndex] ?? null;
-
-  const resumeClipItem = useMemo(() => {
-    if (!watchProgress.lastClipKey) return null;
-    return flatClips.find((fc) => fc.clipKey === watchProgress.lastClipKey) ?? null;
-  }, [flatClips, watchProgress.lastClipKey]);
-
-  const markClipWatched = useCallback((clipKey: string) => {
-    setWatchProgress((prev) => {
-      const nextSet = new Set(prev.watchedClipKeys);
-      nextSet.add(clipKey);
-      const next: WatchProgressState = {
-        watchedClipKeys: Array.from(nextSet),
-        lastClipKey: clipKey,
-        updatedAt: new Date().toISOString(),
-      };
-      saveWatchProgress(next);
-      return next;
-    });
-  }, []);
-
-  const toggleClipWatched = useCallback((clipKey: string) => {
-    setWatchProgress((prev) => {
-      const nextSet = new Set(prev.watchedClipKeys);
-      if (nextSet.has(clipKey)) {
-        nextSet.delete(clipKey);
-      } else {
-        nextSet.add(clipKey);
-      }
-      const next: WatchProgressState = {
-        ...prev,
-        watchedClipKeys: Array.from(nextSet),
-        updatedAt: new Date().toISOString(),
-      };
-      saveWatchProgress(next);
-      return next;
-    });
-  }, []);
-
-  const handleActiveIndexChange = useCallback(
-    (nextIdx: number) => {
-      setActiveFlatIndex(nextIdx);
-      const item = flatClips[nextIdx];
-      if (item) {
-        setWatchProgress((prev) => {
-          const next: WatchProgressState = {
-            ...prev,
-            lastClipKey: item.clipKey,
-            updatedAt: new Date().toISOString(),
-          };
-          saveWatchProgress(next);
-          return next;
+      if (gameFramesTemp.length > 0) {
+        const gamePosition = matchedGames.length;
+        matchedGames.push(game);
+        const totalInGame = gameFramesTemp.length;
+        gameFramesTemp.forEach((entry, idxInGame) => {
+          list.push({
+            frameKey: `${game.gameId}::${entry.scene.sceneId}::${entry.frame.id}`,
+            sceneKey: `${game.gameId}::${entry.scene.sceneId}`,
+            flatIndex: list.length,
+            gameIndex: gamePosition,
+            sceneIndex: entry.sceneIndex,
+            frameIndexInScene: entry.frameIndexInScene,
+            frameIndexInGame: idxInGame,
+            totalFramesInGame: totalInGame,
+            game,
+            scene: entry.scene,
+            frame: entry.frame,
+          });
         });
       }
+    }
+
+    return { filteredGames: matchedGames, flatFrames: list };
+  }, [
+    allGames,
+    selectedYear,
+    selectedGenre,
+    selectedSceneType,
+    favoritesOnly,
+    favoriteSet,
+    searchQuery,
+  ]);
+
+  const safeActiveIndex =
+    flatFrames.length > 0 ? Math.min(activeFlatIndex, flatFrames.length - 1) : 0;
+  const activeItem = flatFrames[safeActiveIndex] ?? null;
+
+  const currentGameFrames = useMemo(() => {
+    if (!activeItem) return [];
+    return flatFrames.filter((f) => f.game.gameId === activeItem.game.gameId);
+  }, [activeItem, flatFrames]);
+
+  const resumeItem = useMemo(() => {
+    if (!userState.lastFrameKey) return null;
+    return flatFrames.find((f) => f.frameKey === userState.lastFrameKey) ?? null;
+  }, [flatFrames, userState.lastFrameKey]);
+
+  const persistState = useCallback((updater: (prev: ArchiveUserState) => ArchiveUserState) => {
+    setUserState((prev) => {
+      const next = updater(prev);
+      saveUserState(next);
+      return next;
+    });
+  }, []);
+
+  const markFrameViewed = useCallback(
+    (frameKey: string) => {
+      persistState((prev) => {
+        const nextViewed = new Set(prev.viewedFrameKeys);
+        nextViewed.add(frameKey);
+        return {
+          ...prev,
+          viewedFrameKeys: Array.from(nextViewed),
+          lastFrameKey: frameKey,
+          updatedAt: new Date().toISOString(),
+        };
+      });
     },
-    [flatClips],
+    [persistState],
   );
 
-  const stitcher = useYouTubeStitcher({
-    flatClips,
+  const toggleFavorite = useCallback(
+    (frameKey: string) => {
+      persistState((prev) => {
+        const nextFav = new Set(prev.favoriteFrameKeys);
+        if (nextFav.has(frameKey)) nextFav.delete(frameKey);
+        else nextFav.add(frameKey);
+        return {
+          ...prev,
+          favoriteFrameKeys: Array.from(nextFav),
+          updatedAt: new Date().toISOString(),
+        };
+      });
+    },
+    [persistState],
+  );
+
+  const toggleFavoriteCurrent = useCallback(() => {
+    if (activeItem) toggleFavorite(activeItem.frameKey);
+  }, [activeItem, toggleFavorite]);
+
+  const toggleCrt = useCallback(() => {
+    persistState((prev) => ({
+      ...prev,
+      crtScanlines: !prev.crtScanlines,
+      updatedAt: new Date().toISOString(),
+    }));
+  }, [persistState]);
+
+  const togglePixelCrisp = useCallback(() => {
+    persistState((prev) => ({
+      ...prev,
+      pixelCrisp: !prev.pixelCrisp,
+      updatedAt: new Date().toISOString(),
+    }));
+  }, [persistState]);
+
+  const changeSlideshowSeconds = useCallback(
+    (sec: SlideshowIntervalSec) => {
+      persistState((prev) => ({
+        ...prev,
+        slideshowSeconds: sec,
+        updatedAt: new Date().toISOString(),
+      }));
+    },
+    [persistState],
+  );
+
+  const handleActiveIndexChange = useCallback(
+    (nextIndex: number) => {
+      setActiveFlatIndex(nextIndex);
+      const target = flatFrames[nextIndex];
+      if (target) {
+        persistState((prev) => ({
+          ...prev,
+          lastFrameKey: target.frameKey,
+          updatedAt: new Date().toISOString(),
+        }));
+      }
+    },
+    [flatFrames, persistState],
+  );
+
+  const theater = useArchiveTheater({
+    flatFrames,
     activeFlatIndex: safeActiveIndex,
-    isLooping,
-    autoAdvance,
+    slideshowSeconds: userState.slideshowSeconds,
+    loopCurrentGame,
+    isLightboxOpen,
     onActiveFlatIndexChange: handleActiveIndexChange,
-    onClipWatched: markClipWatched,
+    onFrameViewed: markFrameViewed,
+    onToggleLightbox: () => setIsLightboxOpen((prev) => !prev),
+    onCloseLightbox: () => setIsLightboxOpen(false),
+    onToggleCrt: toggleCrt,
+    onToggleFavoriteCurrent: toggleFavoriteCurrent,
   });
 
+  const handleResetFilters = () => {
+    setSelectedYear('all');
+    setSelectedGenre('all');
+    setSelectedSceneType('all');
+    setFavoritesOnly(false);
+    setSearchQuery('');
+    setActiveFlatIndex(0);
+  };
+
   const handleSelectGame = (gameId: string) => {
-    const firstClipIdx = flatClips.findIndex((fc) => fc.game.gameId === gameId);
-    if (firstClipIdx !== -1) {
-      stitcher.selectAndPlayClip(firstClipIdx);
+    const idx = flatFrames.findIndex((f) => f.game.gameId === gameId);
+    if (idx !== -1) {
+      theater.goToFrame(idx);
+      setViewMode('theater');
     }
   };
 
-  const handleStartBinge = () => {
-    if (flatClips.length === 0) return;
-    stitcher.startBingeFromIndex(0);
+  const handleSelectInTheater = (flatIndex: number) => {
+    theater.goToFrame(flatIndex);
+    setViewMode('theater');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleResumeLastClip = () => {
-    if (!resumeClipItem) return;
-    stitcher.selectAndPlayClip(resumeClipItem.flatIndex);
+  const handleOpenInLightbox = (flatIndex: number) => {
+    theater.goToFrame(flatIndex);
+    setIsLightboxOpen(true);
   };
 
-  const handleUpdatePlaylist = (next: PlaylistData) => {
-    setPlaylist(next);
-    saveCustomPlaylist(next);
+  const handleUpdateArchive = (next: ArchiveData) => {
+    setArchive(next);
+    const saved = saveCustomArchive(next);
+    if (!saved) {
+      theater.pushToast('warn', '브라우저 저장 공간이 부족해 현재 세션에만 반영되었습니다.');
+    }
   };
 
-  const [editorResetVersion, setEditorResetVersion] = useState(0);
-
-  const handleResetDefault = () => {
-    if (!defaultPlaylist) return;
-    clearCustomPlaylist();
-    setPlaylist(defaultPlaylist);
-    setSelectedYear('all');
-    setSelectedGenre('all');
-    setActiveFlatIndex(0);
+  const handleResetDefaultArchive = () => {
+    if (!defaultArchive) return;
+    clearCustomArchive();
+    setArchive(defaultArchive);
+    handleResetFilters();
     setEditorResetVersion((v) => v + 1);
   };
 
-  const handlePlayFromEditor = (gameId: string, clipIndex: number) => {
-    setSelectedYear('all');
-    setSelectedGenre('all');
-    // 필터 초기화 후 다음 렌더에 맞춰 직접 flatIndex 계산
-    const allList = playlist?.games ?? [];
+  const handleJumpToGameScene = (gameId: string, sceneId: string) => {
+    handleResetFilters();
+    const targetList = archive?.games ?? [];
     let offset = 0;
-    for (const g of allList) {
-      if (g.gameId === gameId) {
-        stitcher.selectAndPlayClip(offset + clipIndex);
-        return;
+    for (const g of targetList) {
+      for (const sc of g.scenes) {
+        if (g.gameId === gameId && sc.sceneId === sceneId) {
+          setActiveFlatIndex(offset);
+          setViewMode('theater');
+          return;
+        }
+        offset += sc.frames.length;
       }
-      offset += g.clips.length;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#0f0e0c] text-[#efe8dc]">
-      {/* 상단 잡지 아카이브 마스트헤드 */}
+    <div className="min-h-screen bg-[#0f0e0c] pb-20 text-[#efe8dc] md:pb-0">
+      {/* 상단 잡지 아카이브 마스트헤드 (모바일 컴팩트 / 데스크톱 에디토리얼) */}
       <header className="border-b border-[#2d2923] bg-[#141210]/95">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-3.5 py-3 sm:px-6 sm:py-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#82796b]">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#82796b]">
               <span className="font-mono-code font-semibold tracking-widest text-[#c94a2f]">
                 ISSUE 1996—2003
               </span>
               <span>·</span>
-              <span>한국 PC 게임 잡지 아카이브 · 유튜브 가상 짜깁기 극장</span>
+              <span>한국 PC 게임 잡지 화보 아카이브</span>
             </div>
-            <h1 className="font-editorial mt-1.5 text-2xl font-black tracking-tight text-[#efe8dc] sm:text-3xl">
-              1996~2003 명작 게임 추억 정주행 아카이브
+            <h1 className="font-editorial mt-1 break-keep text-xl font-black tracking-tight text-[#efe8dc] sm:text-2xl lg:text-3xl">
+              1996~2003 명작 게임 원작 스크린샷 화보집
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="archive-inset flex items-center gap-2 rounded-md px-3 py-2">
-              <Film className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
-              <span className="text-[#b4aa99]">수록 작품</span>
-              <strong className="font-mono-code text-[#efe8dc]">{allGames.length}편</strong>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start">
+            {/* 감상 모드 전환: 화보 정주행 극장 vs 전체 화보 갤러리 */}
+            <div
+              role="tablist"
+              aria-label="감상 모드 선택"
+              className="inline-flex rounded-md border border-[#322d26] bg-[#1b1915] p-0.5 text-xs"
+            >
+              <button
+                id="mode-theater"
+                role="tab"
+                aria-selected={viewMode === 'theater'}
+                type="button"
+                onClick={() => setViewMode('theater')}
+                className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-semibold transition-colors ${
+                  viewMode === 'theater'
+                    ? 'bg-[#c94a2f] text-white'
+                    : 'text-[#b4aa99] hover:text-[#efe8dc]'
+                }`}
+              >
+                <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>정주행 극장</span>
+              </button>
+              <button
+                id="mode-gallery"
+                role="tab"
+                aria-selected={viewMode === 'gallery'}
+                type="button"
+                onClick={() => {
+                  theater.stopSlideshow();
+                  setViewMode('gallery');
+                }}
+                className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-semibold transition-colors ${
+                  viewMode === 'gallery'
+                    ? 'bg-[#c94a2f] text-white'
+                    : 'text-[#b4aa99] hover:text-[#efe8dc]'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>전체 화보 ({flatFrames.length})</span>
+              </button>
             </div>
-            <div className="archive-inset flex items-center gap-2 rounded-md px-3 py-2">
-              <BookOpen className="h-3.5 w-3.5 text-[#6f9469]" aria-hidden="true" />
-              <span className="text-[#b4aa99]">시청 완료</span>
-              <strong id="header-watched-count" className="font-mono-code text-[#a7cfa0]">
-                {watchedSet.size}/{totalAllClips}
-              </strong>
+
+            {/* 감상 통계 뱃지 */}
+            <div className="hidden items-center gap-2 text-xs sm:flex">
+              <div className="archive-inset flex items-center gap-1.5 rounded-md px-2.5 py-1.5">
+                <Camera className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
+                <span className="text-[#b4aa99]">원작 화보</span>
+                <strong className="font-mono-code text-[#efe8dc]">
+                  {allGames.length}편 · {totalAllFrames}장
+                </strong>
+              </div>
+              <div className="archive-inset flex items-center gap-1.5 rounded-md px-2.5 py-1.5">
+                <BookOpen className="h-3.5 w-3.5 text-[#6f9469]" aria-hidden="true" />
+                <span className="text-[#b4aa99]">감상</span>
+                <strong id="header-viewed-count" className="font-mono-code text-[#a7cfa0]">
+                  {viewedSet.size}/{totalAllFrames}
+                </strong>
+              </div>
+              <div className="archive-inset flex items-center gap-1.5 rounded-md px-2.5 py-1.5">
+                <Star className="h-3.5 w-3.5 text-[#f3ca78]" fill="currentColor" aria-hidden="true" />
+                <strong id="header-fav-count" className="font-mono-code text-[#f3ca78]">
+                  {favoriteSet.size}
+                </strong>
+              </div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-5 sm:px-6">
+      <main className="mx-auto flex max-w-[1440px] flex-col gap-4 px-3.5 py-3.5 sm:px-6 sm:py-5">
         {loadError && (
           <div
             role="alert"
@@ -275,7 +471,7 @@ export function App() {
           </div>
         )}
 
-        {/* 1996→2003 연대기 타임라인 및 연도/장르 필터 (플레이어 상단 외부) */}
+        {/* 1996→2003 연대기 타임라인 및 접이식 필터·검색 바 */}
         <ChronologyTimeline
           allGames={allGames}
           filteredGames={filteredGames}
@@ -283,8 +479,12 @@ export function App() {
           genres={genres}
           selectedYear={selectedYear}
           selectedGenre={selectedGenre}
+          selectedSceneType={selectedSceneType}
+          favoritesOnly={favoritesOnly}
+          favoriteCount={favoriteSet.size}
+          searchQuery={searchQuery}
           activeGameId={activeItem?.game.gameId ?? null}
-          watchedClipKeys={watchedSet}
+          viewedFrameKeys={viewedSet}
           onSelectYear={(y) => {
             setSelectedYear(y);
             setActiveFlatIndex(0);
@@ -293,112 +493,175 @@ export function App() {
             setSelectedGenre(g);
             setActiveFlatIndex(0);
           }}
+          onSelectSceneType={(st) => {
+            setSelectedSceneType(st);
+            setActiveFlatIndex(0);
+          }}
+          onToggleFavoritesOnly={() => {
+            setFavoritesOnly((prev) => !prev);
+            setActiveFlatIndex(0);
+          }}
+          onChangeSearchQuery={(q) => {
+            setSearchQuery(q);
+            setActiveFlatIndex(0);
+          }}
+          onResetFilters={handleResetFilters}
           onSelectGame={handleSelectGame}
         />
 
-        {/* 메인 2단 구성: 좌측 상영 극장 + 우측 구간 목차/플레이리스트 편집기 */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(520px,1.58fr)_minmax(340px,1fr)] lg:items-start">
-          <PlayerStage
-            playerContainerRef={stitcher.playerContainerRef}
-            initialVideoId={stitcher.initialVideoId}
-            activeItem={activeItem}
-            totalFilteredClips={flatClips.length}
-            lifecycle={stitcher.lifecycle}
-            hasStartedSession={stitcher.hasStartedSession}
-            isPlayerReady={stitcher.isPlayerReady}
-            currentTime={stitcher.currentTime}
-            activeVideoId={stitcher.activeVideoId}
-            usingFallbackIndex={stitcher.usingFallbackIndex}
-            autoplayBlocked={stitcher.autoplayBlocked}
-            isLooping={isLooping}
-            autoAdvance={autoAdvance}
-            isCurrentWatched={activeItem ? watchedSet.has(activeItem.clipKey) : false}
-            resumeClipItem={resumeClipItem}
-            toasts={stitcher.toasts}
-            onStartBinge={handleStartBinge}
-            onResumeLastClip={handleResumeLastClip}
-            onTogglePlayPause={stitcher.togglePlayPause}
-            onPreviousClip={stitcher.playPreviousClip}
-            onNextClip={stitcher.playNextClip}
-            onToggleLoop={() => setIsLooping((prev) => !prev)}
-            onToggleAutoAdvance={() => setAutoAdvance((prev) => !prev)}
-            onToggleWatched={() => {
-              if (activeItem) toggleClipWatched(activeItem.clipKey);
-            }}
-            onSeekWithinClip={stitcher.seekWithinActiveClip}
-            onRetryUnmuted={stitcher.retryUnmutedPlayback}
-            onDismissToast={stitcher.dismissToast}
+        {/* 메인 콘텐츠 영역 */}
+        {viewMode === 'gallery' ? (
+          <GalleryGridView
+            key={`${selectedYear}-${selectedGenre}-${selectedSceneType}-${favoritesOnly}-${searchQuery}`}
+            flatFrames={flatFrames}
+            activeFrameKey={activeItem?.frameKey ?? null}
+            viewedFrameKeys={viewedSet}
+            favoriteFrameKeys={favoriteSet}
+            onSelectInTheater={handleSelectInTheater}
+            onOpenInLightbox={handleOpenInLightbox}
+            onToggleFavorite={toggleFavorite}
+            onResetFilters={handleResetFilters}
           />
+        ) : (
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(520px,1.62fr)_minmax(340px,1fr)] lg:items-start">
+            <ScreenshotStage
+              activeItem={activeItem}
+              currentGameFrames={currentGameFrames}
+              totalFilteredFrames={flatFrames.length}
+              isSlideshowPlaying={theater.isSlideshowPlaying}
+              slideshowProgress={theater.slideshowProgress}
+              slideshowSeconds={userState.slideshowSeconds}
+              loopCurrentGame={loopCurrentGame}
+              crtScanlines={userState.crtScanlines}
+              pixelCrisp={userState.pixelCrisp}
+              viewedFrameKeys={viewedSet}
+              favoriteFrameKeys={favoriteSet}
+              resumeItem={resumeItem}
+              toasts={theater.toasts}
+              onStartBinge={theater.startBingeFromBeginning}
+              onResumeLastFrame={() => {
+                if (resumeItem) theater.goToFrame(resumeItem.flatIndex);
+              }}
+              onToggleSlideshow={theater.toggleSlideshow}
+              onChangeSlideshowSeconds={changeSlideshowSeconds}
+              onPrevFrame={theater.goPrev}
+              onNextFrame={theater.goNext}
+              onPrevGame={theater.goPrevGame}
+              onNextGame={theater.goNextGame}
+              onSelectFrame={(idx) => theater.goToFrame(idx)}
+              onToggleLoopGame={() => setLoopCurrentGame((prev) => !prev)}
+              onToggleCrt={toggleCrt}
+              onTogglePixelCrisp={togglePixelCrisp}
+              onToggleFavorite={toggleFavorite}
+              onOpenLightbox={() => setIsLightboxOpen(true)}
+              onDismissToast={theater.dismissToast}
+            />
 
-          {/* 우측 사이드바: 게임별 구간 목차 & 인라인 플레이리스트 편집기 */}
-          <aside
-            aria-label="게임별 구간 목차 및 플레이리스트 편집기"
-            className="archive-sheet rounded-lg p-4"
-          >
-            <div className="mb-3.5 grid grid-cols-2 gap-1.5 rounded-md bg-[#13110f] p-1">
-              <button
-                id="tab-clip-index"
-                type="button"
-                onClick={() => setSidebarTab('index')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
-                  sidebarTab === 'index'
-                    ? 'bg-[#26221c] text-[#efe8dc] shadow-sm'
-                    : 'text-[#82796b] hover:text-[#cfc6b7]'
-                }`}
-              >
-                <ListVideo className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
-                게임별 구간 목차
-              </button>
-              <button
-                id="tab-playlist-editor"
-                type="button"
-                onClick={() => setSidebarTab('editor')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
-                  sidebarTab === 'editor'
-                    ? 'bg-[#26221c] text-[#efe8dc] shadow-sm'
-                    : 'text-[#82796b] hover:text-[#cfc6b7]'
-                }`}
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#c94a2f]" aria-hidden="true" />
-                플레이리스트 편집기
-              </button>
-            </div>
+            {/* 우측 사이드바: 작품별 장면 목차 & 인라인 스크린샷 아카이브 편집기 */}
+            <aside
+              aria-label="작품별 장면 목차 및 아카이브 편집기"
+              className="archive-sheet rounded-lg p-3.5 sm:p-4"
+            >
+              <div className="mb-3.5 grid grid-cols-2 gap-1.5 rounded-md bg-[#13110f] p-1">
+                <button
+                  id="tab-scene-index"
+                  type="button"
+                  onClick={() => setSidebarTab('index')}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
+                    sidebarTab === 'index'
+                      ? 'bg-[#26221c] text-[#efe8dc] shadow-sm'
+                      : 'text-[#82796b] hover:text-[#cfc6b7]'
+                  }`}
+                >
+                  <List className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
+                  작품별 장면 목차
+                </button>
+                <button
+                  id="tab-archive-editor"
+                  type="button"
+                  onClick={() => setSidebarTab('editor')}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
+                    sidebarTab === 'editor'
+                      ? 'bg-[#26221c] text-[#efe8dc] shadow-sm'
+                      : 'text-[#82796b] hover:text-[#cfc6b7]'
+                  }`}
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#c94a2f]" aria-hidden="true" />
+                  아카이브 편집기
+                </button>
+              </div>
 
-            {sidebarTab === 'index' ? (
-              <ClipIndexPanel
-                filteredGames={filteredGames}
-                flatClips={flatClips}
-                activeClipKey={activeItem?.clipKey ?? null}
-                watchedClipKeys={watchedSet}
-                resumeClipItem={resumeClipItem}
-                onSelectClip={stitcher.selectAndPlayClip}
-                onToggleClipWatched={toggleClipWatched}
-                onResumeLastClip={handleResumeLastClip}
-              />
-            ) : playlist ? (
-              <PlaylistEditor
-                key={editorResetVersion}
-                playlist={playlist}
-                activeGameId={activeItem?.game.gameId ?? null}
-                onUpdatePlaylist={handleUpdatePlaylist}
-                onResetDefault={handleResetDefault}
-                onPlayGameClip={handlePlayFromEditor}
-              />
-            ) : null}
-          </aside>
-        </div>
+              {sidebarTab === 'index' ? (
+                <SceneIndexPanel
+                  filteredGames={filteredGames}
+                  flatFrames={flatFrames}
+                  activeFrameKey={activeItem?.frameKey ?? null}
+                  viewedFrameKeys={viewedSet}
+                  favoriteFrameKeys={favoriteSet}
+                  resumeItem={resumeItem}
+                  onSelectFrame={(idx) => theater.goToFrame(idx)}
+                  onResumeLastFrame={() => {
+                    if (resumeItem) theater.goToFrame(resumeItem.flatIndex);
+                  }}
+                />
+              ) : archive ? (
+                <ArchiveEditor
+                  key={editorResetVersion}
+                  archive={archive}
+                  activeGameId={activeItem?.game.gameId ?? null}
+                  onUpdateArchive={handleUpdateArchive}
+                  onResetDefault={handleResetDefaultArchive}
+                  onJumpToGameScene={handleJumpToGameScene}
+                />
+              ) : null}
+            </aside>
+          </div>
+        )}
       </main>
 
       <footer className="mt-8 border-t border-[#26221d] bg-[#12100e] py-5">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 text-xs text-[#82796b] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            1996~2003 명작 PC 게임 유튜브 가상 짜깁기(Virtual Stitching) 아카이브 · 원작 공개 영상만 임베드 재생합니다.
+            1996~2003 명작 PC 게임 원작 스크린샷 화보 아카이브 · 외부 영상 버퍼링 없이 원작 오리지널 화면만 엄선해 제공합니다.
           </p>
           <p className="font-mono-code">
-            YouTube IFrame Player API 정책 준수 · 오버레이 0% · API 통계 미저장
+            로컬 WebP 정적 호스팅 · 원본 4:3 비율 보존 · 모바일/데스크톱 최적화
           </p>
         </div>
       </footer>
+
+      {/* 아이폰 크롬 등 모바일 하단 엄지 컨트롤 바 */}
+      {viewMode === 'theater' && activeItem && !isLightboxOpen && (
+        <MobileDockBar
+          isSlideshowPlaying={theater.isSlideshowPlaying}
+          isFavorite={favoriteSet.has(activeItem.frameKey)}
+          currentNumber={activeItem.flatIndex + 1}
+          totalCount={flatFrames.length}
+          onPrev={theater.goPrev}
+          onNext={theater.goNext}
+          onToggleSlideshow={theater.toggleSlideshow}
+          onOpenLightbox={() => setIsLightboxOpen(true)}
+          onToggleFavorite={() => toggleFavorite(activeItem.frameKey)}
+        />
+      )}
+
+      {/* 원탭 전체화면 확대 라이트박스 */}
+      {isLightboxOpen && activeItem && (
+        <LightboxModal
+          item={activeItem}
+          totalFilteredFrames={flatFrames.length}
+          isSlideshowPlaying={theater.isSlideshowPlaying}
+          isFavorite={favoriteSet.has(activeItem.frameKey)}
+          crtScanlines={userState.crtScanlines}
+          pixelCrisp={userState.pixelCrisp}
+          onClose={() => setIsLightboxOpen(false)}
+          onPrev={theater.goPrev}
+          onNext={theater.goNext}
+          onToggleSlideshow={theater.toggleSlideshow}
+          onToggleFavorite={() => toggleFavorite(activeItem.frameKey)}
+          onToggleCrt={toggleCrt}
+        />
+      )}
     </div>
   );
 }
