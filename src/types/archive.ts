@@ -3,7 +3,7 @@
 
 export type SceneType = '오프닝' | '명장면' | '보스전' | '엔딩';
 
-export type ViewMode = 'theater' | 'gallery';
+export type ViewMode = 'theater' | 'magazine' | 'gallery';
 
 export type SlideshowIntervalSec = 3 | 5 | 8 | 12;
 

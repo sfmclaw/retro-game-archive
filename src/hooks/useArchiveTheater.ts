@@ -7,12 +7,16 @@ interface UseArchiveTheaterOptions {
   slideshowSeconds: SlideshowIntervalSec;
   loopCurrentGame: boolean;
   isLightboxOpen: boolean;
+  isModalOverlayOpen: boolean;
   onActiveFlatIndexChange: (nextIndex: number) => void;
   onFrameViewed: (frameKey: string) => void;
   onToggleLightbox: () => void;
-  onCloseLightbox: () => void;
+  onCloseOverlays: () => void;
   onToggleCrt: () => void;
+  onTogglePixelCrisp: () => void;
   onToggleFavoriteCurrent: () => void;
+  onCycleViewMode: () => void;
+  onToggleShortcutHelp: () => void;
 }
 
 export interface UseArchiveTheaterResult {
@@ -20,6 +24,7 @@ export interface UseArchiveTheaterResult {
   slideshowProgress: number;
   toasts: ArchiveToast[];
   goToFrame: (nextIndex: number, keepSlideshow?: boolean) => void;
+  goToActIndex: (actIdx: number) => void;
   goNext: () => void;
   goPrev: () => void;
   goNextGame: () => void;
@@ -33,7 +38,7 @@ export interface UseArchiveTheaterResult {
 
 /**
  * 1996~2003 원작 스크린샷 아카이브 전용 정주행 엔진 훅.
- * 유튜브 IFrame 대신 로컬 WebP 프레임을 프리로딩·슬라이드쇼·단축키로 즉시 전환합니다.
+ * 유튜브 IFrame 대신 로컬 WebP 프레임을 프리로딩·슬라이드쇼·4막 점프·단축키로 즉시 전환합니다.
  */
 export function useArchiveTheater({
   flatFrames,
@@ -41,12 +46,16 @@ export function useArchiveTheater({
   slideshowSeconds,
   loopCurrentGame,
   isLightboxOpen,
+  isModalOverlayOpen,
   onActiveFlatIndexChange,
   onFrameViewed,
   onToggleLightbox,
-  onCloseLightbox,
+  onCloseOverlays,
   onToggleCrt,
+  onTogglePixelCrisp,
   onToggleFavoriteCurrent,
+  onCycleViewMode,
+  onToggleShortcutHelp,
 }: UseArchiveTheaterOptions): UseArchiveTheaterResult {
   const [isSlideshowPlaying, setIsSlideshowPlaying] = useState(false);
   const [slideshowProgress, setSlideshowProgress] = useState(0);
@@ -80,6 +89,28 @@ export function useArchiveTheater({
       onActiveFlatIndexChange(clamped);
     },
     [flatFrames.length, onActiveFlatIndexChange],
+  );
+
+  // 현재 작품 내 1~4막(0-based index)의 첫 프레임으로 즉시 이동
+  const goToActIndex = useCallback(
+    (actIdx: number) => {
+      if (!activeItem || actIdx < 0) return;
+      const sameGame = flatFrames.filter((f) => f.game.gameId === activeItem.game.gameId);
+      const distinctSceneFirsts: FlatFrameItem[] = [];
+      for (const item of sameGame) {
+        if (
+          distinctSceneFirsts.length === 0 ||
+          distinctSceneFirsts[distinctSceneFirsts.length - 1].scene.sceneId !== item.scene.sceneId
+        ) {
+          distinctSceneFirsts.push(item);
+        }
+      }
+      const target = distinctSceneFirsts[actIdx];
+      if (target) {
+        goToFrame(target.flatIndex, isSlideshowPlaying);
+      }
+    },
+    [activeItem, flatFrames, goToFrame, isSlideshowPlaying],
   );
 
   const computeNextIndex = useCallback((): { nextIndex: number; wrappedEnd: boolean } => {
@@ -139,7 +170,6 @@ export function useArchiveTheater({
   const goPrevGame = useCallback(() => {
     if (flatFrames.length === 0 || !activeItem) return;
     const currentGameId = activeItem.game.gameId;
-    // 현재 게임 첫 프레임이 아니면 현재 게임 처음으로, 이미 첫 프레임이면 이전 게임의 첫 프레임으로 이동
     const currentGameFirst = flatFrames.findIndex((f) => f.game.gameId === currentGameId);
     if (activeFlatIndex > currentGameFirst && currentGameFirst !== -1) {
       goToFrame(currentGameFirst, isSlideshowPlaying);
@@ -153,7 +183,6 @@ export function useArchiveTheater({
         return;
       }
     }
-    // 맨 앞이면 마지막 게임의 첫 프레임으로 순환
     const lastGameId = flatFrames[flatFrames.length - 1].game.gameId;
     const lastGameFirst = flatFrames.findIndex((f) => f.game.gameId === lastGameId);
     goToFrame(lastGameFirst !== -1 ? lastGameFirst : 0, isSlideshowPlaying);
@@ -184,7 +213,7 @@ export function useArchiveTheater({
     pushToast('success', `1996→2003 자동 화보 정주행을 시작합니다 (${slideshowSeconds}초 간격).`);
   }, [flatFrames.length, onActiveFlatIndexChange, pushToast, slideshowSeconds]);
 
-  // 현재 활성 프레임 감상 완료 기록 (비동기 마이크로태스크 대신 180ms 안정화 후 기록)
+  // 현재 활성 프레임 감상 완료 기록 (180ms 안정화 후 기록)
   useEffect(() => {
     if (!activeItem) return;
     const key = activeItem.frameKey;
@@ -194,7 +223,7 @@ export function useArchiveTheater({
     return () => window.clearTimeout(timer);
   }, [activeItem, onFrameViewed]);
 
-  // 인접 스크린샷 백그라운드 프리로딩 (좌우 전환 시 깜빡임 0ms)
+  // 인접 스크린샷 백그라운드 프리로딩 (좌우 전환 시 깜빡임 최소화)
   useEffect(() => {
     if (flatFrames.length <= 1) return;
     const candidates = [
@@ -210,7 +239,7 @@ export function useArchiveTheater({
     });
   }, [activeFlatIndex, flatFrames]);
 
-  // 자동 슬라이드쇼 타이머 (100ms 틱으로 부드러운 진행바 업데이트)
+  // 자동 슬라이드쇼 타이머 (100ms 틱)
   useEffect(() => {
     if (!isSlideshowPlaying || flatFrames.length === 0) return;
     const totalMs = slideshowSeconds * 1000;
@@ -245,18 +274,24 @@ export function useArchiveTheater({
     slideshowSeconds,
   ]);
 
-  // 키보드 단축키 지원 (입력 폼 포커스 시 자동 비활성화)
+  // 키보드 단축키 지원 (입력 폼 포커스 및 Ctrl/Meta 조합 시 비활성화)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
         return;
       }
 
-      if (e.key === 'Escape' && isLightboxOpen) {
+      if (e.key === 'Escape' && (isLightboxOpen || isModalOverlayOpen)) {
         e.preventDefault();
-        onCloseLightbox();
+        onCloseOverlays();
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        onToggleShortcutHelp();
         return;
       }
       if (e.key === 'ArrowRight') {
@@ -271,6 +306,9 @@ export function useArchiveTheater({
       } else if (e.key === 'ArrowUp' && !isLightboxOpen) {
         e.preventDefault();
         goPrevGame();
+      } else if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') {
+        e.preventDefault();
+        goToActIndex(Number(e.key) - 1);
       } else if (e.key === ' ') {
         e.preventDefault();
         toggleSlideshow();
@@ -280,9 +318,15 @@ export function useArchiveTheater({
       } else if (e.key.toLowerCase() === 'c') {
         e.preventDefault();
         onToggleCrt();
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        onTogglePixelCrisp();
       } else if (e.key.toLowerCase() === 's') {
         e.preventDefault();
         onToggleFavoriteCurrent();
+      } else if (e.key.toLowerCase() === 'm' && !isLightboxOpen) {
+        e.preventDefault();
+        onCycleViewMode();
       }
     };
 
@@ -293,11 +337,16 @@ export function useArchiveTheater({
     goNextGame,
     goPrev,
     goPrevGame,
+    goToActIndex,
     isLightboxOpen,
-    onCloseLightbox,
+    isModalOverlayOpen,
+    onCloseOverlays,
+    onCycleViewMode,
     onToggleCrt,
     onToggleFavoriteCurrent,
     onToggleLightbox,
+    onTogglePixelCrisp,
+    onToggleShortcutHelp,
     toggleSlideshow,
   ]);
 
@@ -306,6 +355,7 @@ export function useArchiveTheater({
     slideshowProgress,
     toasts,
     goToFrame,
+    goToActIndex,
     goNext,
     goPrev,
     goNextGame,

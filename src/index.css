@@ -6,11 +6,11 @@
   --bg-sheet: #181613;
   --bg-inset: #211e19;
   --bg-hover: #28241e;
-  --rule-subtle: #2d2923;
-  --rule-strong: #433c32;
-  --ink-primary: #efe8dc;
-  --ink-secondary: #b4aa99;
-  --ink-muted: #82796b;
+  --rule-subtle: #2e2a24;
+  --rule-strong: #463f35;
+  --ink-primary: #f2ece1;
+  --ink-secondary: #c5bba9;
+  --ink-muted: #9b9182;
   --accent-crimson: #c94a2f;
   --accent-crimson-hover: #df5b3f;
   --accent-amber: #d49b35;
@@ -49,11 +49,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 잡지 아카이브 종이 지면 카드 */
+/* 잡지 아카이브 종이 지면 카드 (미세한 양각 인쇄 질감) */
 .archive-sheet {
   background-color: var(--bg-sheet);
   border: 1px solid var(--rule-subtle);
-  box-shadow: 0 1px 0 rgba(255, 248, 235, 0.03) inset, 0 10px 28px rgba(0, 0, 0, 0.34);
+  box-shadow:
+    0 1px 0 rgba(255, 248, 235, 0.035) inset,
+    0 12px 30px rgba(0, 0, 0, 0.36);
 }
 
 .archive-inset {
@@ -63,8 +65,19 @@
 
 /* 스크린샷 뮤지엄 매트 캔버스 */
 .museum-canvas {
-  background-color: #090807;
-  background-image: radial-gradient(circle at 50% 45%, rgba(239, 232, 220, 0.03), transparent 72%);
+  background-color: #080706;
+  background-image: radial-gradient(circle at 50% 45%, rgba(242, 236, 225, 0.035), transparent 74%);
+}
+
+/* 잡지 특집호 구분선 */
+.magazine-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 155, 53, 0.45) 0%,
+    rgba(70, 63, 53, 0.6) 45%,
+    rgba(46, 42, 36, 0.15) 100%
+  );
 }
 
 /* 선택형 브라운관(CRT) 미세 스캔라인 필터 (기본 OFF, 사용자 토글 ON 시에만 적용) */
@@ -101,12 +114,12 @@
 }
 
 .archive-scroll::-webkit-scrollbar-thumb {
-  background: #3a342c;
+  background: #3d362e;
   border-radius: 3px;
 }
 
 .archive-scroll::-webkit-scrollbar-thumb:hover {
-  background: #534a3f;
+  background: #574e42;
 }
 
 /* 아이폰 하단 홈 인디케이터 안전 여백 */
@@ -114,10 +127,10 @@
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* 프레임 전환 시 미세한 페이드인 */
+/* 프레임 전환 시 어두운 깜빡임 없는 부드러운 리빌 */
 @keyframes frameReveal {
   from {
-    opacity: 0.72;
+    opacity: 0.84;
   }
   to {
     opacity: 1;
@@ -125,5 +138,5 @@
 }
 
 .animate-frame-reveal {
-  animation: frameReveal 180ms ease-out;
+  animation: frameReveal 150ms ease-out;
 }

@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   BookOpen,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Cpu,
   Disc,
   Grid2x2,
@@ -14,6 +17,7 @@ import {
   Play,
   Quote,
   Repeat,
+  Share2,
   SkipBack,
   SkipForward,
   Sparkles,
@@ -30,6 +34,7 @@ import type {
 interface ScreenshotStageProps {
   activeItem: FlatFrameItem | null;
   currentGameFrames: FlatFrameItem[];
+  totalGamesCount: number;
   totalFilteredFrames: number;
   isSlideshowPlaying: boolean;
   slideshowProgress: number;
@@ -54,28 +59,31 @@ interface ScreenshotStageProps {
   onToggleCrt: () => void;
   onTogglePixelCrisp: () => void;
   onToggleFavorite: (frameKey: string) => void;
+  onShareCurrent: () => void;
+  onSwitchToMagazine: () => void;
   onOpenLightbox: () => void;
   onDismissToast: (id: number) => void;
 }
 
 const SCENE_BADGE_STYLES: Record<SceneType, string> = {
-  오프닝: 'bg-[#6d8fa8]/20 text-[#a8cbe4] border-[#6d8fa8]/40',
-  명장면: 'bg-[#d49b35]/20 text-[#f1c771] border-[#d49b35]/40',
-  보스전: 'bg-[#c94a2f]/25 text-[#f7a896] border-[#c94a2f]/45',
-  엔딩: 'bg-[#6f9469]/25 text-[#a7cfa0] border-[#6f9469]/45',
+  오프닝: 'bg-[#6d8fa8]/20 text-[#b4d4eb] border-[#6d8fa8]/45',
+  명장면: 'bg-[#d49b35]/20 text-[#f3ca78] border-[#d49b35]/45',
+  보스전: 'bg-[#c94a2f]/25 text-[#f7ad9c] border-[#c94a2f]/50',
+  엔딩: 'bg-[#6f9469]/25 text-[#b4dfb0] border-[#6f9469]/50',
 };
 
 const INTERVAL_OPTIONS: SlideshowIntervalSec[] = [3, 5, 8, 12];
 
 /**
  * 1996~2003 명작 원작 스크린샷 정주행 극장.
- * - 원본 4:3(640×480 / 800×600 등) 화면비를 절대 자르지 않는 object-contain 뮤지엄 매트 캔버스
- * - 모바일(아이폰 크롬) 좌우 터치 스와이프 및 하단 필름스트립 썸네일 레일 지원
- * - 모든 컨트롤, 캡션, 추억 해설, 작품 도시에 카드는 이미지 바깥에 깔끔하게 배치
+ * - 원본 4:3(640×480 / 800×600 등) 화면비를 1px도 자르지 않는 object-contain 뮤지엄 매트 캔버스
+ * - 원탭 4막(오프닝·명장면·보스전·엔딩) 내러티브 스텝 바로 기승전결 이동 지원
+ * - 모바일(아이폰 크롬)에서 스크린샷 바로 아래 캡션과 추억 해설이 한 호흡에 읽히도록 배치
  */
 export function ScreenshotStage({
   activeItem,
   currentGameFrames,
+  totalGamesCount,
   totalFilteredFrames,
   isSlideshowPlaying,
   slideshowProgress,
@@ -100,14 +108,38 @@ export function ScreenshotStage({
   onToggleCrt,
   onTogglePixelCrisp,
   onToggleFavorite,
+  onShareCurrent,
+  onSwitchToMagazine,
   onOpenLightbox,
   onDismissToast,
 }: ScreenshotStageProps) {
-  const [dossierOpen, setDossierOpen] = useState(true);
+  const [dossierOpen, setDossierOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
+  );
+  const [failedFrameKey, setFailedFrameKey] = useState<string | null>(null);
+  const [chapterBannerGameId, setChapterBannerGameId] = useState<string | null>(null);
+
+  const prevGameIdRef = useRef<string | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const activeThumbRef = useRef<HTMLButtonElement | null>(null);
 
-  // 현재 프레임 전환 시 필름스트립 내 활성 썸네일을 자연스럽게 시야 안으로 스크롤
+  // 작품이 바뀔 때 상단(이미지 바깥)에 3.5초간 챕터 프롤로그 배너 표시
+  useEffect(() => {
+    const gid = activeItem?.game.gameId ?? null;
+    if (!gid) return undefined;
+    if (prevGameIdRef.current && prevGameIdRef.current !== gid) {
+      setChapterBannerGameId(gid);
+      const timer = window.setTimeout(() => {
+        setChapterBannerGameId((curr) => (curr === gid ? null : curr));
+      }, 3500);
+      prevGameIdRef.current = gid;
+      return () => window.clearTimeout(timer);
+    }
+    prevGameIdRef.current = gid;
+    return undefined;
+  }, [activeItem?.game.gameId]);
+
+  // 현재 프레임 전환 시 필름스트립 내 활성 썸네일을 자연스럽게 중앙 스크롤
   useEffect(() => {
     if (activeThumbRef.current && typeof activeThumbRef.current.scrollIntoView === 'function') {
       activeThumbRef.current.scrollIntoView({
@@ -117,6 +149,30 @@ export function ScreenshotStage({
       });
     }
   }, [activeItem?.frameKey]);
+
+  // 현재 작품의 4막 그룹 계산 (원탭 막 전환 및 막별 진행 도트 표시용)
+  const actGroups = useMemo(() => {
+    const groups: Array<{
+      sceneId: string;
+      sceneType: SceneType;
+      sceneTitle: string;
+      frames: FlatFrameItem[];
+    }> = [];
+    for (const fr of currentGameFrames) {
+      const last = groups[groups.length - 1];
+      if (last && last.sceneId === fr.scene.sceneId) {
+        last.frames.push(fr);
+      } else {
+        groups.push({
+          sceneId: fr.scene.sceneId,
+          sceneType: fr.scene.sceneType,
+          sceneTitle: fr.scene.sceneTitle,
+          frames: [fr],
+        });
+      }
+    }
+    return groups;
+  }, [currentGameFrames]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length !== 1) return;
@@ -140,13 +196,15 @@ export function ScreenshotStage({
   if (!activeItem) {
     return (
       <section className="archive-sheet rounded-lg p-8 text-center">
-        <p className="text-sm text-[#b4aa99]">표시할 원작 스크린샷이 없습니다.</p>
+        <p className="text-sm text-[#c5bba9]">표시할 원작 스크린샷이 없습니다.</p>
       </section>
     );
   }
 
   const isFavorite = favoriteFrameKeys.has(activeItem.frameKey);
   const isViewed = viewedFrameKeys.has(activeItem.frameKey);
+  const hasImgError = failedFrameKey === activeItem.frameKey;
+  const showChapterBanner = chapterBannerGameId === activeItem.game.gameId;
 
   return (
     <section aria-label="원작 스크린샷 화보 정주행 극장" className="flex flex-col gap-3.5">
@@ -163,7 +221,7 @@ export function ScreenshotStage({
                     ? 'border-[#d49b35]/50 bg-[#261f14] text-[#f3ca78]'
                     : toast.level === 'error'
                       ? 'border-[#c94a2f]/60 bg-[#2a1714] text-[#f7b1a1]'
-                      : 'border-[#4a4238] bg-[#211e19] text-[#efe8dc]'
+                      : 'border-[#4a4238] bg-[#211e19] text-[#f2ece1]'
               }`}
             >
               <span>{toast.message}</span>
@@ -180,15 +238,45 @@ export function ScreenshotStage({
         </div>
       )}
 
+      {/* 작품 전환 프롤로그 스트립 (새 게임 진입 시 극적 전환감 부여 · 비차단) */}
+      {showChapterBanner && (
+        <div
+          id="chapter-transition-banner"
+          className="animate-frame-reveal flex items-center justify-between gap-3 rounded-md border border-[#d49b35]/45 bg-[#1e1913] px-3.5 py-2.5 text-xs"
+        >
+          <div className="min-w-0">
+            <div className="font-mono-code text-[10px] font-semibold tracking-wider text-[#d49b35]">
+              CHAPTER {String(activeItem.gameIndex + 1).padStart(2, '0')} /{' '}
+              {String(totalGamesCount).padStart(2, '0')} · {activeItem.game.year} ·{' '}
+              {activeItem.game.genre}
+            </div>
+            <p className="font-editorial mt-0.5 truncate text-sm font-bold text-[#f2ece1]">
+              {activeItem.game.title}{' '}
+              <span className="font-normal text-[#c5bba9]">
+                — {activeItem.game.dossier.iconicQuote}
+              </span>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setChapterBannerGameId(null)}
+            aria-label="작품 전환 배너 닫기"
+            className="shrink-0 rounded p-1 text-[#9b9182] hover:text-[#f2ece1]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       {/* 메인 극장 카드 */}
       <div className="archive-sheet overflow-hidden rounded-lg">
         {/* 상단 극장 헤더 스트립 (이미지 외부) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a2620] bg-[#141210] px-3.5 py-2.5 sm:px-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2e2a24] bg-[#141210] px-3.5 py-2.5 sm:px-4">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="font-mono-code rounded bg-[#c94a2f]/20 px-2 py-0.5 text-[11px] font-semibold text-[#ec775e]">
+            <span className="font-mono-code rounded bg-[#c94a2f]/25 px-2 py-0.5 text-[11px] font-semibold text-[#f0836c]">
               {activeItem.game.year}
             </span>
-            <h2 className="font-editorial truncate text-base font-bold text-[#efe8dc] sm:text-lg">
+            <h2 className="font-editorial truncate text-base font-bold text-[#f2ece1] sm:text-lg">
               {activeItem.game.title}
             </h2>
             <span
@@ -199,26 +287,80 @@ export function ScreenshotStage({
               {activeItem.scene.sceneType}
             </span>
             {activeItem.frame.momentTag && (
-              <span className="hidden rounded bg-[#231f1a] px-2 py-0.5 text-[11px] text-[#cfc6b7] sm:inline">
+              <span className="hidden rounded bg-[#231f1a] px-2 py-0.5 text-[11px] text-[#d8d0c3] sm:inline">
                 {activeItem.frame.momentTag}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] text-[#82796b]">
-            <span className="font-mono-code text-[#d49b35]">
+          <div className="flex items-center gap-2 text-[11px] text-[#9b9182]">
+            <span className="font-mono-code text-[#e5b352]">
               작품 {activeItem.frameIndexInGame + 1}/{activeItem.totalFramesInGame}장
             </span>
             <span className="hidden sm:inline">·</span>
             <span className="font-mono-code hidden sm:inline">
               전체 {activeItem.flatIndex + 1}/{totalFilteredFrames}
             </span>
-            <span className="hidden sm:inline">·</span>
-            <span className="font-mono-code hidden text-[#8e8577] md:inline">
+            <span className="hidden md:inline">·</span>
+            <span className="font-mono-code hidden md:inline">
               {activeItem.frame.width}×{activeItem.frame.height}
             </span>
           </div>
         </div>
+
+        {/* 4막 내러티브 스텝 바 (모바일·데스크톱 어디서나 오프닝→명장면→보스전→엔딩 원탭 점프) */}
+        {actGroups.length > 1 && (
+          <div
+            id="stage-act-stepper"
+            role="navigation"
+            aria-label={`${activeItem.game.title} 4막 장면 이동`}
+            className="grid grid-cols-4 gap-1 border-b border-[#292520] bg-[#12100e] px-2.5 py-2 sm:px-4"
+          >
+            {actGroups.map((act, actIdx) => {
+              const isActActive = act.sceneId === activeItem.scene.sceneId;
+              return (
+                <button
+                  key={act.sceneId}
+                  id={`stage-act-btn-${act.sceneId}`}
+                  type="button"
+                  onClick={() => onSelectFrame(act.frames[0].flatIndex)}
+                  aria-current={isActActive ? 'step' : undefined}
+                  title={`${actIdx + 1}막 ${act.sceneType}: ${act.sceneTitle} (단축키 ${actIdx + 1})`}
+                  className={`flex flex-col items-center justify-center gap-1 rounded px-1.5 py-1.5 text-center transition-colors sm:flex-row sm:justify-between sm:px-2.5 ${
+                    isActActive
+                      ? 'border border-[#c94a2f]/70 bg-[#261c17] text-[#f2ece1]'
+                      : 'border border-[#27231e] bg-[#181613] text-[#9b9182] hover:border-[#3f382f] hover:text-[#dfd8cb]'
+                  }`}
+                >
+                  <span className="text-[11px] font-semibold">
+                    <span className="font-mono-code mr-1 hidden text-[10px] opacity-75 sm:inline">
+                      {actIdx + 1}막
+                    </span>
+                    {act.sceneType}
+                  </span>
+                  <span className="flex items-center gap-1" aria-hidden="true">
+                    {act.frames.map((fr) => {
+                      const isCurrentDot = fr.frameKey === activeItem.frameKey;
+                      const isDotViewed = viewedFrameKeys.has(fr.frameKey);
+                      return (
+                        <span
+                          key={fr.frameKey}
+                          className={`h-1.5 rounded-full transition-all ${
+                            isCurrentDot
+                              ? 'w-3 bg-[#ec775e]'
+                              : isDotViewed
+                                ? 'w-1.5 bg-[#8eb987]'
+                                : 'w-1.5 bg-[#463f35]'
+                          }`}
+                        />
+                      );
+                    })}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* 뮤지엄 매트 스크린샷 스테이지 (오버레이 제로, 원본 4:3 비율 100% 보존) */}
         <div
@@ -227,22 +369,42 @@ export function ScreenshotStage({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div
-            className={`relative flex h-full w-full items-center justify-center ${
-              crtScanlines ? 'crt-scanlines' : ''
-            }`}
-          >
-            <img
-              id="stage-active-image"
-              key={activeItem.frameKey}
-              src={activeItem.frame.src}
-              alt={`${activeItem.game.title} ${activeItem.scene.sceneType} — ${activeItem.frame.caption}`}
-              onClick={onOpenLightbox}
-              className={`animate-frame-reveal max-h-full max-w-full cursor-zoom-in select-none rounded-[2px] border border-[#25211c] object-contain shadow-[0_12px_36px_rgba(0,0,0,0.65)] ${
-                pixelCrisp ? 'pixel-crisp' : ''
+          {hasImgError ? (
+            <div className="flex max-w-sm flex-col items-center gap-2.5 rounded-md border border-[#463f35] bg-[#171411] p-5 text-center text-xs">
+              <AlertTriangle className="h-6 w-6 text-[#d49b35]" aria-hidden="true" />
+              <p className="font-semibold text-[#f2ece1]">
+                이 스크린샷 이미지를 불러오지 못했습니다.
+              </p>
+              <p className="text-[#9b9182]">
+                사용자 추가 이미지 주소가 만료되었거나 네트워크 연결이 일시적으로 지연되었습니다.
+              </p>
+              <button
+                type="button"
+                onClick={onNextFrame}
+                className="rounded bg-[#c94a2f] px-3 py-1.5 font-semibold text-white hover:bg-[#df5b3f]"
+              >
+                다음 장면으로 이동
+              </button>
+            </div>
+          ) : (
+            <div
+              className={`relative flex h-full w-full items-center justify-center ${
+                crtScanlines ? 'crt-scanlines' : ''
               }`}
-            />
-          </div>
+            >
+              <img
+                id="stage-active-image"
+                key={activeItem.frameKey}
+                src={activeItem.frame.src}
+                alt={`${activeItem.game.title} ${activeItem.scene.sceneType} — ${activeItem.frame.caption}`}
+                onClick={onOpenLightbox}
+                onError={() => setFailedFrameKey(activeItem.frameKey)}
+                className={`animate-frame-reveal max-h-full max-w-full cursor-zoom-in select-none rounded-[2px] border border-[#25211c] object-contain shadow-[0_12px_36px_rgba(0,0,0,0.65)] ${
+                  pixelCrisp ? 'pixel-crisp' : ''
+                }`}
+              />
+            </div>
+          )}
         </div>
 
         {/* 슬라이드쇼 진행 바 (이미지 바로 아래 3px 얇은 레일) */}
@@ -253,61 +415,96 @@ export function ScreenshotStage({
           />
         </div>
 
-        {/* 현장 캡션 바 (이미지 바로 아래 외부) */}
-        <div className="flex flex-col gap-2 border-b border-[#2a2620] bg-[#161411] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#d49b35]">
-              <span>{activeItem.scene.sceneTitle}</span>
-              {isViewed && (
-                <span className="inline-flex items-center gap-0.5 text-[#86b17f]">
-                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                  감상
-                </span>
-              )}
+        {/* 현장 캡션 + 현재 막 추억 해설 통합 섹션 (모바일에서도 사진 바로 아래에서 즉시 읽힘!) */}
+        <div className="border-b border-[#2e2a24] bg-[#161411] px-3.5 py-3.5 sm:px-4">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#e5b352]">
+                <span>{activeItem.scene.sceneTitle}</span>
+                {activeItem.frame.momentTag && (
+                  <span className="rounded bg-[#24201b] px-1.5 py-0.5 text-[10px] font-medium text-[#d8d0c3] sm:hidden">
+                    {activeItem.frame.momentTag}
+                  </span>
+                )}
+                {isViewed && (
+                  <span className="inline-flex items-center gap-0.5 text-[#8eb987]">
+                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                    감상
+                  </span>
+                )}
+              </div>
+              <p
+                id="stage-frame-caption"
+                className="mt-1 break-keep text-sm font-semibold leading-relaxed text-[#f2ece1]"
+              >
+                {activeItem.frame.caption}
+              </p>
             </div>
-            <p id="stage-frame-caption" className="mt-0.5 text-sm font-medium leading-relaxed text-[#efe8dc]">
-              {activeItem.frame.caption}
-            </p>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+              <button
+                id="btn-favorite-current"
+                type="button"
+                onClick={() => onToggleFavorite(activeItem.frameKey)}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  isFavorite
+                    ? 'border-[#d49b35] bg-[#d49b35]/20 text-[#f3ca78]'
+                    : 'border-[#353029] bg-[#211e19] text-[#d8d0c3] hover:border-[#4e463a]'
+                }`}
+              >
+                <Star
+                  className="h-3.5 w-3.5"
+                  fill={isFavorite ? 'currentColor' : 'none'}
+                  aria-hidden="true"
+                />
+                <span>{isFavorite ? '스크랩됨' : '스크랩'}</span>
+              </button>
+
+              <button
+                id="btn-share-current"
+                type="button"
+                onClick={onShareCurrent}
+                title="이 명장면 링크 공유 또는 복사"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#353029] bg-[#211e19] px-2.5 py-1.5 text-xs font-medium text-[#d8d0c3] transition-colors hover:border-[#d49b35] hover:text-[#f2ece1]"
+              >
+                <Share2 className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
+                <span>공유</span>
+              </button>
+
+              <button
+                id="btn-open-lightbox"
+                type="button"
+                onClick={onOpenLightbox}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#353029] bg-[#211e19] px-2.5 py-1.5 text-xs font-medium text-[#f2ece1] transition-colors hover:border-[#c94a2f] hover:bg-[#2a231e]"
+              >
+                <Maximize2 className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
+                <span>전체화면 확대</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              id="btn-favorite-current"
-              type="button"
-              onClick={() => onToggleFavorite(activeItem.frameKey)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                isFavorite
-                  ? 'border-[#d49b35] bg-[#d49b35]/20 text-[#f3ca78]'
-                  : 'border-[#332e27] bg-[#211e19] text-[#cfc6b7] hover:border-[#4c4438]'
-              }`}
-            >
-              <Star
-                className="h-3.5 w-3.5"
-                fill={isFavorite ? 'currentColor' : 'none'}
-                aria-hidden="true"
-              />
-              <span>{isFavorite ? '스크랩됨' : '추억 스크랩'}</span>
-            </button>
-
-            <button
-              id="btn-open-lightbox"
-              type="button"
-              onClick={onOpenLightbox}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#332e27] bg-[#211e19] px-2.5 py-1.5 text-xs font-medium text-[#efe8dc] transition-colors hover:border-[#c94a2f] hover:bg-[#2a231e]"
-            >
-              <Maximize2 className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
-              <span>전체화면 확대</span>
-            </button>
+          {/* 추억 해설: 스크린샷과 캡션 바로 아래 연결되어 스크롤 없이도 감성을 전달 */}
+          <div className="mt-3 rounded-md border border-[#2a251f] bg-[#12100d] px-3 py-2.5">
+            <p className="break-keep text-xs leading-6 text-[#cfc6b7] sm:text-[13px]">
+              {activeItem.scene.nostalgiaNote}
+            </p>
           </div>
         </div>
 
         {/* 필름스트립 썸네일 레일 (현재 게임의 모든 원작 스크린샷 한눈에 점프) */}
-        <div className="border-b border-[#2a2620] bg-[#12100e] px-3 py-2.5 sm:px-4">
-          <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#82796b]">
+        <div className="border-b border-[#2e2a24] bg-[#12100e] px-3 py-2.5 sm:px-4">
+          <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#9b9182]">
             <span className="font-mono-code tracking-wide">
               FILMSTRIP // {activeItem.game.title} ({currentGameFrames.length}장)
             </span>
-            <span className="hidden sm:inline">← → 키보드 전환 · 사진 클릭 확대 · 모바일 좌우 스와이프</span>
+            <button
+              type="button"
+              onClick={onSwitchToMagazine}
+              className="inline-flex items-center gap-1 font-medium text-[#e5b352] hover:text-[#f7d894]"
+            >
+              <BookOpen className="h-3 w-3" aria-hidden="true" />
+              <span>이 작품 잡지 특집호로 통독 →</span>
+            </button>
           </div>
           <div className="archive-scroll flex gap-2 overflow-x-auto pb-1">
             {currentGameFrames.map((fr, idx) => {
@@ -324,7 +521,7 @@ export function ScreenshotStage({
                   className={`group relative flex w-24 shrink-0 flex-col overflow-hidden rounded border text-left transition-all sm:w-28 ${
                     isCurrent
                       ? 'border-[#c94a2f] bg-[#261c17] ring-1 ring-[#c94a2f]/60'
-                      : 'border-[#2c2822] bg-[#1a1815] opacity-75 hover:border-[#4b4338] hover:opacity-100'
+                      : 'border-[#2e2a24] bg-[#1a1815] opacity-80 hover:border-[#4b4338] hover:opacity-100'
                   }`}
                 >
                   <div className="relative aspect-[4/3] w-full bg-[#090807]">
@@ -346,12 +543,12 @@ export function ScreenshotStage({
                   <div className="flex items-center justify-between gap-1 px-1.5 py-1 text-[10px]">
                     <span
                       className={`font-mono-code font-semibold ${
-                        isCurrent ? 'text-[#ec775e]' : 'text-[#9e9485]'
+                        isCurrent ? 'text-[#f0836c]' : 'text-[#a89e8e]'
                       }`}
                     >
                       #{String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="truncate text-[#b4aa99]">{fr.scene.sceneType}</span>
+                    <span className="truncate text-[#c5bba9]">{fr.scene.sceneType}</span>
                   </div>
                 </button>
               );
@@ -359,20 +556,20 @@ export function ScreenshotStage({
           </div>
         </div>
 
-        {/* 메인 정주행 컨트롤 바 (스크린샷 외부 하단) */}
-        <div className="flex flex-col gap-3 bg-[#181613] px-3.5 py-3 sm:px-4">
+        {/* 정주행 컨트롤 & 화면 효과 바 (모바일에서는 하단 독 바와 중복되는 버튼을 숨겨 간결화) */}
+        <div className="flex flex-col gap-2.5 bg-[#181613] px-3.5 py-3 sm:px-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* 좌측: 이전/다음 작품·장면 & 자동 정주행 */}
+            {/* 데스크톱 전체 재생 컨트롤 + 모바일 이전/다음 작품 스킵 */}
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 id="btn-prev-game"
                 type="button"
                 onClick={onPrevGame}
                 title="이전 게임으로 이동 (↑)"
-                className="inline-flex items-center gap-1 rounded-md border border-[#332e27] bg-[#211e19] px-2 py-2 text-xs text-[#b4aa99] hover:bg-[#2a2620] hover:text-[#efe8dc]"
+                className="inline-flex items-center gap-1 rounded-md border border-[#353029] bg-[#211e19] px-2.5 py-1.5 text-xs text-[#c5bba9] hover:bg-[#2a2620] hover:text-[#f2ece1]"
               >
                 <SkipBack className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">이전 작품</span>
+                <span>이전 작품</span>
               </button>
 
               <button
@@ -380,7 +577,7 @@ export function ScreenshotStage({
                 type="button"
                 onClick={onPrevFrame}
                 title="이전 스크린샷 (←)"
-                className="inline-flex items-center gap-1 rounded-md border border-[#3a332a] bg-[#24201b] px-3 py-2 text-xs font-medium text-[#efe8dc] hover:border-[#554b3e] hover:bg-[#2d2821]"
+                className="hidden items-center gap-1 rounded-md border border-[#3a332a] bg-[#24201b] px-3 py-1.5 text-xs font-medium text-[#f2ece1] hover:border-[#554b3e] hover:bg-[#2d2821] md:inline-flex"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 <span>이전</span>
@@ -391,11 +588,7 @@ export function ScreenshotStage({
                 type="button"
                 onClick={onToggleSlideshow}
                 title="자동 슬라이드쇼 시작/일시정지 (Space)"
-                className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
-                  isSlideshowPlaying
-                    ? 'bg-[#c94a2f] text-white hover:bg-[#df5b3f]'
-                    : 'bg-[#c94a2f] text-white hover:bg-[#df5b3f]'
-                }`}
+                className="hidden items-center gap-1.5 rounded-md bg-[#c94a2f] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#df5b3f] md:inline-flex"
               >
                 {isSlideshowPlaying ? (
                   <>
@@ -415,7 +608,7 @@ export function ScreenshotStage({
                 type="button"
                 onClick={onNextFrame}
                 title="다음 스크린샷 (→)"
-                className="inline-flex items-center gap-1 rounded-md border border-[#3a332a] bg-[#24201b] px-3 py-2 text-xs font-medium text-[#efe8dc] hover:border-[#554b3e] hover:bg-[#2d2821]"
+                className="hidden items-center gap-1 rounded-md border border-[#3a332a] bg-[#24201b] px-3 py-1.5 text-xs font-medium text-[#f2ece1] hover:border-[#554b3e] hover:bg-[#2d2821] md:inline-flex"
               >
                 <span>다음</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -426,19 +619,19 @@ export function ScreenshotStage({
                 type="button"
                 onClick={onNextGame}
                 title="다음 게임으로 이동 (↓)"
-                className="inline-flex items-center gap-1 rounded-md border border-[#332e27] bg-[#211e19] px-2 py-2 text-xs text-[#b4aa99] hover:bg-[#2a2620] hover:text-[#efe8dc]"
+                className="inline-flex items-center gap-1 rounded-md border border-[#353029] bg-[#211e19] px-2.5 py-1.5 text-xs text-[#c5bba9] hover:bg-[#2a2620] hover:text-[#f2ece1]"
               >
-                <span className="hidden sm:inline">다음 작품</span>
+                <span>다음 작품</span>
                 <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* 우측: 슬라이드 속도, 반복, CRT/도트 토글 */}
+            {/* 우측: 슬라이드 속도, 작품 반복, CRT/도트 선명 토글 */}
             <div className="flex flex-wrap items-center gap-1.5">
               <div
                 role="group"
                 aria-label="슬라이드쇼 전환 간격"
-                className="inline-flex items-center rounded-md border border-[#332e27] bg-[#141210] p-0.5"
+                className="inline-flex items-center rounded-md border border-[#353029] bg-[#141210] p-0.5"
               >
                 {INTERVAL_OPTIONS.map((sec) => (
                   <button
@@ -449,7 +642,7 @@ export function ScreenshotStage({
                     className={`font-mono-code rounded px-2 py-1 text-[11px] transition-colors ${
                       slideshowSeconds === sec
                         ? 'bg-[#2c2720] font-semibold text-[#e7be6d]'
-                        : 'text-[#82796b] hover:text-[#cfc6b7]'
+                        : 'text-[#9b9182] hover:text-[#d8d0c3]'
                     }`}
                   >
                     {sec}초
@@ -464,7 +657,7 @@ export function ScreenshotStage({
                 className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
                   loopCurrentGame
                     ? 'border-[#d49b35] bg-[#d49b35]/20 text-[#f3ca78]'
-                    : 'border-[#332e27] bg-[#211e19] text-[#b4aa99] hover:text-[#efe8dc]'
+                    : 'border-[#353029] bg-[#211e19] text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
                 <Repeat className="h-3.5 w-3.5" aria-hidden="true" />
@@ -479,7 +672,7 @@ export function ScreenshotStage({
                 className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
                   crtScanlines
                     ? 'border-[#6f9469] bg-[#6f9469]/20 text-[#b4dfb0]'
-                    : 'border-[#332e27] bg-[#211e19] text-[#b4aa99] hover:text-[#efe8dc]'
+                    : 'border-[#353029] bg-[#211e19] text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
                 <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
@@ -490,11 +683,11 @@ export function ScreenshotStage({
                 id="btn-toggle-pixel"
                 type="button"
                 onClick={onTogglePixelCrisp}
-                title="2D 도트 픽셀 선명화 토글"
+                title="2D 도트 픽셀 선명화 토글 (P)"
                 className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
                   pixelCrisp
                     ? 'border-[#6d8fa8] bg-[#6d8fa8]/20 text-[#b6d5ec]'
-                    : 'border-[#332e27] bg-[#211e19] text-[#b4aa99] hover:text-[#efe8dc]'
+                    : 'border-[#353029] bg-[#211e19] text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
                 <Grid2x2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -520,7 +713,7 @@ export function ScreenshotStage({
                 id="btn-resume-frame"
                 type="button"
                 onClick={onResumeLastFrame}
-                className="inline-flex items-center gap-1 rounded border border-[#3a332a] bg-[#211e19] px-2.5 py-1 text-[11px] text-[#d7cfc2] hover:border-[#d49b35] hover:text-white"
+                className="inline-flex items-center gap-1 rounded border border-[#3a332a] bg-[#211e19] px-2.5 py-1 text-[11px] text-[#dfd8cb] hover:border-[#d49b35] hover:text-white"
               >
                 <span>이어보기: {resumeItem.game.title} ({resumeItem.scene.sceneType})</span>
               </button>
@@ -529,77 +722,83 @@ export function ScreenshotStage({
         </div>
       </div>
 
-      {/* 현재 장면 추억 해설 + 작품 도시에 (PC 게임 잡지 특집 지면 스타일) */}
-      <article className="archive-sheet rounded-lg p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#2a2620] pb-3.5">
-          <div>
+      {/* 작품 도감 & 잡지 회고 칼럼 카드 (데스크톱 기본 펼침 / 모바일 원탭 접이식) */}
+      <article className="archive-sheet rounded-lg p-3.5 sm:p-5">
+        <button
+          id="btn-toggle-dossier"
+          type="button"
+          onClick={() => setDossierOpen((prev) => !prev)}
+          aria-expanded={dossierOpen}
+          className="flex w-full items-center justify-between gap-3 text-left"
+        >
+          <div className="min-w-0">
             <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#d49b35]">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>추억 해설 · {activeItem.scene.sceneType}</span>
+              <span>ARCHIVE DOSSIER · 당시 패키지 제원 및 잡지 회고 칼럼</span>
             </div>
-            <h3 className="font-editorial mt-1 text-base font-bold text-[#efe8dc] sm:text-lg">
-              {activeItem.scene.sceneTitle}
+            <h3 className="font-editorial mt-1 truncate text-base font-bold text-[#f2ece1]">
+              [{activeItem.game.year}] {activeItem.game.title}{' '}
+              <span className="text-xs font-normal text-[#9b9182]">
+                ({activeItem.game.dossier.developer})
+              </span>
             </h3>
           </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded border border-[#353029] bg-[#211e19] px-2.5 py-1 text-[11px] text-[#c5bba9]">
+            <span>{dossierOpen ? '접기' : '펼치기'}</span>
+            {dossierOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => setDossierOpen((prev) => !prev)}
-            className="rounded border border-[#332e27] bg-[#211e19] px-2.5 py-1 text-[11px] text-[#b4aa99] hover:text-[#efe8dc]"
-          >
-            {dossierOpen ? '작품 정보 접기' : '작품 정보 펼치기'}
-          </button>
-        </div>
-
-        <p className="mt-3 text-sm leading-7 text-[#d7cfc2]">{activeItem.scene.nostalgiaNote}</p>
-
-        {/* 작품 도시에 카드 */}
         {dossierOpen && (
-          <div className="mt-4 rounded-md border border-[#2d2923] bg-[#141210] p-3.5 sm:p-4">
+          <div className="mt-3.5 rounded-md border border-[#2e2a24] bg-[#141210] p-3.5 sm:p-4">
             <div className="flex items-start gap-2.5 border-b border-[#26221d] pb-3">
               <Quote className="mt-0.5 h-4 w-4 shrink-0 text-[#c94a2f]" aria-hidden="true" />
-              <p className="font-editorial text-sm font-semibold text-[#efe8dc]">
+              <p className="font-editorial break-keep text-sm font-semibold text-[#f2ece1]">
                 {activeItem.game.dossier.iconicQuote}
               </p>
             </div>
 
-            <dl className="mt-3 grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="mt-3 grid grid-cols-2 gap-2.5 text-xs lg:grid-cols-4">
               <div className="archive-inset rounded px-2.5 py-2">
-                <dt className="flex items-center gap-1 text-[10px] text-[#82796b]">
+                <dt className="flex items-center gap-1 text-[10px] text-[#9b9182]">
                   <Calendar className="h-3 w-3 text-[#d49b35]" aria-hidden="true" />
                   출시일
                 </dt>
-                <dd className="mt-0.5 font-medium text-[#efe8dc]">
+                <dd className="mt-0.5 font-medium text-[#f2ece1]">
                   {activeItem.game.dossier.releaseDate}
                 </dd>
               </div>
               <div className="archive-inset rounded px-2.5 py-2">
-                <dt className="text-[10px] text-[#82796b]">개발 · 유통</dt>
-                <dd className="mt-0.5 font-medium text-[#efe8dc]">
+                <dt className="text-[10px] text-[#9b9182]">개발 · 유통</dt>
+                <dd className="mt-0.5 font-medium text-[#f2ece1]">
                   {activeItem.game.dossier.developer}
                 </dd>
               </div>
               <div className="archive-inset rounded px-2.5 py-2">
-                <dt className="flex items-center gap-1 text-[10px] text-[#82796b]">
+                <dt className="flex items-center gap-1 text-[10px] text-[#9b9182]">
                   <Cpu className="h-3 w-3 text-[#6d8fa8]" aria-hidden="true" />
                   원작 해상도
                 </dt>
-                <dd className="font-mono-code mt-0.5 font-medium text-[#efe8dc]">
+                <dd className="font-mono-code mt-0.5 font-medium text-[#f2ece1]">
                   {activeItem.game.dossier.nativeResolution}
                 </dd>
               </div>
               <div className="archive-inset rounded px-2.5 py-2">
-                <dt className="flex items-center gap-1 text-[10px] text-[#82796b]">
+                <dt className="flex items-center gap-1 text-[10px] text-[#9b9182]">
                   <Disc className="h-3 w-3 text-[#6f9469]" aria-hidden="true" />
                   당시 매체 사양
                 </dt>
-                <dd className="mt-0.5 font-medium text-[#efe8dc]">
+                <dd className="mt-0.5 font-medium text-[#f2ece1]">
                   {activeItem.game.dossier.mediaSpec}
                 </dd>
               </div>
             </dl>
 
-            <p className="mt-3 text-xs leading-6 text-[#b4aa99]">
+            <p className="mt-3 break-keep text-xs leading-6 text-[#c5bba9]">
               {activeItem.game.dossier.magazineColumn}
             </p>
 
@@ -607,7 +806,7 @@ export function ScreenshotStage({
               {activeItem.game.dossier.keywords.map((kw) => (
                 <span
                   key={kw}
-                  className="rounded border border-[#2f2b25] bg-[#1c1a16] px-2 py-0.5 text-[11px] text-[#a59b8c]"
+                  className="rounded border border-[#2f2b25] bg-[#1c1a16] px-2 py-0.5 text-[11px] text-[#b4aa99]"
                 >
                   #{kw}
                 </span>

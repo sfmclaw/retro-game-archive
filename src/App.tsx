@@ -1,17 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
+  BookOpenText,
   Camera,
   Film,
+  Keyboard,
   LayoutGrid,
   List,
   SlidersHorizontal,
   Star,
+  X,
 } from 'lucide-react';
 import { ArchiveEditor } from './components/ArchiveEditor';
 import { ChronologyTimeline } from './components/ChronologyTimeline';
 import { GalleryGridView } from './components/GalleryGridView';
 import { LightboxModal } from './components/LightboxModal';
+import { MagazineStoryView } from './components/MagazineStoryView';
 import { MobileDockBar } from './components/MobileDockBar';
 import { SceneIndexPanel } from './components/SceneIndexPanel';
 import { ScreenshotStage } from './components/ScreenshotStage';
@@ -32,15 +36,36 @@ import {
   saveUserState,
   validateAndSanitizeArchive,
 } from './utils/archiveStorage';
+import {
+  buildArchiveHash,
+  buildShareUrl,
+  parseArchiveHash,
+  shareOrCopyLink,
+} from './utils/deepLink';
 
 type SidebarTab = 'index' | 'editor';
+
+const SHORTCUT_ITEMS: Array<{ key: string; desc: string }> = [
+  { key: '← / →', desc: '이전 / 다음 원작 스크린샷 전환' },
+  { key: '↑ / ↓', desc: '이전 / 다음 명작 게임으로 이동' },
+  { key: '1 ~ 4', desc: '현재 작품의 1막(오프닝)~4막(엔딩) 즉시 점프' },
+  { key: 'Space', desc: '자동 화보 정주행 시작 / 일시정지' },
+  { key: 'M', desc: '감상 모드 순환 (정주행 극장 · 잡지 특집호 · 전체 화보)' },
+  { key: 'F', desc: '전체화면 확대 라이트박스 열기 / 닫기' },
+  { key: 'C / P', desc: 'CRT 브라운관 스캔라인 / 2D 도트 선명화 토글' },
+  { key: 'S', desc: '현재 장면을 내 추억 스크랩북에 저장 / 해제' },
+  { key: 'Esc', desc: '전체화면 · 모바일 목차 · 단축키 창 닫기' },
+];
 
 export function App() {
   const [defaultArchive, setDefaultArchive] = useState<ArchiveData | null>(null);
   const [archive, setArchive] = useState<ArchiveData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [viewMode, setViewMode] = useState<ViewMode>('theater');
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    if (typeof window === 'undefined') return 'theater';
+    return parseArchiveHash(window.location.hash).mode ?? 'theater';
+  });
   const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
   const [selectedGenre, setSelectedGenre] = useState<string>('all');
   const [selectedSceneType, setSelectedSceneType] = useState<SceneType | 'all'>('all');
@@ -50,10 +75,13 @@ export function App() {
   const [activeFlatIndex, setActiveFlatIndex] = useState<number>(0);
   const [loopCurrentGame, setLoopCurrentGame] = useState<boolean>(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
+  const [isMobileIndexOpen, setIsMobileIndexOpen] = useState<boolean>(false);
+  const [isShortcutHelpOpen, setIsShortcutHelpOpen] = useState<boolean>(false);
   const [sidebarTab, setSidebarTab] = useState<SidebarTab>('index');
   const [editorResetVersion, setEditorResetVersion] = useState<number>(0);
 
   const [userState, setUserState] = useState<ArchiveUserState>(() => loadUserState());
+  const initialDeepLinkAppliedRef = useRef<boolean>(false);
 
   // 상대 경로(./data/archive.json)로 시각 검증 완료된 원작 스크린샷 아카이브 로드
   useEffect(() => {
@@ -85,6 +113,16 @@ export function App() {
     };
   }, []);
 
+  // 모바일 목차 드로어 오픈 시 배경 스크롤 잠금
+  useEffect(() => {
+    if (!isMobileIndexOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isMobileIndexOpen]);
+
   const allGames = useMemo(() => archive?.games ?? [], [archive]);
 
   const years = useMemo(
@@ -104,7 +142,6 @@ export function App() {
     [userState.favoriteFrameKeys],
   );
 
-  // 전체 아카이브 프레임 총합
   const totalAllFrames = useMemo(
     () =>
       allGames.reduce(
@@ -200,9 +237,59 @@ export function App() {
     searchQuery,
   ]);
 
+  // 초기 URL 해시 딥링크(#game=...&frame=...&mode=...) 복원 및 외부 해시 변경 대응
+  useEffect(() => {
+    if (!archive || flatFrames.length === 0) return undefined;
+
+    const applyFromHash = (hashStr: string) => {
+      const parsed = parseArchiveHash(hashStr);
+      if (parsed.mode) {
+        setViewMode(parsed.mode);
+      }
+      if (parsed.gameId) {
+        const exactIdx = parsed.frameId
+          ? flatFrames.findIndex(
+              (f) => f.game.gameId === parsed.gameId && f.frame.id === parsed.frameId,
+            )
+          : -1;
+        const gameFirstIdx =
+          exactIdx !== -1
+            ? exactIdx
+            : flatFrames.findIndex((f) => f.game.gameId === parsed.gameId);
+        if (gameFirstIdx !== -1) {
+          setActiveFlatIndex(gameFirstIdx);
+        }
+      }
+    };
+
+    if (!initialDeepLinkAppliedRef.current) {
+      initialDeepLinkAppliedRef.current = true;
+      if (window.location.hash) {
+        applyFromHash(window.location.hash);
+      }
+    }
+
+    const onHashChange = () => applyFromHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [archive, flatFrames]);
+
   const safeActiveIndex =
     flatFrames.length > 0 ? Math.min(activeFlatIndex, flatFrames.length - 1) : 0;
   const activeItem = flatFrames[safeActiveIndex] ?? null;
+
+  // 현재 감상 위치를 URL 해시에 조용히 반영 (새로고침 및 주소창 공유 시 위치 유지)
+  useEffect(() => {
+    if (!initialDeepLinkAppliedRef.current || !activeItem) return;
+    const nextHash = buildArchiveHash({
+      gameId: activeItem.game.gameId,
+      frameId: activeItem.frame.id,
+      mode: viewMode,
+    });
+    if (nextHash && window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+  }, [activeItem, viewMode]);
 
   const currentGameFrames = useMemo(() => {
     if (!activeItem) return [];
@@ -225,6 +312,9 @@ export function App() {
   const markFrameViewed = useCallback(
     (frameKey: string) => {
       persistState((prev) => {
+        if (prev.viewedFrameKeys.includes(frameKey) && prev.lastFrameKey === frameKey) {
+          return prev;
+        }
         const nextViewed = new Set(prev.viewedFrameKeys);
         nextViewed.add(frameKey);
         return {
@@ -300,19 +390,56 @@ export function App() {
     [flatFrames, persistState],
   );
 
+  const cycleViewMode = useCallback(() => {
+    setViewMode((prev) =>
+      prev === 'theater' ? 'magazine' : prev === 'magazine' ? 'gallery' : 'theater',
+    );
+  }, []);
+
   const theater = useArchiveTheater({
     flatFrames,
     activeFlatIndex: safeActiveIndex,
     slideshowSeconds: userState.slideshowSeconds,
     loopCurrentGame,
     isLightboxOpen,
+    isModalOverlayOpen: isMobileIndexOpen || isShortcutHelpOpen,
     onActiveFlatIndexChange: handleActiveIndexChange,
     onFrameViewed: markFrameViewed,
     onToggleLightbox: () => setIsLightboxOpen((prev) => !prev),
-    onCloseLightbox: () => setIsLightboxOpen(false),
+    onCloseOverlays: () => {
+      setIsLightboxOpen(false);
+      setIsMobileIndexOpen(false);
+      setIsShortcutHelpOpen(false);
+    },
     onToggleCrt: toggleCrt,
+    onTogglePixelCrisp: togglePixelCrisp,
     onToggleFavoriteCurrent: toggleFavoriteCurrent,
+    onCycleViewMode: cycleViewMode,
+    onToggleShortcutHelp: () => setIsShortcutHelpOpen((prev) => !prev),
   });
+
+  const handleShareItem = useCallback(
+    async (item: FlatFrameItem) => {
+      const shareUrl = buildShareUrl({
+        gameId: item.game.gameId,
+        frameId: item.frame.id,
+        mode: viewMode === 'magazine' ? 'magazine' : 'theater',
+      });
+      const outcome = await shareOrCopyLink({
+        title: `[${item.game.year}] ${item.game.title} — ${item.scene.sceneType}`,
+        text: `${item.frame.caption} (1996~2003 명작 게임 원작 스크린샷 화보집)`,
+        url: shareUrl,
+      });
+      if (outcome === 'copied') {
+        theater.pushToast('success', '이 명장면의 바로가기 링크를 클립보드에 복사했습니다.');
+      } else if (outcome === 'shared') {
+        theater.pushToast('success', '명장면 바로가기 링크를 공유했습니다.');
+      } else if (outcome === 'failed') {
+        theater.pushToast('warn', '주소창의 링크를 직접 복사해 공유해 주세요.');
+      }
+    },
+    [theater, viewMode],
+  );
 
   const handleResetFilters = () => {
     setSelectedYear('all');
@@ -323,11 +450,14 @@ export function App() {
     setActiveFlatIndex(0);
   };
 
+  // 타임라인에서 작품을 눌렀을 때: 잡지 특집호 모드면 특집호 유지, 갤러리면 극장으로 자연스럽게 전환
   const handleSelectGame = (gameId: string) => {
     const idx = flatFrames.findIndex((f) => f.game.gameId === gameId);
     if (idx !== -1) {
       theater.goToFrame(idx);
-      setViewMode('theater');
+      if (viewMode === 'gallery') {
+        setViewMode('theater');
+      }
     }
   };
 
@@ -375,29 +505,45 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f0e0c] pb-20 text-[#efe8dc] md:pb-0">
-      {/* 상단 잡지 아카이브 마스트헤드 (모바일 컴팩트 / 데스크톱 에디토리얼) */}
-      <header className="border-b border-[#2d2923] bg-[#141210]/95">
+    <div className="min-h-screen bg-[#0f0e0c] pb-20 text-[#f2ece1] md:pb-0">
+      {/* 상단 잡지 아카이브 마스트헤드 */}
+      <header className="border-b border-[#2e2a24] bg-[#141210]/95">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-3.5 py-3 sm:px-6 sm:py-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#82796b]">
-              <span className="font-mono-code font-semibold tracking-widest text-[#c94a2f]">
-                ISSUE 1996—2003
-              </span>
-              <span>·</span>
-              <span>한국 PC 게임 잡지 화보 아카이브</span>
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#9b9182]">
+                <span className="font-mono-code font-semibold tracking-widest text-[#e05d42]">
+                  ISSUE 1996—2003
+                </span>
+                <span>·</span>
+                <span>한국 PC 게임 잡지 화보 아카이브</span>
+              </div>
+              <h1 className="font-editorial mt-1 break-keep text-lg font-black tracking-tight text-[#f2ece1] sm:text-2xl lg:text-3xl">
+                1996~2003 명작 게임 원작 스크린샷 화보집
+              </h1>
             </div>
-            <h1 className="font-editorial mt-1 break-keep text-xl font-black tracking-tight text-[#efe8dc] sm:text-2xl lg:text-3xl">
-              1996~2003 명작 게임 원작 스크린샷 화보집
-            </h1>
+
+            {/* 모바일에서도 내 감상 진행률과 스크랩 현황이 한눈에 보이도록 컴팩트 뱃지 제공 */}
+            <div className="flex shrink-0 items-center gap-1.5 text-[11px] sm:hidden">
+              <span className="archive-inset font-mono-code inline-flex items-center gap-1 rounded px-2 py-1 text-[#a7cfa0]">
+                <BookOpen className="h-3 w-3 text-[#6f9469]" aria-hidden="true" />
+                {viewedSet.size}/{totalAllFrames}
+              </span>
+              {favoriteSet.size > 0 && (
+                <span className="archive-inset font-mono-code inline-flex items-center gap-0.5 rounded px-1.5 py-1 text-[#f3ca78]">
+                  <Star className="h-3 w-3" fill="currentColor" aria-hidden="true" />
+                  {favoriteSet.size}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start">
-            {/* 감상 모드 전환: 화보 정주행 극장 vs 전체 화보 갤러리 */}
+            {/* 3가지 감상 모드 전환: 정주행 극장 · 잡지 특집호 · 전체 화보 */}
             <div
               role="tablist"
               aria-label="감상 모드 선택"
-              className="inline-flex rounded-md border border-[#322d26] bg-[#1b1915] p-0.5 text-xs"
+              className="inline-flex rounded-md border border-[#342f28] bg-[#1b1915] p-0.5 text-xs"
             >
               <button
                 id="mode-theater"
@@ -405,15 +551,35 @@ export function App() {
                 aria-selected={viewMode === 'theater'}
                 type="button"
                 onClick={() => setViewMode('theater')}
-                className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold transition-colors sm:px-3 ${
                   viewMode === 'theater'
                     ? 'bg-[#c94a2f] text-white'
-                    : 'text-[#b4aa99] hover:text-[#efe8dc]'
+                    : 'text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
                 <Film className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>정주행 극장</span>
               </button>
+
+              <button
+                id="mode-magazine"
+                role="tab"
+                aria-selected={viewMode === 'magazine'}
+                type="button"
+                onClick={() => {
+                  theater.stopSlideshow();
+                  setViewMode('magazine');
+                }}
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold transition-colors sm:px-3 ${
+                  viewMode === 'magazine'
+                    ? 'bg-[#c94a2f] text-white'
+                    : 'text-[#c5bba9] hover:text-[#f2ece1]'
+                }`}
+              >
+                <BookOpenText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>잡지 특집호</span>
+              </button>
+
               <button
                 id="mode-gallery"
                 role="tab"
@@ -423,10 +589,10 @@ export function App() {
                   theater.stopSlideshow();
                   setViewMode('gallery');
                 }}
-                className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold transition-colors sm:px-3 ${
                   viewMode === 'gallery'
                     ? 'bg-[#c94a2f] text-white'
-                    : 'text-[#b4aa99] hover:text-[#efe8dc]'
+                    : 'text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -434,18 +600,18 @@ export function App() {
               </button>
             </div>
 
-            {/* 감상 통계 뱃지 */}
+            {/* 데스크톱 감상 통계 뱃지 & 단축키 도움말 */}
             <div className="hidden items-center gap-2 text-xs sm:flex">
               <div className="archive-inset flex items-center gap-1.5 rounded-md px-2.5 py-1.5">
                 <Camera className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
-                <span className="text-[#b4aa99]">원작 화보</span>
-                <strong className="font-mono-code text-[#efe8dc]">
+                <span className="text-[#c5bba9]">원작 화보</span>
+                <strong className="font-mono-code text-[#f2ece1]">
                   {allGames.length}편 · {totalAllFrames}장
                 </strong>
               </div>
               <div className="archive-inset flex items-center gap-1.5 rounded-md px-2.5 py-1.5">
                 <BookOpen className="h-3.5 w-3.5 text-[#6f9469]" aria-hidden="true" />
-                <span className="text-[#b4aa99]">감상</span>
+                <span className="text-[#c5bba9]">감상</span>
                 <strong id="header-viewed-count" className="font-mono-code text-[#a7cfa0]">
                   {viewedSet.size}/{totalAllFrames}
                 </strong>
@@ -456,10 +622,46 @@ export function App() {
                   {favoriteSet.size}
                 </strong>
               </div>
+              <button
+                id="btn-shortcut-help"
+                type="button"
+                onClick={() => setIsShortcutHelpOpen(true)}
+                title="키보드 단축키 안내 (?)"
+                aria-label="키보드 단축키 안내"
+                className="archive-inset hidden items-center gap-1 rounded-md px-2.5 py-1.5 text-[#c5bba9] transition-colors hover:border-[#d49b35] hover:text-[#f2ece1] lg:inline-flex"
+              >
+                <Keyboard className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
+                <span>단축키</span>
+              </button>
             </div>
           </div>
         </div>
       </header>
+
+      {/* 비-극장 모드(잡지 특집호/갤러리)에서의 공유 완료 등 글로벌 토스트 표시 */}
+      {viewMode !== 'theater' && theater.toasts.length > 0 && (
+        <div
+          aria-live="polite"
+          className="fixed right-4 top-4 z-50 flex max-w-sm flex-col gap-1.5"
+        >
+          {theater.toasts.map((t) => (
+            <div
+              key={t.id}
+              className="flex items-center justify-between gap-2.5 rounded-md border border-[#6f9469]/60 bg-[#172116]/95 px-3.5 py-2.5 text-xs text-[#c5e8c0] shadow-lg"
+            >
+              <span>{t.message}</span>
+              <button
+                type="button"
+                onClick={() => theater.dismissToast(t.id)}
+                aria-label="알림 닫기"
+                className="rounded p-0.5 opacity-80 hover:opacity-100"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
       <main className="mx-auto flex max-w-[1440px] flex-col gap-4 px-3.5 py-3.5 sm:px-6 sm:py-5">
         {loadError && (
@@ -522,11 +724,34 @@ export function App() {
             onToggleFavorite={toggleFavorite}
             onResetFilters={handleResetFilters}
           />
+        ) : viewMode === 'magazine' ? (
+          <MagazineStoryView
+            filteredGames={filteredGames}
+            flatFrames={flatFrames}
+            activeGameId={activeItem?.game.gameId ?? null}
+            crtScanlines={userState.crtScanlines}
+            pixelCrisp={userState.pixelCrisp}
+            viewedFrameKeys={viewedSet}
+            favoriteFrameKeys={favoriteSet}
+            onSelectGameIssue={(gid) => {
+              const idx = flatFrames.findIndex((f) => f.game.gameId === gid);
+              if (idx !== -1) theater.goToFrame(idx);
+            }}
+            onOpenInTheater={handleSelectInTheater}
+            onOpenInLightbox={handleOpenInLightbox}
+            onToggleFavorite={toggleFavorite}
+            onMarkViewed={markFrameViewed}
+            onShareFrame={handleShareItem}
+            onToggleCrt={toggleCrt}
+            onTogglePixelCrisp={togglePixelCrisp}
+            onResetFilters={handleResetFilters}
+          />
         ) : (
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(520px,1.62fr)_minmax(340px,1fr)] lg:items-start">
             <ScreenshotStage
               activeItem={activeItem}
               currentGameFrames={currentGameFrames}
+              totalGamesCount={filteredGames.length}
               totalFilteredFrames={flatFrames.length}
               isSlideshowPlaying={theater.isSlideshowPlaying}
               slideshowProgress={theater.slideshowProgress}
@@ -553,6 +778,14 @@ export function App() {
               onToggleCrt={toggleCrt}
               onTogglePixelCrisp={togglePixelCrisp}
               onToggleFavorite={toggleFavorite}
+              onShareCurrent={() => {
+                if (activeItem) void handleShareItem(activeItem);
+              }}
+              onSwitchToMagazine={() => {
+                theater.stopSlideshow();
+                setViewMode('magazine');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onOpenLightbox={() => setIsLightboxOpen(true)}
               onDismissToast={theater.dismissToast}
             />
@@ -569,8 +802,8 @@ export function App() {
                   onClick={() => setSidebarTab('index')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
                     sidebarTab === 'index'
-                      ? 'bg-[#26221c] text-[#efe8dc] shadow-sm'
-                      : 'text-[#82796b] hover:text-[#cfc6b7]'
+                      ? 'bg-[#26221c] text-[#f2ece1] shadow-sm'
+                      : 'text-[#9b9182] hover:text-[#dfd8cb]'
                   }`}
                 >
                   <List className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
@@ -582,8 +815,8 @@ export function App() {
                   onClick={() => setSidebarTab('editor')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
                     sidebarTab === 'editor'
-                      ? 'bg-[#26221c] text-[#efe8dc] shadow-sm'
-                      : 'text-[#82796b] hover:text-[#cfc6b7]'
+                      ? 'bg-[#26221c] text-[#f2ece1] shadow-sm'
+                      : 'text-[#9b9182] hover:text-[#dfd8cb]'
                   }`}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5 text-[#c94a2f]" aria-hidden="true" />
@@ -620,7 +853,7 @@ export function App() {
       </main>
 
       <footer className="mt-8 border-t border-[#26221d] bg-[#12100e] py-5">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 text-xs text-[#82796b] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 text-xs text-[#9b9182] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             1996~2003 명작 PC 게임 원작 스크린샷 화보 아카이브 · 외부 영상 버퍼링 없이 원작 오리지널 화면만 엄선해 제공합니다.
           </p>
@@ -640,9 +873,113 @@ export function App() {
           onPrev={theater.goPrev}
           onNext={theater.goNext}
           onToggleSlideshow={theater.toggleSlideshow}
+          onOpenIndexDrawer={() => setIsMobileIndexOpen(true)}
           onOpenLightbox={() => setIsLightboxOpen(true)}
           onToggleFavorite={() => toggleFavorite(activeItem.frameKey)}
         />
+      )}
+
+      {/* 모바일 전용 12편·48막 빠른 이동 바텀시트 드로어 */}
+      {isMobileIndexOpen && (
+        <div
+          id="mobile-index-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="모바일 작품 및 4막 빠른 이동 목차"
+          className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 md:hidden"
+        >
+          <button
+            type="button"
+            aria-label="목차 배경 닫기"
+            onClick={() => setIsMobileIndexOpen(false)}
+            className="flex-1 cursor-default"
+          />
+          <div className="safe-bottom-bar flex max-h-[80dvh] flex-col rounded-t-xl border-t border-[#3a332a] bg-[#161411] px-3.5 pt-3 shadow-2xl">
+            <div className="mb-2.5 flex items-center justify-between border-b border-[#2a251f] pb-2.5">
+              <div>
+                <span className="font-mono-code text-[10px] font-semibold tracking-wider text-[#d49b35]">
+                  QUICK CHAPTER JUMP
+                </span>
+                <h2 className="font-editorial text-sm font-bold text-[#f2ece1]">
+                  1996~2003 전 작품 · 4막 빠른 이동
+                </h2>
+              </div>
+              <button
+                id="btn-close-mobile-index"
+                type="button"
+                onClick={() => setIsMobileIndexOpen(false)}
+                aria-label="목차 닫기"
+                className="rounded bg-[#26221c] p-1.5 text-[#f2ece1] hover:bg-[#c94a2f]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="overflow-y-auto pb-3">
+              <SceneIndexPanel
+                filteredGames={filteredGames}
+                flatFrames={flatFrames}
+                activeFrameKey={activeItem?.frameKey ?? null}
+                viewedFrameKeys={viewedSet}
+                favoriteFrameKeys={favoriteSet}
+                resumeItem={resumeItem}
+                onSelectFrame={(idx) => {
+                  theater.goToFrame(idx);
+                  setIsMobileIndexOpen(false);
+                }}
+                onResumeLastFrame={() => {
+                  if (resumeItem) {
+                    theater.goToFrame(resumeItem.flatIndex);
+                    setIsMobileIndexOpen(false);
+                  }
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 데스크톱 키보드 단축키 안내 모달 */}
+      {isShortcutHelpOpen && (
+        <div
+          id="shortcut-help-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="키보드 단축키 안내"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+        >
+          <div className="archive-sheet w-full max-w-md rounded-lg p-5">
+            <div className="flex items-center justify-between border-b border-[#2e2a24] pb-3">
+              <div className="flex items-center gap-2">
+                <Keyboard className="h-4 w-4 text-[#d49b35]" aria-hidden="true" />
+                <h2 className="font-editorial text-base font-bold text-[#f2ece1]">
+                  정주행 키보드 단축키 안내
+                </h2>
+              </div>
+              <button
+                id="btn-close-shortcut-help"
+                type="button"
+                onClick={() => setIsShortcutHelpOpen(false)}
+                aria-label="단축키 안내 닫기"
+                className="rounded bg-[#26221c] p-1 text-[#d8d0c3] hover:bg-[#c94a2f] hover:text-white"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <dl className="mt-3.5 flex flex-col gap-2 text-xs">
+              {SHORTCUT_ITEMS.map((sc) => (
+                <div
+                  key={sc.key}
+                  className="flex items-center justify-between gap-3 rounded border border-[#292520] bg-[#141210] px-3 py-2"
+                >
+                  <dt className="font-mono-code rounded bg-[#24201b] px-2 py-0.5 font-semibold text-[#e7be6d]">
+                    {sc.key}
+                  </dt>
+                  <dd className="text-right text-[#dfd8cb]">{sc.desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       )}
 
       {/* 원탭 전체화면 확대 라이트박스 */}
@@ -660,6 +997,10 @@ export function App() {
           onToggleSlideshow={theater.toggleSlideshow}
           onToggleFavorite={() => toggleFavorite(activeItem.frameKey)}
           onToggleCrt={toggleCrt}
+          onTogglePixelCrisp={togglePixelCrisp}
+          onShareCurrent={() => {
+            void handleShareItem(activeItem);
+          }}
         />
       )}
     </div>
