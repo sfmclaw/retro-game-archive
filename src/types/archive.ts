@@ -50,6 +50,8 @@ export interface GameDossier {
   keywords: string[];
   /** PC 게임 잡지 스타일의 짧은 회고 칼럼 */
   magazineColumn: string;
+  /** 당시 PC 게임 잡지(PC파워진·게임챔프 등) 공략 부록 스타일의 핵심 게임팁·비기 목록 */
+  magazineTips: string[];
 }
 
 export interface ArchiveGameEntry {

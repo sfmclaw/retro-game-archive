@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Filter, Search, Star, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, ChevronDown, ChevronUp, Compass, Filter, Search, Star, X } from 'lucide-react';
 import type { ArchiveGameEntry, SceneType } from '../types/archive';
 
 interface ChronologyTimelineProps {
@@ -27,8 +27,9 @@ interface ChronologyTimelineProps {
 const SCENE_TYPES: SceneType[] = ['오프닝', '명장면', '보스전', '엔딩'];
 
 /**
- * 1996→2003 연대기 작품 썸네일 타임라인 및 접이식 필터·검색 바.
- * 모바일(아이폰 크롬)에서는 필터를 기본 접힘 상태로 유지해 첫 화면에서 바로 원작 스크린샷이 보이게 합니다.
+ * 1996→2003 연대기 작품 썸네일 타임라인, 빠른 작품 점프 및 접이식 필터·검색 바.
+ * 100편 규모에서도 원하는 연도·작품으로 1초 만에 이동할 수 있도록 연도별 편수 표기,
+ * 빠른 작품 선택 드롭다운, 활성 작품 자동 중앙 스크롤을 지원합니다.
  */
 export function ChronologyTimeline({
   allGames,
@@ -52,6 +53,25 @@ export function ChronologyTimeline({
   onSelectGame,
 }: ChronologyTimelineProps) {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const activeCardRef = useRef<HTMLButtonElement | null>(null);
+
+  const yearCounts = useMemo(() => {
+    const map = new Map<number, number>();
+    for (const g of allGames) {
+      map.set(g.year, (map.get(g.year) ?? 0) + 1);
+    }
+    return map;
+  }, [allGames]);
+
+  useEffect(() => {
+    if (activeCardRef.current && typeof activeCardRef.current.scrollIntoView === 'function') {
+      activeCardRef.current.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }, [activeGameId]);
 
   const activeFilterCount =
     (selectedYear !== 'all' ? 1 : 0) +
@@ -65,14 +85,14 @@ export function ChronologyTimeline({
       aria-label="1996~2003 명작 게임 연대기 타임라인 및 필터"
       className="archive-sheet rounded-lg p-3 sm:p-4"
     >
-      {/* 상단 필터 토글(모바일) + 빠른 검색/스크랩북 바 */}
+      {/* 상단 필터 토글(모바일) + 빠른 작품 점프 + 스크랩북 바 */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <button
             id="btn-toggle-filters"
             type="button"
             onClick={() => setMobileFilterOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#3a332a] bg-[#211e19] px-2.5 py-1.5 text-xs font-medium text-[#efe8dc] hover:bg-[#2b2620] md:hidden"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#3a332a] bg-[#211e19] px-2.5 py-1.5 text-xs font-medium text-[#efe8dc] hover:bg-[#2b2620] md:hidden"
           >
             <Filter className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
             <span>필터 · 검색</span>
@@ -88,12 +108,40 @@ export function ChronologyTimeline({
             )}
           </button>
 
-          <span className="font-mono-code hidden text-[11px] tracking-wider text-[#82796b] md:inline">
-            CHRONOLOGY // 1996 → 2003
+          <span className="font-mono-code hidden text-[11px] tracking-wider text-[#82796b] lg:inline">
+            CHRONOLOGY // 1996 → 2003 ({filteredGames.length}/{allGames.length}편)
           </span>
+
+          {/* 100편 규모 작품 즉시 점프 드롭다운 (모바일·데스크톱 공통) */}
+          {filteredGames.length > 0 && (
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:max-w-xs">
+              <Compass className="hidden h-3.5 w-3.5 shrink-0 text-[#d49b35] sm:block" aria-hidden="true" />
+              <label htmlFor="timeline-quick-jump" className="sr-only">
+                작품 빠른 이동
+              </label>
+              <select
+                id="timeline-quick-jump"
+                value={activeGameId ?? filteredGames[0]?.gameId ?? ''}
+                onChange={(e) => {
+                  if (e.target.value) onSelectGame(e.target.value);
+                }}
+                aria-label="작품 빠른 이동"
+                className="w-full min-w-0 truncate rounded-md border border-[#353029] bg-[#141210] px-2.5 py-1.5 text-xs font-medium text-[#f2ece1] focus:border-[#d49b35] focus:outline-none"
+              >
+                {filteredGames.map((g) => {
+                  const globalOrder = allGames.findIndex((x) => x.gameId === g.gameId) + 1;
+                  return (
+                    <option key={g.gameId} value={g.gameId}>
+                      #{String(globalOrder).padStart(2, '0')} [{g.year}] {g.title}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             id="filter-favorites-toggle"
             type="button"
@@ -134,7 +182,7 @@ export function ChronologyTimeline({
         } flex-col gap-2.5 border-t border-[#2a2620] pt-3`}
       >
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-          {/* 연도 필터 */}
+          {/* 연도 필터 (연도별 수록 편수 표시) */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-[11px] font-medium text-[#82796b]">연도</span>
             <button
@@ -161,13 +209,14 @@ export function ChronologyTimeline({
                     : 'bg-[#211e19] text-[#b4aa99] hover:bg-[#2a2620] hover:text-[#efe8dc]'
                 }`}
               >
-                {year}
+                {year}{' '}
+                <span className="opacity-75">({yearCounts.get(year) ?? 0})</span>
               </button>
             ))}
           </div>
 
-          {/* 검색창 */}
-          <div className="relative w-full lg:w-64">
+          {/* 검색창 (작품명·장면·게임팁·치트 통합 검색) */}
+          <div className="relative w-full lg:w-72">
             <Search
               className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#82796b]"
               aria-hidden="true"
@@ -177,7 +226,7 @@ export function ChronologyTimeline({
               type="search"
               value={searchQuery}
               onChange={(e) => onChangeSearchQuery(e.target.value)}
-              placeholder="작품명·장면·키워드 검색 (예: 흑태자)"
+              placeholder="작품명·장면·공략 팁 검색 (예: 흑태자, 치트)"
               aria-label="아카이브 검색"
               className="w-full rounded-md border border-[#332e27] bg-[#141210] py-1.5 pl-8 pr-3 text-xs text-[#efe8dc] placeholder-[#6e6659] focus:border-[#d49b35] focus:outline-none"
             />
@@ -283,6 +332,7 @@ export function ChronologyTimeline({
               return (
                 <button
                   key={game.gameId}
+                  ref={isActive ? activeCardRef : null}
                   id={`timeline-game-${game.gameId}`}
                   type="button"
                   onClick={() => onSelectGame(game.gameId)}

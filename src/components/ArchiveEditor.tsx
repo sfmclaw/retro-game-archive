@@ -232,7 +232,7 @@ export function ArchiveEditor({
           type="button"
           onClick={() => {
             onResetDefault();
-            setStatusMessage({ type: 'ok', text: '기본 131장 원작 아카이브로 복원했습니다.' });
+            setStatusMessage({ type: 'ok', text: '기본 원작 스크린샷 아카이브로 복원했습니다.' });
           }}
           className="inline-flex items-center gap-1 rounded border border-[#3a332a] bg-[#211e19] px-2.5 py-1.5 text-[11px] text-[#b4aa99] hover:border-[#c94a2f] hover:text-[#f5b4a6]"
         >

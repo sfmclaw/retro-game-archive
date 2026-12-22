@@ -30,6 +30,7 @@ import type {
   SceneType,
   SlideshowIntervalSec,
 } from '../types/archive';
+import { MagazineTipsBox } from './MagazineTipsBox';
 
 interface ScreenshotStageProps {
   activeItem: FlatFrameItem | null;
@@ -489,21 +490,34 @@ export function ScreenshotStage({
               {activeItem.scene.nostalgiaNote}
             </p>
           </div>
+
+          {/* 게임 잡지 편집부 공략 팁 · 비기 노트 */}
+          {activeItem.game.dossier.magazineTips.length > 0 && (
+            <div className="mt-3">
+              <MagazineTipsBox
+                id="stage-magazine-tips"
+                gameTitle={activeItem.game.title}
+                tips={activeItem.game.dossier.magazineTips}
+                compact
+              />
+            </div>
+          )}
         </div>
 
         {/* 필름스트립 썸네일 레일 (현재 게임의 모든 원작 스크린샷 한눈에 점프) */}
         <div className="border-b border-[#2e2a24] bg-[#12100e] px-3 py-2.5 sm:px-4">
-          <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#9b9182]">
-            <span className="font-mono-code tracking-wide">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#9b9182]">
+            <span className="font-mono-code min-w-0 truncate tracking-wide">
               FILMSTRIP // {activeItem.game.title} ({currentGameFrames.length}장)
             </span>
             <button
               type="button"
               onClick={onSwitchToMagazine}
-              className="inline-flex items-center gap-1 font-medium text-[#e5b352] hover:text-[#f7d894]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-medium text-[#e5b352] hover:text-[#f7d894]"
             >
               <BookOpen className="h-3 w-3" aria-hidden="true" />
-              <span>이 작품 잡지 특집호로 통독 →</span>
+              <span className="sm:hidden">잡지 특집호 →</span>
+              <span className="hidden sm:inline">이 작품 잡지 특집호로 통독 →</span>
             </button>
           </div>
           <div className="archive-scroll flex gap-2 overflow-x-auto pb-1">
@@ -705,7 +719,7 @@ export function ScreenshotStage({
               className="inline-flex items-center gap-1.5 font-medium text-[#e7be6d] hover:text-[#f7d894]"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>1996 창세기전 2부터 2003 메이플스토리까지 처음부터 정주행</span>
+              <span>1996~2003 명작 {totalGamesCount}편 처음부터 연대기 정주행</span>
             </button>
 
             {resumeItem && resumeItem.frameKey !== activeItem.frameKey && (

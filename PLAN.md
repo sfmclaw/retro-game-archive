@@ -36,8 +36,22 @@
 
 ---
 
-## 3. 검증 및 배포 완료 기준
-- 추가·교체·비율 복원된 모든 스크린샷을 전량 시각 검수(`view_file`)하여 원작 진정성 100% 확인
+## 3. v4.0.0 대규모 확장 계획 (100선 확장 & 게임 잡지 공략 팁 반영)
+1. **1996~2003 PC 원작 100선 확장 (12편 → 100편, 491장 WebP)**:
+   - 기존 12편 플래그십(139장)을 100% 보존하고, 1996~2003년 PC 원작 진정성 기준을 충족하며 직접 시각 검수를 통과한 88편(352장, 막별 1장씩 4막 구성)을 추가해 총 **100편 · 491장**을 구축합니다.
+   - 시각 검수 단계에서 러시아어 UI·공략표·리마스터판·늘어난 16:9 비율(`천년의 신화` 4:3 복원, `파랜드 택틱스 2`·`템페스트`·`삼국지 조조전` 테두리 정리)을 전량 필터링·교정합니다.
+2. **전 작품 게임 잡지 공략 팁(`magazineTips`) 300건 수록 및 UI 반영**:
+   - `GameDossier.magazineTips` 스키마를 확장하고, 100편 전 작품에 당시 PC파워진·게임챔프 공략 부록 감성의 팩트 검증 공략 팁·비기·치트 코드 3건씩(총 300건)을 수록합니다.
+   - `MagazineTipsBox` 컴포넌트를 극장(`ScreenshotStage`), 잡지 특집호(`MagazineStoryView`), 작품 도감 미리보기(`GalleryGridView`)에 통합하고 검색 인덱스에 포함합니다.
+3. **100편 규모 탐색 UX 고도화 및 모바일 다듬기**:
+   - `ChronologyTimeline` 연도별 편수 뱃지 + 100편 즉시 이동 드롭다운(`#timeline-quick-jump`) + 활성 카드 중앙 스크롤.
+   - `GalleryGridView` 내 **작품 도감(100편)** vs **전체 스크린샷(491장)** 서브 탭 및 24건 점진 페이지네이션.
+   - `SceneIndexPanel` 인라인 빠른 검색(`#scene-index-filter`), `MagazineStoryView` 연속 읽기 5편 점진 로딩, 390px 모바일 필름스트립 헤더 줄바꿈 보정.
+
+---
+
+## 4. 검증 및 배포 완료 기준
+- 추가·교체·비율 복원된 모든 491장 스크린샷 전량 시각 검수(`view_file`)로 원작 진정성 100% 확인
 - `python3 scripts/verify_archive.py`, `npm test`, `npm run lint`, `npm run build` 100% 통과
 - `origin`(`sfmclaw/test`) 및 `public-pages`(`sfmclaw/retro-game-archive`) 양쪽 푸시 및 GitHub Actions 배포 성공 확인
 - 실배포 HTTPS(`https://sfmclaw.github.io/retro-game-archive/`)에서 데스크톱(`1440×900`)·아이폰 크롬(`390×844`) 실브라우저 점검 통과 (콘솔 오류 0건, 깨진 이미지 0건, iframe 0건, 가로 넘침 0px)

@@ -169,7 +169,8 @@ export function App() {
         game.genre.toLowerCase().includes(query) ||
         String(game.year).includes(query) ||
         game.dossier.developer.toLowerCase().includes(query) ||
-        game.dossier.keywords.some((kw) => kw.toLowerCase().includes(query));
+        game.dossier.keywords.some((kw) => kw.toLowerCase().includes(query)) ||
+        game.dossier.magazineTips.some((tip) => tip.toLowerCase().includes(query));
 
       const gameFramesTemp: Array<{
         sceneIndex: number;
@@ -596,7 +597,7 @@ export function App() {
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>전체 화보 ({flatFrames.length})</span>
+                <span>도감 · 화보</span>
               </button>
             </div>
 
@@ -715,10 +716,23 @@ export function App() {
         {viewMode === 'gallery' ? (
           <GalleryGridView
             key={`${selectedYear}-${selectedGenre}-${selectedSceneType}-${favoritesOnly}-${searchQuery}`}
+            filteredGames={filteredGames}
             flatFrames={flatFrames}
+            activeGameId={activeItem?.game.gameId ?? null}
             activeFrameKey={activeItem?.frameKey ?? null}
             viewedFrameKeys={viewedSet}
             favoriteFrameKeys={favoriteSet}
+            onSelectGameInTheater={(gid) => {
+              const idx = flatFrames.findIndex((f) => f.game.gameId === gid);
+              if (idx !== -1) handleSelectInTheater(idx);
+            }}
+            onSelectGameInMagazine={(gid) => {
+              const idx = flatFrames.findIndex((f) => f.game.gameId === gid);
+              if (idx !== -1) theater.goToFrame(idx);
+              theater.stopSlideshow();
+              setViewMode('magazine');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             onSelectInTheater={handleSelectInTheater}
             onOpenInLightbox={handleOpenInLightbox}
             onToggleFavorite={toggleFavorite}
@@ -901,7 +915,7 @@ export function App() {
                   QUICK CHAPTER JUMP
                 </span>
                 <h2 className="font-editorial text-sm font-bold text-[#f2ece1]">
-                  1996~2003 전 작품 · 4막 빠른 이동
+                  1996~2003 전 {filteredGames.length}편 · 4막 빠른 이동
                 </h2>
               </div>
               <button

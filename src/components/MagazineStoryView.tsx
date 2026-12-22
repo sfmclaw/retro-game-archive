@@ -5,6 +5,7 @@ import {
   BookOpen,
   Calendar,
   Check,
+  ChevronDown,
   Cpu,
   Disc,
   Expand,
@@ -17,6 +18,7 @@ import {
   Star,
 } from 'lucide-react';
 import type { ArchiveGameEntry, FlatFrameItem, SceneType } from '../types/archive';
+import { MagazineTipsBox } from './MagazineTipsBox';
 
 interface MagazineStoryViewProps {
   filteredGames: ArchiveGameEntry[];
@@ -80,6 +82,7 @@ export function MagazineStoryView({
   onResetFilters,
 }: MagazineStoryViewProps) {
   const [readAllIssues, setReadAllIssues] = useState(false);
+  const [visibleIssueLimit, setVisibleIssueLimit] = useState(5);
   const articleTopRef = useRef<HTMLElement | null>(null);
 
   // frameKey -> FlatFrameItem 빠른 조회 맵
@@ -99,9 +102,9 @@ export function MagazineStoryView({
 
   const gamesToRender = useMemo(() => {
     if (filteredGames.length === 0) return [];
-    if (readAllIssues) return filteredGames;
+    if (readAllIssues) return filteredGames.slice(0, visibleIssueLimit);
     return [filteredGames[activeIssueIndex]];
-  }, [activeIssueIndex, filteredGames, readAllIssues]);
+  }, [activeIssueIndex, filteredGames, readAllIssues, visibleIssueLimit]);
 
   // 스크롤로 실제 화면 중앙에 들어온 화보는 자동으로 감상 완료에 기록
   useEffect(() => {
@@ -310,6 +313,17 @@ export function MagazineStoryView({
                     <dd className="mt-0.5 font-medium text-[#f2ece1]">{game.dossier.mediaSpec}</dd>
                   </div>
                 </dl>
+
+                {/* 편집부 공략 팁 & 비기 메모 박스 */}
+                {game.dossier.magazineTips.length > 0 && (
+                  <div className="mt-4">
+                    <MagazineTipsBox
+                      id={`magazine-tips-${game.gameId}`}
+                      gameTitle={game.title}
+                      tips={game.dossier.magazineTips}
+                    />
+                  </div>
+                )}
               </div>
             </header>
 
@@ -465,6 +479,24 @@ export function MagazineStoryView({
           </article>
         );
       })}
+
+      {/* 연속 읽기 모드일 때 5편씩 안전하게 추가 펼치기 */}
+      {readAllIssues && visibleIssueLimit < filteredGames.length && (
+        <div className="archive-sheet flex flex-wrap items-center justify-center gap-2 rounded-lg p-4">
+          <button
+            id="btn-magazine-load-more"
+            type="button"
+            onClick={() => setVisibleIssueLimit((prev) => prev + 5)}
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#c94a2f] px-4 py-2 text-xs font-semibold text-white hover:bg-[#df5b3f]"
+          >
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              다음 특집호 {Math.min(5, filteredGames.length - visibleIssueLimit)}편 더 보기 (현재{' '}
+              {gamesToRender.length}/{filteredGames.length}편)
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* 단일 특집호 모드일 때 이전/다음 작품 특집호 이동 카드 */}
       {!readAllIssues && (prevGame || nextGame) && (

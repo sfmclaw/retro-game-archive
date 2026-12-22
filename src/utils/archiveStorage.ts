@@ -277,6 +277,12 @@ export function validateAndSanitizeArchive(raw: unknown): {
         typeof rawDossier.magazineColumn === 'string' && rawDossier.magazineColumn.trim()
           ? rawDossier.magazineColumn.trim()
           : '1996~2003년 한국 PC 게임 황금기를 대표하는 고전 명작입니다.',
+      magazineTips: Array.isArray(rawDossier.magazineTips)
+        ? rawDossier.magazineTips
+            .filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+            .map((t) => t.trim())
+            .slice(0, 8)
+        : [],
     };
 
     sanitizedGames.push({
@@ -305,8 +311,8 @@ export function validateAndSanitizeArchive(raw: unknown): {
       archiveSubtitle:
         typeof root.archiveSubtitle === 'string' && root.archiveSubtitle.trim()
           ? root.archiveSubtitle.trim()
-          : '영상 버퍼링 없이 1996~2003년 오리지널 PC 명작 12편의 핵심 장면을 고화질 스크린샷으로 정주행하는 추억 화보집',
-      version: typeof root.version === 'string' ? root.version : '2.0.0',
+          : '영상 버퍼링 없이 1996~2003년 오리지널 PC 명작 100선의 핵심 장면과 잡지 공략 팁을 고화질 스크린샷으로 정주행하는 추억 화보집',
+      version: typeof root.version === 'string' ? root.version : '4.0.0',
       games: sanitizedGames,
     },
     error: null,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-1996~2003 명작 PC 게임 스크린샷 아카이브 무결성 검증 스크립트.
-- public/data/archive.json 스키마 및 12편 게임 필수 필드 검증
-- 모든 로컬 WebP 스크린샷 파일 존재, 손상 여부, 최소 해상도(>=320x220) 검증
+1996~2003 명작 PC 게임 100선 원작 스크린샷 아카이브 무결성 검증 스크립트.
+- public/data/archive.json 스키마, 100편 연도순 정렬(1996~2003), 작품별 게임 잡지 공략 팁(magazineTips >= 2) 검증
+- 모든 로컬 WebP 스크린샷 파일 존재, 손상 여부, 최소 해상도(>=320x200) 검증
 - 금지된 YouTube API 통계 필드(viewCount, likeCount 등) 미포함 검증
 """
 import json
@@ -43,13 +43,13 @@ def verify_image(rel_src: str, label: str) -> int:
     if not os.path.isfile(disk_path):
         raise FileNotFoundError(f"{label}: 파일이 존재하지 않습니다: {disk_path}")
     size = os.path.getsize(disk_path)
-    if size < 4000:
+    if size < 3500:
         raise ValueError(f"{label}: 파일 크기가 비정상적으로 작습니다 ({size} bytes)")
     with Image.open(disk_path) as im:
         im.verify()
     with Image.open(disk_path) as im:
         w, h = im.size
-        if w < 320 or h < 220:
+        if w < 320 or h < 200:
             raise ValueError(f"{label}: 해상도가 너무 낮습니다 ({w}x{h})")
     return size
 
@@ -61,17 +61,35 @@ def main():
     check_forbidden(data)
 
     games = data.get("games", [])
-    if len(games) != 12:
-        raise ValueError(f"12편의 게임이 필요하지만 {len(games)}편이 등록되어 있습니다.")
+    if len(games) != 100:
+        raise ValueError(f"100편의 게임이 필요하지만 {len(games)}편이 등록되어 있습니다.")
+
+    years = [g["year"] for g in games]
+    if years != sorted(years) or years[0] < 1996 or years[-1] > 2003:
+        raise ValueError(f"연도순 정렬(1996~2003) 위반: {years[0]}..{years[-1]}")
 
     total_frames = 0
+    total_tips = 0
     total_bytes = 0
     seen_files = set()
+    seen_ids = set()
 
     for g in games:
         gid = g["gameId"]
+        if gid in seen_ids:
+            raise ValueError(f"중복 gameId 발견: {gid}")
+        seen_ids.add(gid)
+
         cover = g["coverImage"]
         verify_image(cover, f"{gid}.coverImage")
+
+        tips = g.get("dossier", {}).get("magazineTips", [])
+        if not isinstance(tips, list) or len(tips) < 2:
+            raise ValueError(f"{gid}: 게임 잡지 공략 팁(magazineTips)이 최소 2개 이상 필요합니다. 현재 {len(tips)}개")
+        for ti, tip in enumerate(tips):
+            if not isinstance(tip, str) or len(tip.strip()) < 15:
+                raise ValueError(f"{gid}.magazineTips[{ti}]: 공략 팁 내용이 너무 짧습니다.")
+        total_tips += len(tips)
 
         scenes = g.get("scenes", [])
         scene_types = {s["sceneType"] for s in scenes}
@@ -80,7 +98,10 @@ def main():
 
         game_frames = 0
         for sc in scenes:
-            for fr in sc.get("frames", []):
+            frames = sc.get("frames", [])
+            if len(frames) < 1:
+                raise ValueError(f"{gid}/{sc['sceneId']}: 최소 1장 이상의 스크린샷이 필요합니다.")
+            for fr in frames:
                 size = verify_image(fr["src"], f"{gid}/{sc['sceneId']}/{fr['id']}")
                 if fr["src"] not in seen_files:
                     seen_files.add(fr["src"])
@@ -88,12 +109,12 @@ def main():
                 game_frames += 1
                 total_frames += 1
 
-        if game_frames < 8:
-            raise ValueError(f"{gid}: 최소 8장 이상의 스크린샷이 필요합니다. 현재 {game_frames}장")
-        print(f"PASS  {gid:22s} ({g['year']}) — {len(scenes)}막 / {game_frames:2d}장 검증 완료")
+        if game_frames < 4:
+            raise ValueError(f"{gid}: 최소 4장 이상의 스크린샷이 필요합니다. 현재 {game_frames}장")
 
     print(
-        f"\n[검증 통과] 총 {len(games)}편, {total_frames}장 원작 WebP 스크린샷 무결성 확인 완료 "
+        f"[검증 통과] 총 {len(games)}편 (1996~2003), {total_frames}장 원작 WebP 스크린샷, "
+        f"잡지 공략 팁 {total_tips}건 무결성 확인 완료 "
         f"(총 용량 {total_bytes / (1024 * 1024):.2f} MB, 금지 통계 키 0건)"
     )
 

@@ -1,5 +1,13 @@
-import { useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Image as ImageIcon, Play, Star } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Image as ImageIcon,
+  Play,
+  Search,
+  Star,
+} from 'lucide-react';
 import type { ArchiveGameEntry, FlatFrameItem, SceneType } from '../types/archive';
 
 interface SceneIndexPanelProps {
@@ -21,9 +29,8 @@ const SCENE_DOT_COLOR: Record<SceneType, string> = {
 };
 
 /**
- * 우측 사이드바: 12개 명작 게임별 4막(오프닝·명장면·보스전·엔딩) 장면 목차.
- * 현재 감상 중인 작품은 자동 확장되어 4막 썸네일을 보여 주고,
- * 나머지 작품은 컴팩트 아코디언으로 정리해 한눈에 12편을 훑고 초기 이미지 동시 요청도 최소화합니다.
+ * 우측 사이드바 및 모바일 목차 드로어: 전 작품 4막(오프닝·명장면·보스전·엔딩) 장면 목차.
+ * 100편 규모에서도 원하는 작품을 1초 만에 찾을 수 있도록 인라인 작품명·연도 빠른 필터를 제공합니다.
  */
 export function SceneIndexPanel({
   filteredGames,
@@ -36,15 +43,36 @@ export function SceneIndexPanel({
   onResumeLastFrame,
 }: SceneIndexPanelProps) {
   const [manualOpenIds, setManualOpenIds] = useState<Record<string, boolean>>({});
+  const [quickFilter, setQuickFilter] = useState('');
 
   const activeGameId = activeFrameKey ? activeFrameKey.split('::')[0] : null;
 
-  const sceneMap = new Map<string, FlatFrameItem[]>();
-  for (const item of flatFrames) {
-    const arr = sceneMap.get(item.sceneKey);
-    if (arr) arr.push(item);
-    else sceneMap.set(item.sceneKey, [item]);
-  }
+  const { sceneMap, framesByGame } = useMemo(() => {
+    const sMap = new Map<string, FlatFrameItem[]>();
+    const gMap = new Map<string, FlatFrameItem[]>();
+    for (const item of flatFrames) {
+      const sArr = sMap.get(item.sceneKey);
+      if (sArr) sArr.push(item);
+      else sMap.set(item.sceneKey, [item]);
+
+      const gArr = gMap.get(item.game.gameId);
+      if (gArr) gArr.push(item);
+      else gMap.set(item.game.gameId, [item]);
+    }
+    return { sceneMap: sMap, framesByGame: gMap };
+  }, [flatFrames]);
+
+  const displayedGames = useMemo(() => {
+    const q = quickFilter.trim().toLowerCase();
+    if (!q) return filteredGames;
+    return filteredGames.filter(
+      (g) =>
+        g.title.toLowerCase().includes(q) ||
+        (g.originalTitle?.toLowerCase().includes(q) ?? false) ||
+        String(g.year).includes(q) ||
+        g.genre.toLowerCase().includes(q),
+    );
+  }, [filteredGames, quickFilter]);
 
   const toggleGameOpen = (gameId: string, currentlyOpen: boolean) => {
     setManualOpenIds((prev) => ({
@@ -54,7 +82,7 @@ export function SceneIndexPanel({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       {resumeItem && resumeItem.frameKey !== activeFrameKey && (
         <button
           type="button"
@@ -73,14 +101,31 @@ export function SceneIndexPanel({
         </button>
       )}
 
-      <div className="archive-scroll flex max-h-[680px] flex-col gap-2 overflow-y-auto pr-1">
-        {filteredGames.length === 0 ? (
+      {/* 100편 규모 목차 인라인 빠른 검색 */}
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#82796b]"
+          aria-hidden="true"
+        />
+        <input
+          id="scene-index-filter"
+          type="search"
+          value={quickFilter}
+          onChange={(e) => setQuickFilter(e.target.value)}
+          placeholder={`목차 내 작품 빠른 찾기 (${filteredGames.length}편)...`}
+          aria-label="목차 내 작품 빠른 찾기"
+          className="w-full rounded-md border border-[#332e27] bg-[#141210] py-1.5 pl-8 pr-3 text-xs text-[#efe8dc] placeholder-[#6e6659] focus:border-[#d49b35] focus:outline-none"
+        />
+      </div>
+
+      <div className="archive-scroll flex max-h-[640px] flex-col gap-1.5 overflow-y-auto pr-1">
+        {displayedGames.length === 0 ? (
           <div className="archive-inset rounded-md p-5 text-center text-xs text-[#82796b]">
             표시할 장면 목차가 없습니다.
           </div>
         ) : (
-          filteredGames.map((game) => {
-            const gameFlatFrames = flatFrames.filter((f) => f.game.gameId === game.gameId);
+          displayedGames.map((game) => {
+            const gameFlatFrames = framesByGame.get(game.gameId) ?? [];
             if (gameFlatFrames.length === 0) return null;
 
             const viewedInGame = gameFlatFrames.filter((f) =>
