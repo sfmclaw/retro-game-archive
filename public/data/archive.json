@@ -1,7 +1,7 @@
 {
-  "archiveTitle": "1996~2003 명작 PC 게임 100선 원작 스크린샷 화보 아카이브",
-  "archiveSubtitle": "영상 버퍼링 없이 1996~2003년 오리지널 PC 명작 100편(491장)의 핵심 장면과 잡지 공략 팁을 감상하는 추억 화보집",
-  "version": "4.0.0",
+  "archiveTitle": "1996~2003 명작 PC 게임 원작 스크린샷 & 잡지 공략 아카이브",
+  "archiveSubtitle": "영상 버퍼링 없이 1996~2003년 오리지널 PC 명작 114편(547장)의 원작 명장면과 별책부록 공략 팁 342건을 감상하는 추억 화보집",
+  "version": "5.0.0",
   "games": [
     {
       "gameId": "genesis-2",
@@ -677,7 +677,7 @@
               "src": "./screenshots/quake-1996/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크] 차원의 문과 중세 고딕 전초기지 진입",
+              "caption": "풀 3D 석조 다리와 녹색 수로가 펼쳐진 고딕 전초기지에서 샷건을 들고 잠입하는 1인칭 시점",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -693,7 +693,7 @@
               "src": "./screenshots/quake-1996/02.webp",
               "width": 640,
               "height": 400,
-              "caption": "[퀘이크] 풀 3D 성채 복도와 네일건·로켓 교전",
+              "caption": "어두운 지하 회랑에서 유탄 발사기(Grenade Launcher)를 획득한 직후 폭발 화염이 번쩍이는 교전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -709,7 +709,7 @@
               "src": "./screenshots/quake-1996/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크] 샴블러와 흉포한 차원 괴수들과의 혈투",
+              "caption": "피 묻은 전기톱과 유탄으로 무장한 오거(Ogre)가 근접 거리에서 정면으로 달려드는 순간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -725,7 +725,7 @@
               "src": "./screenshots/quake-1996/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크] 슈브-니구라스 처치와 차원문 봉인",
+              "caption": "붉은 룬 장식 석벽과 철제 함정 천장이 내려앉는 후반부 요새 내부의 처절한 혈흔",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -773,7 +773,7 @@
               "src": "./screenshots/duke-nukem-3d/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[듀크 뉴켐 3D] 할리우드 홀로코스트 옥상 강하",
+              "caption": "LA 도심 극장가 은행 창구와 철제 셔터 앞에서 권총을 겨누며 진입하는 오프닝 스테이지",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -789,7 +789,7 @@
               "src": "./screenshots/duke-nukem-3d/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[듀크 뉴켐 3D] 도심 시가전과 파이프폭탄·제트팩 액션",
+              "caption": "푸른 벽지의 실내 침실 구역에서 샷건을 장전한 채 숨겨진 비밀 통로를 수색하는 장면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -805,7 +805,7 @@
               "src": "./screenshots/duke-nukem-3d/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[듀크 뉴켐 3D] 배틀로드와 사이클로이드 황제 결전",
+              "caption": "좁은 사무실 복도 모퉁이에서 외계 돌격병과 피그 캅을 상대로 산탄총 근접 사격을 퍼붓는 모습",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -821,7 +821,7 @@
               "src": "./screenshots/duke-nukem-3d/04.webp",
               "width": 640,
               "height": 400,
-              "caption": "[듀크 뉴켐 3D] 지구를 구한 영웅 듀크의 유쾌한 귀환",
+              "caption": "노란 출입 통제 테이프 너머 양손 파이프폭탄 격발기를 움켜쥐고 거대 보스 구역에 돌입한 시점",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -870,7 +870,7 @@
               "src": "./screenshots/cnc-red-alert/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿] 대체 역사 유럽 전선 개전과 기지 구축",
+              "caption": "해안선 절벽 기지 외곽으로 소련군 중전차 부대가 상륙해 연합군 방어선을 압박하는 전장",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -886,7 +886,7 @@
               "src": "./screenshots/cnc-red-alert/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿] 기갑 웨이브와 해전·테슬라 방어선 공방",
+              "caption": "설원 지형 한복판에서 맘모스 탱크와 V2 로켓 차량이 집결해 적 전초기지를 포위하는 국면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -902,7 +902,7 @@
               "src": "./screenshots/cnc-red-alert/03.webp",
               "width": 640,
               "height": 400,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿] 크로노스피어·철의 장막이 동원된 최후 요새 돌파",
+              "caption": "붉은 지붕의 소련군 군수공장·발전소 본진에 건설 메뉴 사이드바가 활성화된 기지 운영 화면",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -918,7 +918,7 @@
               "src": "./screenshots/cnc-red-alert/04.webp",
               "width": 640,
               "height": 400,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿] 모스크바 혹은 런던 함락, 엇갈린 유럽의 운명",
+              "caption": "눈 덮인 협곡 방어선 위로 거대한 화염 폭발 구름이 치솟으며 적 주력 기지가 초토화되는 피날레",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -966,7 +966,7 @@
               "src": "./screenshots/tomb-raider-1996/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[툼 레이더] 페루 설산 동굴과 고대 유적 첫 탐험",
+              "caption": "황금빛 아틀란티스 유물과 라라 크로프트의 강렬한 시선이 교차하는 1996년 오리지널 타이틀 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -982,7 +982,7 @@
               "src": "./screenshots/tomb-raider-1996/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[툼 레이더] 수중 미궁과 그리스·이집트 거대 신전 퍼즐",
+              "caption": "거대한 지하 폭포 절벽 위에서 쌍권총의 여전사 라라가 아슬아슬한 도약 점프를 시도하는 순간",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -998,7 +998,7 @@
               "src": "./screenshots/tomb-raider-1996/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[툼 레이더] 고대 유적의 수호자와 아틀란티스 괴수 혈투",
+              "caption": "잉카 석조 유적의 높은 난간과 수로 다리 위를 3인칭 백뷰 시점으로 탐험하는 퍼즐 구간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1014,7 +1014,7 @@
               "src": "./screenshots/tomb-raider-1996/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[툼 레이더] 사이온 탈환과 무너지는 아틀란티스 피라미드 탈출",
+              "caption": "열대 야자수가 우거진 잃어버린 계곡(Lost Valley) 밀림 속 어두운 석굴 입구로 진입하는 장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1063,7 +1063,7 @@
               "src": "./screenshots/homm-2/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히어로즈 오브 마이트 앤 매직 2] 엔로스 대륙 왕위 계승 전쟁과 첫 성채",
+              "caption": "성채와 마법사 탑, 선술집이 웅장한 도트 원화로 그려진 나이트·위저드 진영 타운 건설 전경",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1079,7 +1079,7 @@
               "src": "./screenshots/homm-2/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히어로즈 오브 마이트 앤 매직 2] 화사한 2D 오버월드 탐험과 성채 건설",
+              "caption": "고딕 성당과 드래곤 탑까지 모든 건물 티어를 증축한 후반부 주력 성의 병력 모집 인터페이스",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1095,7 +1095,7 @@
               "src": "./screenshots/homm-2/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히어로즈 오브 마이트 앤 매직 2] 블랙 드래곤과 타이탄이 격돌하는 육각 공성전",
+              "caption": "붉은 황무지 전장에서 성기사(Paladin)와 궁수·그리폰 부대가 적 몬스터 군단과 대치하는 턴제 전투",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1111,7 +1111,7 @@
               "src": "./screenshots/homm-2/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히어로즈 오브 마이트 앤 매직 2] 적 왕성 함락과 엔로스 왕좌의 주인 결정",
+              "caption": "숲 외곽 전장에서 드래곤과 상급 정예 유닛들이 마법과 근접 타격으로 적군을 제압하는 결전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1160,7 +1160,7 @@
               "src": "./screenshots/civilization-2/01.webp",
               "width": 960,
               "height": 768,
-              "caption": "[문명 2] 기원전 4000년 첫 개척자와 문명의 여명",
+              "caption": "고풍스러운 대리석 석판 위에 토마스 제퍼슨 초상 메달과 시작 메뉴가 놓인 문명 2 타이틀 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1176,7 +1176,7 @@
               "src": "./screenshots/civilization-2/02.webp",
               "width": 960,
               "height": 768,
-              "caption": "[문명 2] 도시 내정과 불가사의·외교전의 치열한 수싸움",
+              "caption": "중세 복장의 군사·과학·외교 자문위원들이 모여 국정 조언을 건네는 명물 하이 카운슬(최고 자문단) 창",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1192,7 +1192,7 @@
               "src": "./screenshots/civilization-2/03.webp",
               "width": 960,
               "height": 768,
-              "caption": "[문명 2] 근현대 기갑전과 열강 문명 간의 전면 세계대전",
+              "caption": "테베(Thebes) 도시 관리 창에서 식량·무역 수지와 세계 불가사의, 주둔 방어 부대를 조율하는 내정 화면",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1208,7 +1208,7 @@
               "src": "./screenshots/civilization-2/04.webp",
               "width": 960,
               "height": 768,
-              "caption": "[문명 2] 알파 센타우리 우주선 발사와 세계 패권 달성",
+              "caption": "대륙 전역이 철도와 관개 농지로 촘촘히 연결된 근현대 거대 제국의 세계 지도 전경",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1256,7 +1256,7 @@
               "src": "./screenshots/the-neverhood/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[네버후드] 점토 방에서 깨어난 클레이맨의 첫걸음",
+              "caption": "붉은 점토 조각판 위에 손글씨로 새겨진 'The Neverhood Chronicles' 스톱모션 클레이 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1272,7 +1272,7 @@
               "src": "./screenshots/the-neverhood/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[네버후드] 기상천외한 점토 기계 장치와 유쾌한 퍼즐 탐험",
+              "caption": "하얀 점토 방 안에서 주인공 클레이맨이 공중에 매달린 고리를 붙잡고 퍼즐 장치를 작동시키는 모습",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1288,7 +1288,7 @@
               "src": "./screenshots/the-neverhood/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[네버후드] 거대 점토 괴수 위즐과의 박진감 넘치는 추격전",
+              "caption": "어두운 초록빛 점토 벽면 끝의 작은 빛이 새어 나오는 비밀 통로 문 앞에 선 클레이맨",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1304,7 +1304,7 @@
               "src": "./screenshots/the-neverhood/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[네버후드] 네버후드의 진실과 왕관을 둘러싼 최후의 선택",
+              "caption": "특유의 익살스러운 왕눈이 표정으로 정면을 응시하는 클레이맨의 클로즈업 컷신",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1353,7 +1353,7 @@
               "src": "./screenshots/settlers-2/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[세틀러 2: 베니 비디 비치] 난파선 로마 정착민들의 첫 본부와 깃발 도로망 개척",
+              "caption": "푸른 초원 위 벌목장과 채석장 사이로 깃발 도로망이 뻗어 나가기 시작하는 초기 개척지 전경",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1369,7 +1369,7 @@
               "src": "./screenshots/settlers-2/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[세틀러 2: 베니 비디 비치] 밀밭과 풍차, 광산과 항구가 톱니바퀴처럼 맞물리는 왕국",
+              "caption": "좌측 건물 건설 패널을 열고 해안가 국경 지대에 망루와 생산 시설을 촘촘히 배치하는 화면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1385,7 +1385,7 @@
               "src": "./screenshots/settlers-2/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[세틀러 2: 베니 비디 비치] 투석기와 장군 정예병이 국경 요새를 돌파하는 영토 전쟁",
+              "caption": "붉은 지붕의 풍차·제분소·대장간 사이로 일꾼들이 쉴 새 없이 물자를 나르는 중반 경제망",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1401,7 +1401,104 @@
               "src": "./screenshots/settlers-2/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[세틀러 2: 베니 비디 비치] 고대 차원문 도달과 그리운 로마 본국 귀환",
+              "caption": "석조 성채와 요새로 국경을 굳건히 확장해 대륙의 패권을 장악한 번영기의 정착지 모습",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "farland-tactics-1",
+      "title": "파랜드 택틱스",
+      "originalTitle": "Farland Story: Four Seals",
+      "year": 1996,
+      "platform": "PC (Windows 95)",
+      "genre": "SRPG",
+      "coverImage": "./screenshots/farland-tactics-1/01.webp",
+      "dossier": {
+        "releaseDate": "1996년 12월 (한국 정발 1997년)",
+        "developer": "TGL",
+        "publisher": "만트라 / 한국 TGL",
+        "nativeResolution": "640×480 (4:3)",
+        "mediaSpec": "CD 1장 · 한국어 완전 음성·텍스트 현지화",
+        "iconicQuote": "레온과 랄프, 귀여운 SD 도트 캐릭터와 턴제 전술로 사랑받은 국민 입문 SRPG.",
+        "keywords": [
+          "파랜드 택틱스",
+          "TGL",
+          "레온",
+          "랄프",
+          "마시아",
+          "SD SRPG"
+        ],
+        "magazineColumn": "아기자기한 SD 도트 애니메이션과 친절한 한국어 번역, 직관적인 턴제 전투로 90년대 후반 한국 초중고 게이머들에게 SRPG의 즐거움을 널리 알린 추억의 국민 PC 패키지 명작입니다.",
+        "magazineTips": [
+          "[레벨업 노가다] 힐러(마시아·팜)는 회복 마법 사용만으로도 경험치를 얻으므로, 전투 막바지에 적 1기를 남겨 두고 아군을 회복하며 레벨을 맞춰 두면 중후반 생존력이 크게 올라갑니다.",
+          "[상성과 위치] 궁수(오필리아)와 마법사(카린)는 방어력이 약하니 전위 탱커(레온·브라이언)로 좁은 길목을 막고 대각선·원거리에서 안전하게 화력을 집중하세요.",
+          "[아이템 확보] 맵 구석의 보물 상자와 마을 상점의 신규 장비는 스테이지가 넘어가면 다시 구하기 어려운 경우가 많으므로, 보스를 처치하기 전에 반드시 모든 상자를 회수하는 것이 정석입니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "레온과 랄프의 모험 시작과 평화로운 마을",
+          "nostalgiaNote": "밝고 정겨운 2D 도트 마을에서 주인공 레온과 동료들이 의문의 사건을 계기로 대륙을 누비는 여정에 오릅니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/farland-tactics-1/01.webp",
+              "width": 494,
+              "height": 354,
+              "caption": "분홍빛 단발머리 소녀 팜(Pam)의 맑은 원화 초상과 한글 대화창이 어우러진 왕도 마을의 첫 만남",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "SD 캐릭터들의 아기자기한 턴제 격자 전투",
+          "nostalgiaNote": "화려한 필살기와 마법 이펙트가 640×480 화면을 수놓는 턴제 전투는 입문자도 빠져드는 손맛을 선사했습니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/farland-tactics-1/02.webp",
+              "width": 492,
+              "height": 359,
+              "caption": "석조 광장 위 도트 캐릭터들과 은발 동료의 대화 포트레이트가 펼쳐지는 초반 동료 합류 이벤트",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "마족 간부와 거대 보스와의 총력 결전",
+          "nostalgiaNote": "강력한 범위 마법을 구사하는 적 간부들을 상대로 전 파티원의 협공과 회복 전술을 총동원해 맞섭니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/farland-tactics-1/03.webp",
+              "width": 557,
+              "height": 405,
+              "caption": "고양이 귀 소녀 마샤가 특유의 당찬 표정으로 일행과 대화를 나누는 언덕길 스토리 장면",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "네 개의 봉인을 지킨 영웅들의 따뜻한 대단원",
+          "nostalgiaNote": "기나긴 모험 끝에 대륙에 평화를 되찾고 동료들과 훈훈한 후일담을 나누는 감동적인 엔딩으로 막을 내립니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/farland-tactics-1/04.webp",
+              "width": 884,
+              "height": 603,
+              "caption": "다리 위 전장에서 황금빛 육망성 대마법 이펙트가 작렬하며 적 부대를 단숨에 휩쓰는 턴제 전투",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1450,7 +1547,7 @@
               "src": "./screenshots/fallout-1/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃] 볼트 13 출구 개방과 황무지 첫 발걸음",
+              "caption": "고철 판자와 천막으로 세워진 황무지 마을 정크타운(Junktown) 입구를 쿼터뷰로 탐색하는 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1466,7 +1563,7 @@
               "src": "./screenshots/fallout-1/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃] 셰이디 샌즈·정크타운·허브로 이어지는 황무지 유랑",
+              "caption": "무너진 폐허 건물 사이에서 가죽 갑옷 차림의 볼트 거주자가 생존자들과 거래 및 대화를 나누는 모습",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1482,7 +1579,7 @@
               "src": "./screenshots/fallout-1/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃] 마리포사 기지와 대성당 심층부의 마스터 대면",
+              "caption": "어두운 동굴 둥지 안에서 거대 전갈(Radscorpion) 무리와 AP를 소모해 턴제 사격전을 벌이는 순간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1498,7 +1595,7 @@
               "src": "./screenshots/fallout-1/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃] 볼트 13 귀환과 황무지로 추방되는 씁쓸한 명엔딩",
+              "caption": "녹색 핍보이 모니터 프레임 너머로 정크타운 시장 킬리안 다크워터의 말하는 얼굴(Talking Head)이 출력되는 대화창",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1547,7 +1644,7 @@
               "src": "./screenshots/age-of-empires-1/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어] 석기 시대 마을 회관과 고대 문명의 시작",
+              "caption": "초원 한복판 마을 회관 주변에서 주민들이 열매 채집과 사냥으로 석기 시대를 여는 초반 정착지",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1563,7 +1660,7 @@
               "src": "./screenshots/age-of-empires-1/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어] 청동기·철기 시대 발전과 고대 도시 번영",
+              "caption": "푸른 성벽과 감시탑으로 둘러싸인 청동기·철기 도시에서 보병과 투석기를 양성하는 요새 기지",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1579,7 +1676,7 @@
               "src": "./screenshots/age-of-empires-1/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어] 전차·코끼리·투석기가 격돌하는 고대 대공성전",
+              "caption": "해안 반도를 따라 수송선과 갤리선 함대가 상륙 작전을 감행하며 적 항구를 타격하는 해상전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1595,7 +1692,7 @@
               "src": "./screenshots/age-of-empires-1/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어] 불가사의 완공과 고대 제국 패권 달성",
+              "caption": "섬 대륙 전체를 장악하고 중심부에 문명의 상징인 거대 불가사의(Wonder)를 완공해 승리를 굳힌 전경",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1644,7 +1741,7 @@
               "src": "./screenshots/total-annihilation/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[토탈 어나이얼레이션] 암(ARM)과 코어(CORE) 커맨더의 행성 강하",
+              "caption": "얼음 행성 궤도 너머로 거대한 수송선과 전투기가 강하하는 풀 3D 시네마틱 오프닝 컷신",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1660,7 +1757,7 @@
               "src": "./screenshots/total-annihilation/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[토탈 어나이얼레이션] 3D 지형을 수놓는 실시간 포격과 로봇 물량전",
+              "caption": "좌측 건설 메뉴를 통해 태양광 발전소와 메탈 추출기, 로봇 공장을 증설하는 초원 전초기지",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1676,7 +1773,7 @@
               "src": "./screenshots/total-annihilation/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[토탈 어나이얼레이션] 초장거리포와 크로고스급 최상위 병기 총력전",
+              "caption": "레이더망 아래 수많은 전차와 중화기 봇들이 포탄 궤적을 그리며 녹색 평원에서 격돌하는 중반 물량전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1692,7 +1789,7 @@
               "src": "./screenshots/total-annihilation/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[토탈 어나이얼레이션] 은하계 전역 제패와 최종 행성 함락",
+              "caption": "화산재로 뒤덮인 용암 협곡 지형에서 잔해를 넘어 적 본진 최심부로 기갑 대군이 진격하는 총력전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1741,7 +1838,7 @@
               "src": "./screenshots/quake-2/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 2] 스트로그스 행성 강하 포드 추락과 작전 개시",
+              "caption": "스트로그 모성 스트로고스(Stroggos) 대기권으로 수많은 강하 포드가 돌입하는 오프닝 시퀀스",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1757,7 +1854,7 @@
               "src": "./screenshots/quake-2/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 2] 컬러 광원이 빛나는 스트로그 공장과 총격전",
+              "caption": "초록빛 블래스터·하이퍼블래스터 광원이 어두운 기지 복도를 실시간으로 비추는 침투 교전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1773,7 +1870,7 @@
               "src": "./screenshots/quake-2/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 2] 조그·마크론과 맞서는 최후의 결전",
+              "caption": "용광로가 타오르는 공장 지대에서 거대 사이보그 보스 기계병기와 중화기로 맞붙는 보스전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1789,7 +1886,7 @@
               "src": "./screenshots/quake-2/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 2] 마크론 격파와 탈출 포드 귀환",
+              "caption": "황토빛 외계 암반 동굴 너머로 괴수들의 공세를 뚫고 최종 탈출 포드로 향하는 후반부 사투",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1838,7 +1935,7 @@
               "src": "./screenshots/dungeon-keeper/01.webp",
               "width": 640,
               "height": 400,
-              "caption": "[던전 키퍼] 던전 심장부와 임프들의 지하 개척",
+              "caption": "지하 암반을 파내어 던전 하트와 보물창고, 차원문(Portal)을 막 개통한 악의 던전 초기 모습",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1854,7 +1951,7 @@
               "src": "./screenshots/dungeon-keeper/02.webp",
               "width": 640,
               "height": 400,
-              "caption": "[던전 키퍼] 훈련실·도서관·고문실로 번성하는 지하 생태계",
+              "caption": "임프들이 금광을 채굴하는 가운데 침입해 들어온 인간 용사들과 마물들이 어둠 속에서 격돌하는 전장",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1870,7 +1967,7 @@
               "src": "./screenshots/dungeon-keeper/03.webp",
               "width": 640,
               "height": 400,
-              "caption": "[던전 키퍼] 침공한 아바타 용사단과 혼드 리퍼의 혈전",
+              "caption": "고문실과 도서관, 훈련장이 가득 들어찬 미궁 속에서 혼드 리퍼와 정예 마물 군단을 육성하는 화면",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1886,7 +1983,7 @@
               "src": "./screenshots/dungeon-keeper/04.webp",
               "width": 640,
               "height": 400,
-              "caption": "[던전 키퍼] 지상 왕국 정복과 어둠의 군주 등극",
+              "caption": "화려한 석조 기둥과 붉은 마법진이 빛나는 최심부 던전 하트 신전을 수호하며 지상 영주를 제압한 피날레",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -1934,7 +2031,7 @@
               "src": "./screenshots/theme-hospital/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[테마 병원] 빈 병원 건물에 접수처와 일반 진료실 개원",
+              "caption": "청진기를 든 익살스러운 의사와 불프로그(Bullfrog) 로고가 반기는 테마 병원 오프닝 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -1950,7 +2047,7 @@
               "src": "./screenshots/theme-hospital/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[테마 병원] 풍선머리 치료실과 북적이는 종합병원 풍경",
+              "caption": "접수처와 일반 진료실, 정신과 병동을 반듯하게 배치하고 첫 환자들을 맞이하는 초기 병원 내부",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -1966,7 +2063,7 @@
               "src": "./screenshots/theme-hospital/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[테마 병원] 대규모 응급 환자 폭주와 전염병·감사관 위기",
+              "caption": "대기 의자에 환자들이 붐비는 가운데 풍선 머리증 클리닉과 약국이 쉴 새 없이 돌아가는 중반 운영",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -1982,7 +2079,7 @@
               "src": "./screenshots/theme-hospital/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[테마 병원] 최고 평판 달성 및 명예의 병원 경영자 등극",
+              "caption": "연말 보건부 평가 게시판에서 병원 가치와 치료율 트로피 수상 여부를 집계하는 결산 화면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -2030,7 +2127,7 @@
               "src": "./screenshots/curse-of-monkey-island/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[원숭이 섬의 저주] 저주받은 다이아 반지와 황금 동상이 된 일레인",
+              "caption": "화사한 2D 셀 애니메이션 풍 열대 정글 해변에 표류한 가이브러쉬 쓰립우드의 유쾌한 탐험",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -2046,7 +2143,7 @@
               "src": "./screenshots/curse-of-monkey-island/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[원숭이 섬의 저주] 플런더 섬의 유쾌한 해적 마을과 이발소 탐험",
+              "caption": "따스한 등불이 켜진 해적 선술집 겸 이발소 안에서 기상천외한 아이템 조합 퍼즐을 푸는 장면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -2062,7 +2159,7 @@
               "src": "./screenshots/curse-of-monkey-island/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[원숭이 섬의 저주] 블러드 섬과 리척의 유령 롤러코스터 최후 결전",
+              "caption": "거친 밤바다 위 해적선 난간 끝 판자 위에 매달려 위기를 모면하려는 가이브러쉬의 슬랩스틱 위기",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -2078,7 +2175,7 @@
               "src": "./screenshots/curse-of-monkey-island/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[원숭이 섬의 저주] 저주 해제와 가이브러쉬·일레인의 신혼 항해",
+              "caption": "푸른 카리브해 갑판 위에서 칼을 맞대고 재치 있는 대사로 승부하는 전통의 '욕설 검투' 명장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -2127,7 +2224,7 @@
               "src": "./screenshots/blade-runner/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[블레이드 러너] 비 내리는 2019년 LA 동물 가게 살인 사건",
+              "caption": "거대 피라미드 타이렐 사 빌딩과 비행 경찰차 스피너가 네온 불빛을 가르는 2019년 LA 야경 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -2143,7 +2240,7 @@
               "src": "./screenshots/blade-runner/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[블레이드 러너] 스피너 비행과 ESPER 사진 분석·차이나타운 탐문",
+              "caption": "비가 내리는 어두운 차이나타운 거리와 범죄 현장에서 단서를 수집하는 형사 레이 맥코이",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -2159,7 +2256,7 @@
               "src": "./screenshots/blade-runner/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[블레이드 러너] 리플리컨트 은신처 급습과 정체성의 기로",
+              "caption": "스피너 조종석 안에서 용의자 기록과 사진 분석기(ESPER) 데이터를 대조하는 수사 시퀀스",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -2175,7 +2272,7 @@
               "src": "./screenshots/blade-runner/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[블레이드 러너] 빗속을 가르는 스피너, 인간과 복제인간의 경계",
+              "caption": "초록빛 조명이 감도는 지하 하수도와 비밀 실험실 깊숙이 레플리칸트의 행방을 쫓는 종반 추격",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -2223,7 +2320,7 @@
               "src": "./screenshots/atomic-bomberman/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아토믹 봄버맨] 클래식 아레나 진입과 폭탄 개척 시작",
+              "caption": "폭탄을 든 초록색 봄버맨 클레이 모델과 네트워크 대전 메뉴가 자리한 아토믹 봄버맨 메인 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -2239,7 +2336,7 @@
               "src": "./screenshots/atomic-bomberman/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아토믹 봄버맨] 불꽃 연쇄 폭발과 다인전 아이템 난투",
+              "caption": "회색 벽돌 미로 스테이지에서 폭탄 화력과 롤러스케이트 아이템을 선점하며 경쟁하는 초반 라운드",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -2255,7 +2352,7 @@
               "src": "./screenshots/atomic-bomberman/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아토믹 봄버맨] 서든 데스 블록 낙하와 최후의 1인 생존전",
+              "caption": "나무 상자가 깨진 개활지에서 연속 물폭탄 유폭(연쇄 폭발)으로 상대방의 퇴로를 가두는 난전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -2271,7 +2368,7 @@
               "src": "./screenshots/atomic-bomberman/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아토믹 봄버맨] 우승 트로피 세리머니와 다음 라운드 재도전",
+              "caption": "제한 시간 종료가 임박한 후반 전장에서 살아남은 최후의 봄버맨을 가리는 숨 막히는 데스매치",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -2319,7 +2416,7 @@
               "src": "./screenshots/gta-1/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[그랜드 테프트 오토] 리버티 시티 첫 공중전화 벨소리와 도심 질주",
+              "caption": "수직 탑뷰 시점의 4차선 도심 대로 위를 노란 스포츠카를 탈취해 역주행으로 질주하는 추격전",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -2335,7 +2432,7 @@
               "src": "./screenshots/gta-1/02.webp",
               "width": 640,
               "height": 400,
-              "caption": "[그랜드 테프트 오토] 경찰 바리케이드를 뚫는 고속 도심 추격전",
+              "caption": "화면 한가운데 큼직한 'KILL FRENZY!' 문구가 뜨며 제한 시간 보너스 난동 미션이 발동된 순간",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -2351,7 +2448,7 @@
               "src": "./screenshots/gta-1/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[그랜드 테프트 오토] 갱단 본거지 습격과 최고 수배 등급 탈출",
+              "caption": "붉은 철골 다리와 항구 창고 지대를 넘나들며 경찰 바리케이드를 돌파하는 중반 도시 미션",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -2367,7 +2464,7 @@
               "src": "./screenshots/gta-1/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[그랜드 테프트 오토] 3대 도시 정복과 전설의 언더월드 제패",
+              "caption": "초록색 가로수길과 녹색 탱크·중장비가 동원된 최고 수배 등급 도심 한복판의 대혼전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -2416,7 +2513,7 @@
               "src": "./screenshots/farland-tactics-2/01.webp",
               "width": 437,
               "height": 314,
-              "caption": "[파랜드 택틱스 2: 시간의 이정표] 성장한 마법사 카린의 항구 도시 아트라크타 도착",
+              "caption": "모험가 길드 마을 아크라트 골목길에서 주인공 어빈이 첫 의뢰를 시작하는 한글판 초반 필드",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -2432,7 +2529,7 @@
               "src": "./screenshots/farland-tactics-2/02.webp",
               "width": 875,
               "height": 600,
-              "caption": "[파랜드 택틱스 2: 시간의 이정표] 화려한 마법 연출과 동료들과의 유쾌한 일상",
+              "caption": "은발의 마법사 카린과 함께 석조 계단 광장에서 대화를 나누는 따뜻한 도트·원화 이벤트",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -2448,7 +2545,7 @@
               "src": "./screenshots/farland-tactics-2/03.webp",
               "width": 875,
               "height": 600,
-              "caption": "[파랜드 택틱스 2: 시간의 이정표] 시간의 비밀을 둘러싼 비극적 대결과 최종 보스전",
+              "caption": "사막 협곡을 배경으로 거대 날개 마수 보스와 전열 동료들이 격돌하는 전용 전투 애니메이션 컷",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -2464,7 +2561,7 @@
               "src": "./screenshots/farland-tactics-2/04.webp",
               "width": 875,
               "height": 622,
-              "caption": "[파랜드 택틱스 2: 시간의 이정표] 시간의 이정표 너머로 남긴 눈물과 희망의 엔딩",
+              "caption": "푸른 창살의 신전 내부에서 연보라색 단발의 히로인 알(Al)이 비밀을 고백하는 후반부 핵심 장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -2513,7 +2610,7 @@
               "src": "./screenshots/blood-1997/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[블러드] “I live… again!” — 공동묘지 관 뚜껑을 열고 부활",
+              "caption": "피 묻은 삼지창(Pitchfork)을 움켜쥐고 석조 묘지 예배당 지하에서 깨어난 케일럽의 첫 걸음",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -2529,7 +2626,7 @@
               "src": "./screenshots/blood-1997/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[블러드] 고딕 성당과 유령 열차에서 터지는 다이너마이트 액션",
+              "caption": "계단 위에서 달려드는 좀비와 광신도 무리에게 타미건 기관단총과 다이너마이트를 난사하는 교전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -2545,7 +2642,7 @@
               "src": "./screenshots/blood-1997/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[블러드] 가고일 군주 치아와 어둠의 신 체르노보그 대결",
+              "caption": "바닥에 떨어진 좀비 머리를 축구공처럼 발로 걷어차며 화염 스프레이와 산탄총을 겨누는 잔혹 유머",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -2561,7 +2658,202 @@
               "src": "./screenshots/blood-1997/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[블러드] 복수의 완수와 어둠의 왕좌를 차지한 칼렙",
+              "caption": "불타는 용광로 제단 앞에서 지옥의 괴수 가고일·케르베로스의 화염구를 피하며 맞서는 보스전",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "forgotten-saga",
+      "title": "포가튼 사가",
+      "originalTitle": "The Forgotten Saga",
+      "year": 1997,
+      "platform": "PC (MS-DOS / Windows 95)",
+      "genre": "RPG",
+      "coverImage": "./screenshots/forgotten-saga/01.webp",
+      "dossier": {
+        "releaseDate": "1997년 12월",
+        "developer": "손노리 (Sonnori)",
+        "publisher": "손노리",
+        "nativeResolution": "640×480 (4:3)",
+        "mediaSpec": "CD 1장 · 어스토니시아 스토리 외전/후속",
+        "iconicQuote": "버그마저 추억이 된 손노리 특유의 병맛 개그와 압도적 자유도의 한국 PC RPG.",
+        "keywords": [
+          "포가튼 사가",
+          "손노리",
+          "아세스",
+          "자유도 RPG",
+          "패스맨",
+          "어스토니시아"
+        ],
+        "magazineColumn": "어스토니시아 스토리의 세계관을 계승해 4인 자유 파티 편성, 마을마다 흩어진 수십 개의 옴니버스 서브 이벤트, 손노리 특유의 패러디 개그로 한국 패키지 RPG 황금기를 수놓은 애증의 걸작입니다.",
+        "magazineTips": [
+          "[패치·세이브] 원작 출시 초기 잦은 버그로 유명했기 때문에 최종 공식 패치 적용과 마을·던전 이동 전 멀티 슬롯 분할 저장은 당시 게임 잡지 1면 필수 주의사항이었습니다.",
+          "[파티 조합] 초반 주점에서 동료 3명을 자유롭게 영입할 때 전사·도적·마법사·성직자 밸런스를 맞추고, 숨겨진 동료 '패스맨'이나 특색 있는 NPC 이벤트를 챙기면 재미가 배가됩니다.",
+          "[전투 활용] 턴제 택티컬 전투에서 적의 측·후면을 노리면 명중률과 치명타가 크게 오르며, 초반 돈이 부족할 때는 투기장·현상금 사냥 의뢰로 장비 자금을 마련하는 것이 정석입니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "주점에서 꾸리는 나만의 모험가 파티와 여정 개시",
+          "nostalgiaNote": "손노리 특유의 재치 넘치는 대사와 아기자기한 2D 필드 위에서 4인 모험가 파티가 첫 발을 내딛습니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/forgotten-saga/01.webp",
+              "width": 960,
+              "height": 696,
+              "caption": "여관 방 안에서 개성 만점 동료들이 농담 섞인 한국어 대사를 주고받는 손노리 특유의 유쾌한 초반 이벤트",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "대륙 곳곳의 기발한 옴니버스 이벤트와 턴제 전투",
+          "nostalgiaNote": "정해진 외길 대신 대륙 각 마을을 누비며 개그와 감동이 교차하는 다채로운 사건을 해결해 나갑니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/forgotten-saga/02.webp",
+              "width": 960,
+              "height": 707,
+              "caption": "마법사 스테인의 저택 응접실에서 의뢰와 대륙의 사건을 전해 듣는 파티 대화 장면",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "강력한 마물과 음모의 배후를 향한 택티컬 결전",
+          "nostalgiaNote": "좁은 전술 격자 위에서 마법과 필살기, 회복을 총동원해 거대 보스와 음모 세력을 제압합니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/forgotten-saga/03.webp",
+              "width": 859,
+              "height": 593,
+              "caption": "울창한 숲속 공터에서 위험에 처한 아스카리아를 구출하기 위해 마물들과 마주 선 인카운터",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "잊혀진 전설의 완성과 손노리식 유쾌한 대단원",
+          "nostalgiaNote": "숨겨진 대륙의 비밀을 파헤치고 동료들과 정든 모험을 마무리하는 여운 깊은 엔딩을 선사합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/forgotten-saga/04.webp",
+              "width": 887,
+              "height": 585,
+              "caption": "십자형 석조 제단 위에서 숙적 멘테스가 '이제 네놈의 운명도 끝이다'라고 외치는 클라이맥스 결전",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "nfs-2-se",
+      "title": "니드 포 스피드 2 SE",
+      "originalTitle": "Need for Speed II: Special Edition",
+      "year": 1997,
+      "platform": "PC (Windows 95 / 3dfx Glide)",
+      "genre": "레이싱",
+      "coverImage": "./screenshots/nfs-2-se/01.webp",
+      "dossier": {
+        "releaseDate": "1997년 10월 (SE 출시)",
+        "developer": "EA Canada",
+        "publisher": "Electronic Arts / 일렉트로닉 아츠 코리아",
+        "nativeResolution": "640×480 (4:3 · 3dfx Glide 가속)",
+        "mediaSpec": "CD 1장 · Windows 95",
+        "iconicQuote": "맥라렌 F1과 페라리 F50의 실사 계기판, 3dfx 부두 카드가 선사한 슈퍼카 질주의 충격.",
+        "keywords": [
+          "니드 포 스피드 2 SE",
+          "니드2",
+          "맥라렌 F1",
+          "페라리 F50",
+          "FZR 2000",
+          "3dfx 부두",
+          "계기판 시점"
+        ],
+        "magazineColumn": "맥라렌 F1, 페라리 F50, 포드 인디고, 재규어 XJ220 등 꿈의 슈퍼카들을 실제 차량 제원 백과사전·실사 쇼룸 영상과 함께 수록해 90년대 자동차 마니아와 PC 게이머들을 열광시킨 명작 레이싱입니다. 특히 스페셜 에디션(SE)은 3dfx 부두(Voodoo) Glide 하드웨어 가속과 벌레가 유리창에 부딪히는 연출, 와일드 스타일 드리프트 물리 엔진을 추가해 당대 최고의 그래픽 벤치마크 타이틀로 군림했습니다.",
+        "magazineTips": [
+          "[히든 최강차] 메인 메뉴 화면에서 키보드로 'fzr2000'을 그대로 입력하면 시속 400km에 육박하는 미래형 히든 콘셉트 슈퍼카 'FZR 2000'이 해금되어 모든 토너먼트를 압도할 수 있습니다.",
+          "[엔진 부스트 비기] 메인 메뉴에서 'pioneer'를 입력하면 일반 슈퍼카들의 엔진 출력이 대폭 강화되며, 'hollywood'를 입력하면 영화 세트장을 질주하는 숨겨진 '모놀리식 스튜디오(Monolithic Studios)' 트랙이 열립니다.",
+          "[주행 세팅] SE에 추가된 '와일드(Wild)' 물리 모드에서는 코너 진입 전 브레이크를 짧게 끊어 밟고 액셀을 밟아 후륜 슬라이드를 유도하면 헤어핀 구간을 감속 손실 없이 빠져나갈 수 있습니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "꿈의 슈퍼카 군단이 격돌하는 스페셜 에디션 타이틀",
+          "nostalgiaNote": "붉은 슈퍼카와 은빛 포드 인디고가 나란히 질주하는 SE 타이틀 로고와 강렬한 록·일렉트로닉 사운드트랙은 90년대 레이싱 팬들의 심장을 뛰게 했습니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/nfs-2-se/01.webp",
+              "width": 640,
+              "height": 480,
+              "caption": "붉은 슈퍼카와 은빛 콘셉트카 위로 'NEED FOR SPEED II SE' 금속 로고가 빛나는 스페셜 에디션 타이틀",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "지중해 해안 도로 160마일 초고속 추월 대결",
+          "nostalgiaNote": "푸른 바다와 백색 해안 마을이 펼쳐진 메디테라네오(Mediterraneo) 코스에서 맥라렌 F1과 슈퍼카들이 아슬아슬하게 차선을 넘나들며 선두 다툼을 벌입니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/nfs-2-se/02.webp",
+              "width": 640,
+              "height": 480,
+              "caption": "푸른 바다와 야자수 해안 도로가 펼쳐진 메디테라네오 코스에서 시속 167마일로 코너를 추월하는 접전",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "터널 입구 초고속 추돌과 공중 전복의 아찔한 순간",
+          "nostalgiaNote": "한 치의 브레이크 실수가 대형 공중 회전 사고로 이어지는 아케이드·시뮬레이션 절충 물리는 친구들과의 화면 분할·모뎀 대전을 웃음과 탄성으로 채웠습니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/nfs-2-se/03.webp",
+              "width": 640,
+              "height": 480,
+              "caption": "협곡 터널 진입로에서 앞서가던 경쟁 차량이 공중으로 뒤집히며 튕겨 나가는 아찔한 추돌 사고",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "정교하게 재현된 실사풍 운전석 콕핏 계기판 질주",
+          "nostalgiaNote": "차량마다 실제 계기판 바늘과 스티어링 휠을 640×480 고해상도로 구현한 운전석 시점은 니드 포 스피드 초기 시리즈만의 가장 그리운 상징입니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/nfs-2-se/04.webp",
+              "width": 640,
+              "height": 480,
+              "caption": "붉은 슈퍼카 운전석 내부의 아날로그 속도계·RPM 바늘과 핸들을 정밀하게 재현한 콕핏 주행 시점",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3095,7 +3387,7 @@
               "src": "./screenshots/half-life/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[하프라이프] 블랙 메사 지하 모노레일 출근과 대공명 현상",
+              "caption": "황금빛 람다(λ) 문양과 고든 프리먼의 실루엣이 어둠 속에 떠오르는 1998년 오리지널 메인 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3111,7 +3403,7 @@
               "src": "./screenshots/half-life/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[하프라이프] 무너진 연구소 탈출과 해병대·외계 괴수 시가전",
+              "caption": "대공명 현상 직후 유리가 박살 난 블랙 메사 연구실 창문 너머로 과학자와 보안 요원을 만나는 탈출 초반",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3127,7 +3419,7 @@
               "src": "./screenshots/half-life/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[하프라이프] 가르강튀아·고나크와 젠 행성 니힐란스 결전",
+              "caption": "뉴멕시코 사막 협곡의 지상 군사 기지에서 해병대(HECU)의 포위망을 기관단총으로 돌파하는 중반 교전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3143,7 +3435,7 @@
               "src": "./screenshots/half-life/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[하프라이프] G맨의 기묘한 제안과 전설의 시작",
+              "caption": "절벽 상공을 선회하는 오스프리 수송헬기를 향해 로켓 추진 유탄을 조준하는 숨 막히는 대공 보스전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3192,7 +3484,7 @@
               "src": "./screenshots/baldurs-gate-1/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[발더스 게이트] 캔들킵 탈출과 양부 고라이온의 비극적 최후",
+              "caption": "캔들킵 외곽의 황량한 숲길에서 6인 파티 초상화 UI와 함께 첫 모험을 시작하는 인피니티 엔진 필드",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3208,7 +3500,7 @@
               "src": "./screenshots/baldurs-gate-1/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[발더스 게이트] 프렌들리 암 여관·내쉬켈 광산·대도시 발더스 게이트",
+              "caption": "민스크 등 동료 캐릭터의 능력치·전기(Biography) 양피지 기록과 인벤토리를 정비하는 캐릭터 시트",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3224,7 +3516,7 @@
               "src": "./screenshots/baldurs-gate-1/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[발더스 게이트] 바알의 사원에서 펼쳐지는 사레복과의 숙명의 결전",
+              "caption": "단풍이 물든 페이룬의 울창한 숲 지대를 실시간 일시정지 전술로 수색하며 매복에 대비하는 여정",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3240,7 +3532,7 @@
               "src": "./screenshots/baldurs-gate-1/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[발더스 게이트] 바알의 후예 각성과 새로운 전설의 예고",
+              "caption": "양피지 챕터 내레이션 텍스트와 어두운 지하 유적 일러스트가 출력되며 최종장 결전으로 접어드는 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3289,7 +3581,7 @@
               "src": "./screenshots/fallout-2/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃 2] 아로요 부족 시련의 신전과 선택받은 자의 출정",
+              "caption": "아로요 부족의 대모(Elder)가 선택받은 자에게 성스러운 G.E.C.K. 탐색 임무를 부여하는 토킹 헤드 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3305,7 +3597,7 @@
               "src": "./screenshots/fallout-2/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃 2] 뉴 리노·볼트 시티·NCR을 누비는 거대한 황무지 드라마",
+              "caption": "S.P.E.C.I.A.L. 7대 능력치와 재주(Traits)·주특기(Tag Skills)를 배분하는 초록색 핍보이 캐릭터 생성 창",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3321,7 +3613,7 @@
               "src": "./screenshots/fallout-2/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃 2] 엔클레이브 시추선 침투와 프랭크 호리건 최후 결전",
+              "caption": "고대 사원의 시련 어두운 석조 미궁에서 함정과 거대 개미를 피해 출구를 찾는 초반 관문",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3337,7 +3629,7 @@
               "src": "./screenshots/fallout-2/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[폴아웃 2] 시추선 대폭발과 뉴 아로요의 번영",
+              "caption": "천막과 흙벽 건물이 늘어선 황무지 정착지에서 동료들과 무장 정비를 마치고 엔클레이브의 단서를 쫓는 장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3386,7 +3678,7 @@
               "src": "./screenshots/commandos-1/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[코만도스: 적진 깊숙이] 노르웨이 빙설 기지 상륙과 첫 잠입 임무",
+              "caption": "독일군 순찰병의 시야각을 피해 해안가 석조 요새와 부두 시설에 대원들이 은밀히 침투하는 초반 작전",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3402,7 +3694,7 @@
               "src": "./screenshots/commandos-1/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[코만도스: 적진 깊숙이] 사막·유럽 도시·댐을 무대로 한 정교한 시야콘 퍼즐",
+              "caption": "눈 덮인 산악 철교 위를 달리는 장갑 열차와 호위 병력을 매복 폭파하기 위해 포복 접근하는 설원 미션",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3418,7 +3710,7 @@
               "src": "./screenshots/commandos-1/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[코만도스: 적진 깊숙이] 거대 교량 폭파와 요새 사령부 탈출 작전",
+              "caption": "거대한 유보트(U-Boat) 잠수함 두 척이 정박한 해군 건선거 내부를 공병과 그린베레가 교란하는 잠입전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3434,7 +3726,7 @@
               "src": "./screenshots/commandos-1/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[코만도스: 적진 깊숙이] 나치 핵심 군사 거점 대폭파와 특공대 생환",
+              "caption": "사막 유전지대의 정유 탑과 탄약고를 연쇄 폭파시켜 거대한 검은 분화구를 남긴 임무 완수 직전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3483,7 +3775,7 @@
               "src": "./screenshots/thief-dark-project/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[씨프: 더 다크 프로젝트] 베퍼드 경의 저택 잠입과 마스터 시프 개럿의 첫 임무",
+              "caption": "푸른 달빛 속 후드를 깊게 눌러쓴 대도 게럿의 옆모습이 담긴 시프: 다크 프로젝트 타이틀 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3499,7 +3791,7 @@
               "src": "./screenshots/thief-dark-project/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[씨프: 더 다크 프로젝트] 횃불을 끄는 물화살과 대성당·지하 미궁 도굴",
+              "caption": "체스판 대리석 바닥의 귀족 저택 복도에서 하단 빛 보석(Light Gem) 밝기를 확인하며 그림자에 숨는 잠입",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3515,7 +3807,7 @@
               "src": "./screenshots/thief-dark-project/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[씨프: 더 다크 프로젝트] 트릭스터의 기괴한 이계 영역과 눈의 보석 탈환",
+              "caption": "횃불이 비추는 성벽 외곽 골목길에서 경비병의 발소리를 엿듣고 물화살로 광원을 끄려는 순간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3531,7 +3823,7 @@
               "src": "./screenshots/thief-dark-project/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[씨프: 더 다크 프로젝트] 가짜 눈 바꿔치기와 그림자 속으로 사라지는 개럿",
+              "caption": "음산한 푸른 안개가 감도는 대성당과 지하 묘지 구역에서 언데드와 광신도의 순찰을 피하는 후반 잠입",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3580,7 +3872,7 @@
               "src": "./screenshots/grim-fandango/01.webp",
               "width": 640,
               "height": 460,
-              "caption": "[그림 판당고] 엘 매로우 사후세계 여행사와 9번 특급열차 음모",
+              "caption": "사후세계 여행사(DOD) 사무실에서 해골 영업사원 매니 칼라베라가 고객 서류를 살펴보는 필름 누아르 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3596,7 +3888,7 @@
               "src": "./screenshots/grim-fandango/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[그림 판당고] 항구 도시 루바카바의 재즈 나이트클럽 누아르",
+              "caption": "거친 파도가 치는 부두 해변에서 거대한 닻 사슬을 타고 배에 잠입하려는 2년 차 항구 도시 루바카바",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3612,7 +3904,7 @@
               "src": "./screenshots/grim-fandango/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[그림 판당고] 세상의 끝 등대와 헥터 르망스의 부패 제국 잠입",
+              "caption": "멕시코 망자의 날 축제를 모티브로 한 화려한 네온 간판과 천막 거리를 해골 신사 매니가 거니는 밤거리",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3628,7 +3920,7 @@
               "src": "./screenshots/grim-fandango/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[그림 판당고] 9번 특급열차 탑승과 안식의 땅을 향한 여정",
+              "caption": "달빛 비치는 분수대 광장에서 마리아치 악단 해골들과 마주하며 4년 여정의 종착지로 향하는 장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3677,7 +3969,7 @@
               "src": "./screenshots/unreal-1998/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[언리얼] 볼텍스 라이커스 탈출과 나 팔리 행성의 찬란한 폭포",
+              "caption": "추락한 죄수 수송선 볼텍스 라이커스 밖으로 나서자마자 거대한 협곡과 두 개의 위성이 펼쳐지는 전설의 첫 야외 풍경",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3693,7 +3985,7 @@
               "src": "./screenshots/unreal-1998/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[언리얼] 고대 나 팔리 신전과 스카지 전사와의 영리한 교전",
+              "caption": "푸른 수정 광석이 반짝이는 나리(Na Pali) 지하 광산 갱도를 플라즈마 광원으로 비추며 전진하는 탐색",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3709,7 +4001,7 @@
               "src": "./screenshots/unreal-1998/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[언리얼] 거대 타이탄·워로드와 스카지 여왕 최후 대결",
+              "caption": "수면에 천장 기둥과 조명빛이 실시간으로 반사되는 고대 사원의 신비로운 수로 퍼즐 구역",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3725,7 +4017,7 @@
               "src": "./screenshots/unreal-1998/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[언리얼] 스카지 모선 탈출과 광활한 우주 궤도 표류",
+              "caption": "황금빛 문양의 외계 성소에서 날렵한 전사 스카지(Skaarj)가 칼날 건틀릿을 펼치며 덮쳐 오는 사투",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3774,7 +4066,7 @@
               "src": "./screenshots/rainbow-six/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[레인보우 식스] 브리핑 지도 작전 수립과 대테러 부대 출동",
+              "caption": "MP5 소음 기관단총을 든 대테러 대원과 'Tom Clancy's RAINBOW SIX' 로고가 긴장감을 자아내는 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3790,7 +4082,7 @@
               "src": "./screenshots/rainbow-six/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[레인보우 식스] 심박 감지기와 소음기 돌입, 긴장감 넘치는 실내 교전",
+              "caption": "작전 브리핑 화면(Planning)에서 블루·레드·골드 팀의 침투 경로 웨이포인트와 돌입 신호(Go-Code)를 설계하는 모습",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3806,7 +4098,7 @@
               "src": "./screenshots/rainbow-six/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[레인보우 식스] 시드니 올림픽 경기장 생화학 테러 저지 작전",
+              "caption": "대사관 집무실에 돌입해 두 손을 번쩍 든 인질을 안전하게 확보하고 테러범을 제압한 구출 순간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3822,7 +4114,7 @@
               "src": "./screenshots/rainbow-six/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[레인보우 식스] 인질 전원 무사 구출과 다국적 대테러 임무 완수",
+              "caption": "야간 안개가 자욱한 저택 외곽 담장을 따라 야시경과 소음 화기로 무장한 분대가 은밀히 포위하는 종반 작전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3871,7 +4163,7 @@
               "src": "./screenshots/caesar-3/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시저 3] 로마 총독 부임과 첫 농장·도로망 개척",
+              "caption": "대리석 기둥과 콜로세움 조각상 위로 황금빛 'CAESAR III' 로고가 빛나는 고전 도시 건설 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3887,7 +4179,7 @@
               "src": "./screenshots/caesar-3/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시저 3] 수도교·목욕탕·원형경기장이 어우러진 대제국 도시",
+              "caption": "원형 경기장과 목욕탕, 분수대, 정돈된 인술라 주거단지가 조화를 이룬 번영하는 로마 속주 도시 전경",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -3903,7 +4195,7 @@
               "src": "./screenshots/caesar-3/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시저 3] 야만족 대침공과 로마 군단병 방어전",
+              "caption": "황제의 사절과 원로원 자문관이 일자리·임금 현황을 보고하는 양피지 행정 메시지 팝업 화면",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -3917,9 +4209,9 @@
             {
               "id": "04",
               "src": "./screenshots/caesar-3/04.webp",
-              "width": 960,
-              "height": 540,
-              "caption": "[시저 3] 시저의 신임 획득과 명예로운 집정관 승진",
+              "width": 800,
+              "height": 600,
+              "caption": "지중해 전역을 아우르는 로마 제국 전략 지도에서 다음 속주 건설 임무지 타렌툼(Tarentum)으로 진군하는 모습",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -3968,7 +4260,7 @@
               "src": "./screenshots/fifa-98/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[FIFA 98: 로드 투 월드컵] 프랑스 월드컵을 향한 국가대표 출정과 킥오프",
+              "caption": "프랑스 월드컵 공식 엠블럼과 함께 'FIFA: ROAD TO WORLD CUP 98' 로고가 펄럭이는 흰 깃발 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -3984,7 +4276,7 @@
               "src": "./screenshots/fifa-98/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[FIFA 98: 로드 투 월드컵] 3D 폴리곤 스타디움과 시원한 돌파·실내 풋살 명승부",
+              "caption": "브라질·잉글랜드·프랑스·독일 등 세계 각국 대표팀 국기가 선명하게 나열된 리그 및 월드컵 팀 선택 메뉴",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4000,7 +4292,7 @@
               "src": "./screenshots/fifa-98/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[FIFA 98: 로드 투 월드컵] 브라질·프랑스·독일과의 월드컵 토너먼트 결승혈투",
+              "caption": "만원 관중이 들어찬 대형 스타디움 잔디 위에서 3D 폴리곤 선수들이 패스와 중거리 슛을 전개하는 본선 경기",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4014,9 +4306,9 @@
             {
               "id": "04",
               "src": "./screenshots/fifa-98/04.webp",
-              "width": 960,
-              "height": 562,
-              "caption": "[FIFA 98: 로드 투 월드컵] 월드컵 우승컵을 들어 올리는 환희의 세리머니",
+              "width": 640,
+              "height": 480,
+              "caption": "페널티 에어리어 정면에서 등번호 18번 키커가 골키퍼와 일대일로 맞서는 숨 막히는 승부차기·페널티킥 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4066,7 +4358,7 @@
               "src": "./screenshots/samgukji-jojojeon/01.webp",
               "width": 638,
               "height": 444,
-              "caption": "[삼국지 조조전] 황건적 토벌과 영천 전투에서 시작되는 난세의 서막",
+              "caption": "거친 전장 병사들의 수묵 일러스트 위로 한자 '三國志曹操傳' 제호가 묵직하게 박힌 한국어판 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4082,7 +4374,7 @@
               "src": "./screenshots/samgukji-jojojeon/02.webp",
               "width": 960,
               "height": 552,
-              "caption": "[삼국지 조조전] 서주·관도·적벽을 수놓는 치밀한 병과 상성과 일기토",
+              "caption": "성벽과 해자로 둘러싸인 관문 공성전 맵에서 조조군 주력 부대와 적 수비군이 진형을 짜고 대치하는 전장",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4098,7 +4390,7 @@
               "src": "./screenshots/samgukji-jojojeon/03.webp",
               "width": 589,
               "height": 337,
-              "caption": "[삼국지 조조전] 여포·관우·제갈량과 격돌하는 천하쟁패 대결전",
+              "caption": "초원 야전에서 적병에게 포위된 아군 장수들이 책략과 연격으로 포위망을 타개하는 중반 정예 교전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4114,7 +4406,7 @@
               "src": "./screenshots/samgukji-jojojeon/04.webp",
               "width": 576,
               "height": 294,
-              "caption": "[삼국지 조조전] 위나라 천하 통일, 사실과 가상이 교차하는 대단원",
+              "caption": "전투 도중 곽가(郭嘉)가 초상화 대화창으로 전력 열세와 전술 변경을 조언하는 한글 스토리 이벤트",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4163,7 +4455,7 @@
               "src": "./screenshots/genesis-tempest/01.webp",
               "width": 651,
               "height": 512,
-              "caption": "[창세기전 외전 2: 템페스트] 팬드래건 왕위 찬탈과 가면 기사 샤른호스트의 등장",
+              "caption": "쏟아지는 빗속에서 클라우제비츠와 엘리자베스가 애절하게 마주 보는 창세기전 외전 템페스트의 명장면 일러스트",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4179,7 +4471,7 @@
               "src": "./screenshots/genesis-tempest/02.webp",
               "width": 493,
               "height": 364,
-              "caption": "[창세기전 외전 2: 템페스트] 히로인 육성 스케줄과 화려한 2D 일러스트 이벤트",
+              "caption": "유럽풍 벽돌 저택과 가로수가 늘어선 팬드래건 왕국 거리에서 영애들과 대화를 나누는 어드벤처 파트",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4195,7 +4487,7 @@
               "src": "./screenshots/genesis-tempest/03.webp",
               "width": 486,
               "height": 370,
-              "caption": "[창세기전 외전 2: 템페스트] 리처드 공작 반란군과 흑태자 유산이 얽힌 왕도 결전",
+              "caption": "어두운 밤 아지트 실내에서 보랏빛 한글 대화창과 함께 왕위 계승 음모의 단서를 추적하는 시나리오",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4211,7 +4503,7 @@
               "src": "./screenshots/genesis-tempest/04.webp",
               "width": 484,
               "height": 362,
-              "caption": "[창세기전 외전 2: 템페스트] 팬드래건 재건과 창세기전 3로 이어지는 장엄한 서곡",
+              "caption": "거대한 비공정·범선 갑판 위에서 최종 결전을 앞두고 동료들이 결의를 다지는 후반부 이벤트 화면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4261,7 +4553,7 @@
               "src": "./screenshots/ff7-pc/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[파이널 판타지 7 (PC판)] 미드갈 1번 마황로 열차 진입과 클라우드의 등장",
+              "caption": "미드가르 1번 마황로 폭파 작전을 위해 신라 열차 칸 내부로 침투하는 아발란치와 클라우드의 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4277,7 +4569,7 @@
               "src": "./screenshots/ff7-pc/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[파이널 판타지 7 (PC판)] 마테리아 전투와 광활한 월드맵·골드 소서 모험",
+              "caption": "클라우드·바레트·레드 XIII 파티가 신라 경비병을 상대로 리미트기와 'Speed Slash'를 구사하는 3D ATB 전투",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4293,7 +4585,7 @@
               "src": "./screenshots/ff7-pc/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[파이널 판타지 7 (PC판)] 북쪽 대공동 돌입, 세이퍼 세피로스의 '슈퍼노바' 결전",
+              "caption": "신라 빌딩을 탈출한 클라우드가 하디 데이토나 바이크를 몰고 고속도로 추격자들을 검으로 베어 넘기는 미니게임",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4309,7 +4601,7 @@
               "src": "./screenshots/ff7-pc/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[파이널 판타지 7 (PC판)] 라이프스트림의 기적과 별을 지켜 낸 장엄한 결말",
+              "caption": "타오르는 니블헤임의 화염 한가운데 선 숙적 세피로스가 차갑게 뒤돌아보는 게임사 불멸의 시네마틱 명장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4359,7 +4651,7 @@
               "src": "./screenshots/dune-2000/01.webp",
               "width": 640,
               "height": 400,
-              "caption": "[듄 2000] 사막 행성 아라키스 강하와 스파이스 채취 개시",
+              "caption": "모래 폭풍이 부는 아라키스 사막 기지에서 수확기(Harvester)가 스파이스 광맥을 채취하는 초기 건설 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4375,7 +4667,7 @@
               "src": "./screenshots/dune-2000/02.webp",
               "width": 640,
               "height": 400,
-              "caption": "[듄 2000] 붉은 스파이스 광맥 쟁탈전과 모래벌레 샌드웜 출현",
+              "caption": "아트레이데스·하코넨 기갑 부대와 미사일 탱크들이 바위 지대 입구에서 화력을 집중해 맞붙는 사막 전면전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4391,7 +4683,7 @@
               "src": "./screenshots/dune-2000/03.webp",
               "width": 640,
               "height": 400,
-              "caption": "[듄 2000] 황제 사다우카 친위대와 적 가문 본진 최종 공성전",
+              "caption": "콘크리트 슬래브 위에 정제소와 중전차 공장을 촘촘히 올리고 방어 포탑으로 길목을 봉쇄한 중반 요새",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4407,7 +4699,7 @@
               "src": "./screenshots/dune-2000/04.webp",
               "width": 640,
               "height": 400,
-              "caption": "[듄 2000] 아라키스의 절대 지배자 등극과 우주 패권 장악",
+              "caption": "대규모 공성 전차와 보병 군단이 적 본진 건설소와 막사를 포위해 궤멸시키는 사막 패권 결전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4617,7 +4909,7 @@
               "src": "./screenshots/age-of-empires-2/01.webp",
               "width": 960,
               "height": 768,
-              "caption": "[에이지 오브 엠파이어 2: 에이지 오브 킹스] 암흑 시대 마을 회관과 중세 영주의 첫 개척",
+              "caption": "중세 성곽과 대성당, 시장이 정교한 아이소메트릭 도트로 지어진 봉건·성주 시대 도시 전경",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4633,7 +4925,7 @@
               "src": "./screenshots/age-of-empires-2/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어 2: 에이지 오브 킹스] 성채 건설과 기사·장궁병·수도사가 어우러진 중세 전선",
+              "caption": "두꺼운 석조 성벽과 성문 앞에서 기사와 공성추, 석궁병 부대가 공방전을 벌이는 유럽 공성전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4649,7 +4941,7 @@
               "src": "./screenshots/age-of-empires-2/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어 2: 에이지 오브 킹스] 트레뷰셋 투석기와 팔라딘 군단의 대공성 결전",
+              "caption": "사막 지형의 이슬람풍 성채 도시 외곽에서 낙타 기병과 보병 대군이 진형을 갖추어 진격하는 모습",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4665,7 +4957,7 @@
               "src": "./screenshots/age-of-empires-2/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 엠파이어 2: 에이지 오브 킹스] 역사 캠페인 완수와 중세 제국 패권 달성",
+              "caption": "황량한 고원 언덕 위에서 기마 부대와 트레뷰셋 투석기가 적 최후 방어선을 무너뜨리는 제국 시대 총력전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4714,7 +5006,7 @@
               "src": "./screenshots/homm-3/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[히어로즈 오브 마이트 앤 매직 3] 에라시아 대륙 재건과 첫 턴 영웅 출정",
+              "caption": "시나리오 목록에서 'Realm of Chaos' 지도를 고르고 진영·난이도를 설정하는 정통 800×600 영문 캠페인 로비",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4730,7 +5022,7 @@
               "src": "./screenshots/homm-3/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[히어로즈 오브 마이트 앤 매직 3] 8대 성채 건축과 아티팩트·마법 길드 성장",
+              "caption": "푸른 숲과 광산, 캐슬 성채가 한눈에 들어오는 에라시아 대륙 월드맵을 영웅이 기마로 탐험하는 모험 화면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4746,7 +5038,7 @@
               "src": "./screenshots/homm-3/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[히어로즈 오브 마이트 앤 매직 3] 성벽과 해자를 넘는 수백 유닛 육각 전술 공성전",
+              "caption": "지하 동굴 암반 위에 세워진 던전(Dungeon) 진영 타운 내부에서 드래곤 동굴과 마법 길드를 증축한 성 전경",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4760,9 +5052,9 @@
             {
               "id": "04",
               "src": "./screenshots/homm-3/04.webp",
-              "width": 800,
-              "height": 600,
-              "caption": "[히어로즈 오브 마이트 앤 매직 3] 에라시아 왕국 해방과 대륙 평화 회복",
+              "width": 960,
+              "height": 720,
+              "caption": "마법서(Spell Book)를 펼쳐 전투의 판도를 뒤집을 대지·공기 계열 주문과 마나 소모량을 확인하는 전략 화면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4811,7 +5103,7 @@
               "src": "./screenshots/planescape-torment/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[플레인스케이프: 토먼트] 시길 영안실의 각성과 말하는 해골 모트와의 만남",
+              "caption": "기괴한 톱니바퀴 문양 위에 'PLANESCAPE: TORMENT' 로고와 새 생명(New Life) 버튼이 새겨진 메인 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4827,7 +5119,7 @@
               "src": "./screenshots/planescape-torment/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[플레인스케이프: 토먼트] 다원우주의 중심 도시 '시길'과 기묘한 동료들",
+              "caption": "장의사 안치소(Mortuary) 차가운 석판 위에서 깨어난 이름 없는 자에게 해골 동료 모르테가 말을 거는 첫 장면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4843,7 +5135,7 @@
               "src": "./screenshots/planescape-torment/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[플레인스케이프: 토먼트] 후회의 요새 진입과 자신의 그림자 '초월자' 대면",
+              "caption": "붉은 용암 혈관처럼 일렁이는 이계 차원 바닥 위에서 파티원들이 고대 기억의 파편을 추적하는 모험",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4859,7 +5151,7 @@
               "src": "./screenshots/planescape-torment/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[플레인스케이프: 토먼트] 진정한 이름의 회복과 속죄의 전장으로 향하는 결말",
+              "caption": "어둠 속에서 거대하고 화려한 차원 마법 이펙트가 화면을 뒤덮으며 숙명의 적과 격돌하는 후반부 전투",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -4908,7 +5200,7 @@
               "src": "./screenshots/system-shock-2/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[시스템 쇼크 2] 초광속 우주선 본 브라운 호 냉동 수면실 각성",
+              "caption": "붉은 근육 조직처럼 감염된 폰 브라운 호 통로에서 하이브리드 변이체를 권총으로 저지하는 호러 FPS 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -4924,7 +5216,7 @@
               "src": "./screenshots/system-shock-2/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[시스템 쇼크 2] 보안 카메라 해킹과 기생체 '더 매니'와의 사투",
+              "caption": "푸른 전기 방전이 튀는 코어 구역에서 우측 사이버네틱 HUD와 초능력(Psi) 게이지를 관리하며 싸우는 교전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -4940,7 +5232,7 @@
               "src": "./screenshots/system-shock-2/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[시스템 쇼크 2] AI 쇼단(SHODAN)의 충격적 반전과 사이버 공간 결전",
+              "caption": "차가운 금속 격벽과 보안 카메라가 감시하는 우주선 연구 구역을 해킹 툴과 렌치로 탐색하는 긴장감",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -4956,7 +5248,7 @@
               "src": "./screenshots/system-shock-2/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[시스템 쇼크 2] “Nah.” — 쇼단 격파와 우주로 남긴 오싹한 여운",
+              "caption": "어두운 메디컬·엔지니어링 복도에서 SHODAN의 냉혹한 음성을 들으며 중추 컴퓨터로 다가가는 종반부",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5005,7 +5297,7 @@
               "src": "./screenshots/simcity-3000/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심시티 3000] 푸른 강변 지형에 첫 도로와 발전소·주거 구역 지정",
+              "caption": "강줄기 다리로 연결된 녹지 주거 구역과 중밀도 상업 빌딩들이 질서정연하게 자라나는 초기 계획도시",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5021,7 +5313,7 @@
               "src": "./screenshots/simcity-3000/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심시티 3000] 지하철과 고속도로, 세계 유명 랜드마크가 들어선 도심",
+              "caption": "마천루 빌딩 숲이 하늘을 찌르는 도심 한복판에서 지가와 교통량을 최고 수준으로 끌어올린 대도시 야경·주경",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5037,7 +5329,7 @@
               "src": "./screenshots/simcity-3000/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심시티 3000] 대지진·화재·토네이도·UFO 재난 대응 비상 상황",
+              "caption": "강변 공원 부지에 파리 에펠탑 등 세계 랜드마크를 유치해 시장 지지율을 높인 해안 도시 전경",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5053,7 +5345,7 @@
               "src": "./screenshots/simcity-3000/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심시티 3000] 흑자 재정과 100만 대도시 완성의 찬란한 전경",
+              "caption": "하단 푸른 시장 제어판과 자문관 티커 뉴스를 보며 항만·교량 광역 인프라를 완성한 메가시티",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5101,7 +5393,7 @@
               "src": "./screenshots/rollercoaster-tycoon/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[롤러코스터 타이쿤] 포레스트 프론티어 개장과 첫 회전목마·관람차",
+              "caption": "호수 위로 붉은 코르크스크류 롤러코스터 트랙이 교차하며 손님들이 줄지어 입장하는 활기찬 유원지 입구",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5117,7 +5409,7 @@
               "src": "./screenshots/rollercoaster-tycoon/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[롤러코스터 타이쿤] 직접 설계한 360도 루프 롤러코스터와 북적이는 공원",
+              "caption": "울창한 숲 지형 굴곡을 그대로 살려 복수의 우든·스틸 코스터를 얽히듯 설계한 중반 테마파크",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5133,7 +5425,7 @@
               "src": "./screenshots/rollercoaster-tycoon/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[롤러코스터 타이쿤] 적자 공원 회생과 마감 임박 시나리오 목표 돌파",
+              "caption": "하늘 높이 솟구친 백색 초대형 하이퍼코스터와 수상 보트 라이드가 어우러진 스릴 만점 공원 중심가",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5149,7 +5441,7 @@
               "src": "./screenshots/rollercoaster-tycoon/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[롤러코스터 타이쿤] 시나리오 목표 달성 축포와 메가 파크 해금",
+              "caption": "관람차와 회전목마, 산책로 조경까지 빈틈없이 채워 공원 가치 목표를 달성한 꿈의 랜드마크 파크",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5199,7 +5491,7 @@
               "src": "./screenshots/homeworld/01.webp",
               "width": 960,
               "height": 768,
-              "caption": "[홈월드] 불타는 고향 행성 카락과 생존자 모선의 출항",
+              "caption": "모선 건조대(Scaffold)에서 거대한 바나나형 쿠샨 모선(Mothership)이 출항 준비를 마치는 궤도 도크",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5214,8 +5506,8 @@
               "id": "02",
               "src": "./screenshots/homeworld/02.webp",
               "width": 960,
-              "height": 540,
-              "caption": "[홈월드] 성운과 소행성대 속 360도 입체 우주 함대전",
+              "height": 768,
+              "caption": "보랏빛 성운을 배경으로 모선이 수직 위용을 드러내며 히가라(Hiigara)를 향한 대장정에 나서는 우주 전경",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5230,8 +5522,8 @@
               "id": "03",
               "src": "./screenshots/homeworld/03.webp",
               "width": 960,
-              "height": 540,
-              "caption": "[홈월드] 카데시 성운 매복과 타이단 제국 최종 함대 결전",
+              "height": 768,
+              "caption": "하얀 미사일·엔진 항적을 길게 늘어뜨린 전투기 편대와 호위함들이 소행성대 사이에서 교전하는 3D 함대전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5246,8 +5538,8 @@
               "id": "04",
               "src": "./screenshots/homeworld/04.webp",
               "width": 960,
-              "height": 540,
-              "caption": "[홈월드] 마침내 도착한 푸른 고향 행성 히가라(Hiigara)",
+              "height": 768,
+              "caption": "푸른 심우주 공간에서 중순양함과 자원 채취선 함대가 입체 방어 대형을 이루어 모선을 호위하는 후반 항해",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5296,7 +5588,7 @@
               "src": "./screenshots/quake-3-arena/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 3: 아레나] 우주 부유 경기장 Q3DM17과 아레나 워리어 등장",
+              "caption": "고딕 석조 아레나 회랑에서 샷건을 쥐고 점프 패드와 아머 스폰 지점을 선점하는 1인칭 데스매치",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5312,7 +5604,7 @@
               "src": "./screenshots/quake-3-arena/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 3: 아레나] 공중 레일건 저격과 쿼드 데미지 초고속 난전",
+              "caption": "초록색 철제 격자 다리 위에서 봇(Bot) 상대를 조준하며 레일건과 로켓 동선을 견제하는 중층 구역",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5328,7 +5620,7 @@
               "src": "./screenshots/quake-3-arena/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 3: 아레나] 최종 티어 보스 자에로(Xaero)와의 1:1 레일건 결투",
+              "caption": "붉은 용암과 악마 조각상이 새겨진 지옥풍 성소 맵에서 쿼드 데미지 버프를 노리는 치열한 난전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5344,7 +5636,7 @@
               "src": "./screenshots/quake-3-arena/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[퀘이크 3: 아레나] 아레나 이터널 챔피언 등극과 전설의 명예",
+              "caption": "우주 허공에 떠 있는 공중 점프 맵(The Longest Yard 풍)에서 플라즈마 건을 들고 다음 상대를 기다리는 결승전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5393,7 +5685,7 @@
               "src": "./screenshots/unreal-tournament/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[언리얼 토너먼트] 리안드리 그랜드 토너먼트 개막과 데스매치 아레나",
+              "caption": "화려한 네온 전광판이 빛나는 미래형 고층 빌딩 아레나에서 플랙 캐논으로 난투를 벌이는 야간 매치",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5409,7 +5701,7 @@
               "src": "./screenshots/unreal-tournament/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[언리얼 토너먼트] 우주 쌍둥이 탑 'Facing Worlds' 깃발뺏기와 스나이퍼전",
+              "caption": "펄펄 끓는 노란 용암 구덩이 위 다리에서 쇼크 라이플을 겨누며 한 발짝 실수가 추락으로 이어지는 데스매치",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5425,7 +5717,7 @@
               "src": "./screenshots/unreal-tournament/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[언리얼 토너먼트] 토너먼트 최종 챔피언 잔 크리거(Xan Kriegor) 결전",
+              "caption": "지구가 내려다보이는 소행성 두 탑(Facing Worlds 풍) 우주 전장에서 양 진영 저격수가 대치하는 깃발 뺏기(CTF)",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5441,7 +5733,7 @@
               "src": "./screenshots/unreal-tournament/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[언리얼 토너먼트] 언리얼 토너먼트 그랜드 챔피언 우승 세리머니",
+              "caption": "붉은 팀과 푸른 팀 스코어보드 아래 동굴 기지 통로로 미니건을 난사하며 적 기지로 돌파하는 클라이맥스",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5489,7 +5781,7 @@
               "src": "./screenshots/worms-armageddon/01.webp",
               "width": 960,
               "height": 768,
-              "caption": "[웜즈 아마겟돈] 알록달록한 2D 파괴 지형과 지렁이 분대 배치",
+              "caption": "붉은 왕관 성채 지형 위에서 귀여운 지렁이 분대가 강물 너머 적 지렁이에게 바주카 각도를 재는 첫 턴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5505,7 +5797,7 @@
               "src": "./screenshots/worms-armageddon/02.webp",
               "width": 960,
               "height": 768,
-              "caption": "[웜즈 아마겟돈] 바주카 바람 계산과 닌자 로프·슈퍼 양 대난투",
+              "caption": "야자수 해변 섬 지형에서 바람 방향 게이지를 계산해 수류탄과 공습 무기를 투하하는 중반 수싸움",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5521,7 +5813,7 @@
               "src": "./screenshots/worms-armageddon/03.webp",
               "width": 960,
               "height": 768,
-              "caption": "[웜즈 아마겟돈] 성스러운 수류탄과 아마겟돈 유성우 최후의 서든 데스",
+              "caption": "구멍이 숭숭 뚫린 노란 치즈 행성 맵에서 바나나 폭탄과 다이너마이트로 지형 자체를 날려 버리는 대혼전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5537,7 +5829,7 @@
               "src": "./screenshots/worms-armageddon/04.webp",
               "width": 960,
               "height": 768,
-              "caption": "[웜즈 아마겟돈] 최후의 생존 지렁이 팀 승리와 훈장 수여",
+              "caption": "거대한 그래피티 로고 지형 위에서 마지막 남은 지렁이끼리 물속 수장(풍덩)을 노리는 최후의 승부",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5586,7 +5878,7 @@
               "src": "./screenshots/chungmugongjeon-2/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[충무공전 2: 난세영웅편] 1592년 임진왜란 발발과 조선 수군·의병 출진",
+              "caption": "용맹한 이순신 장군 일러스트와 붓글씨 '충무공전 II 난세영웅편' 제호가 어우러진 한국어 메인 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5602,7 +5894,7 @@
               "src": "./screenshots/chungmugongjeon-2/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[충무공전 2: 난세영웅편] 성곽 공방전과 판옥선·거북선 남해 제해권 장악",
+              "caption": "해안 기와 성채와 목책 방어선 주변에서 조선군 수군·육군 본영을 건설하고 군량을 비축하는 전략 화면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5618,7 +5910,7 @@
               "src": "./screenshots/chungmugongjeon-2/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[충무공전 2: 난세영웅편] 한산도·명량·노량해전, 절체절명의 최후 대결전",
+              "caption": "남해안 섬과 좁은 해협 지형을 사이에 두고 왜군 상륙 거점과 조선 수군 진영이 대치하는 중반 전장",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5634,7 +5926,7 @@
               "src": "./screenshots/chungmugongjeon-2/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[충무공전 2: 난세영웅편] 왜군 격퇴와 7년 전쟁의 장엄한 종결",
+              "caption": "적 본진을 격파한 뒤 전장 한가운데 큼직한 한글 '승리' 휘장이 떠오르는 통쾌한 해전·공성 완승 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5683,7 +5975,7 @@
               "src": "./screenshots/alpha-centauri/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시드 마이어의 알파 센타우리] 식민 우주선 유나이티호 사고와 외계 행성 카이론 착륙",
+              "caption": "미지의 외계 행성과 식민 우주선이 그려진 'SID MEIER'S ALPHA CENTAURI' SF 전략 메인 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5699,7 +5991,7 @@
               "src": "./screenshots/alpha-centauri/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시드 마이어의 알파 센타우리] 사회 공학·유닛 설계와 행성 지형을 바꾸는 거대 테라포밍",
+              "caption": "붉은 진균(Fungus)이 덮인 행성 대륙과 해양 기지를 개척하며 이념 파벌 간 영토 경쟁을 벌이는 월드맵",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5715,7 +6007,7 @@
               "src": "./screenshots/alpha-centauri/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시드 마이어의 알파 센타우리] 행성 마인드 웜 대발생과 7대 이념 진영 간의 전면 우주전",
+              "caption": "유닛 워크숍(Design Workshop) 창에서 장갑·무장·원자로 모듈을 직접 조합해 커스텀 병기를 설계하는 화면",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5731,7 +6023,7 @@
               "src": "./screenshots/alpha-centauri/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시드 마이어의 알파 센타우리] 행성 의식과의 합일 '초월(Ascent to Transcendence)' 승리",
+              "caption": "민주주의·계획경제·녹색 등 사회 공학(Social Engineering) 선택지로 파벌의 미래 체제를 결정하는 통치 패널",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -5780,7 +6072,7 @@
               "src": "./screenshots/pharaoh/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[파라오] 선왕조 시대 나일강변 첫 진흙 벽돌 마을 건설",
+              "caption": "나일강 인근 사막 오아시스 옆에 오벨리스크와 신전, 야자수 주거 구역이 번창한 고대 이집트 도시",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -5796,7 +6088,7 @@
               "src": "./screenshots/pharaoh/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[파라오] 번영하는 멤피스·테베 대도시와 파피루스·맥주 교역",
+              "caption": "거대한 석조 성벽과 왕궁 지구 위로 스핑크스·무역 개척 소식을 알리는 파피루스 전령 창이 뜬 모습",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -5812,7 +6104,7 @@
               "src": "./screenshots/pharaoh/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[파라오] 대피라미드·스핑크스 대역사와 바다 민족 침공 방어",
+              "caption": "도시 한복판 광장에 거대한 파라오 좌상 기념비를 세워 왕조의 문화·번영 등급을 끌어올린 중반 전경",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -5828,7 +6120,301 @@
               "src": "./screenshots/pharaoh/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[파라오] 찬란하게 빛나는 기자 대피라미드 완공과 영원한 파라오의 영광",
+              "caption": "나일강 범람원의 비옥한 검붉은 농토 위에 관개 수로와 곡물 농장이 끝없이 펼쳐진 풍요의 대제국",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "uncharted-waters-4",
+      "title": "대항해시대 4: 포르토 에스타도",
+      "originalTitle": "Uncharted Waters IV: Porto Estado",
+      "year": 1999,
+      "platform": "PC (Windows 95/98)",
+      "genre": "시뮬레이션",
+      "coverImage": "./screenshots/uncharted-waters-4/01.webp",
+      "dossier": {
+        "releaseDate": "1999년 2월 (한국 정발 1999년)",
+        "developer": "KOEI",
+        "publisher": "코에이코리아",
+        "nativeResolution": "800×600 (4:3)",
+        "mediaSpec": "CD 1장 · 7대양 패자의 증표 & 한국어 완전판",
+        "iconicQuote": "“7대양의 패자의 증표를 모아라!” — 라파엘·호드람·릴·마리아, 누구나 사랑한 항해 로망.",
+        "keywords": [
+          "대항해시대 4",
+          "패자의 증표",
+          "라파엘",
+          "마리아",
+          "황금항로",
+          "유행 교역"
+        ],
+        "magazineColumn": "전작의 하드코어함을 덜어내고 매력적인 4인(파워업키트 7인)의 주인공 드라마, 7개 해역의 세력치 경쟁, 대유행 교역과 화끈한 실시간 해상 백병전을 조화시켜 시리즈 대중화의 정점을 찍은 걸작입니다.",
+        "magazineTips": [
+          "[황금 항로] 지중해의 알렉산드리아·아테네·이스탄불 간 유행 교역이나, 신대륙 베라크루스(바닐라·카카오)↔유럽, 동남아 향신료(정향·육두구)↔유럽/동아시아 교역으로 빠르게 5척 전열함 함대를 꾸리는 것이 정석입니다.",
+          "[동료 배치] 각 함선 선실에 적성 맞는 동료를 배치하세요. 측량실(항해 속도), 조리실(식량 절약), 회계실(교역 단가 향상), 참모실(포격·백병전 강화)에 유능한 인재를 두면 체감 효율이 엄청납니다.",
+          "[지방함대 위임] 해역 세력을 장악한 뒤 자금이 넉넉해지면 동료에게 '지방함대'를 편성해 맡겨 두세요. 자동으로 무역 수익을 올려 주고 적대 세력의 점유율 침투도 방어해 줍니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "리스본·암스테르담·스톡홀름·항저우, 4인 주인공의 출항",
+          "nostalgiaNote": "각자의 사연과 꿈을 안고 7대양을 향해 첫 카라벨선의 돛을 올리는 낭만적인 서막입니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/uncharted-waters-4/01.webp",
+              "width": 571,
+              "height": 432,
+              "caption": "리스본 항구 푸른 바다를 배경으로 청년 제독이 첫 출항과 교역품 선적을 준비하는 한글판 항구 화면",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "교역소 대유행 시세 차익과 동료 영입 드라마",
+          "nostalgiaNote": "전 세계 항구를 누비며 특산품을 거래하고 카밀·크리스티나·유키히사 등 매력적인 동료들을 모아 갑니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/uncharted-waters-4/02.webp",
+              "width": 578,
+              "height": 436,
+              "caption": "이국적인 중동·지중해 궁전 객실에서 동료 항해사들과 패자의 증표 단서를 논의하는 스토리 이벤트",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "에스피노사·발데스·클리퍼드 등 라이벌 대함대 해전",
+          "nostalgiaNote": "각 해역 패권을 쥔 거대 세력의 전열함 함대와 대포 일제사격 및 일기토 백병전으로 맞붙습니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/uncharted-waters-4/03.webp",
+              "width": 960,
+              "height": 713,
+              "caption": "돛을 활짝 편 범선 함대가 대양 위에서 포격전과 백병전 메뉴를 지휘하며 해적 함대와 맞붙는 해상전",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "7대양 패자의 증표 완성과 전설의 대항해사 등극",
+          "nostalgiaNote": "지중해부터 동아시아까지 7개의 패자의 증표를 모두 손에 넣고 감동적인 주인공별 에필로그를 맞이합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/uncharted-waters-4/04.webp",
+              "width": 830,
+              "height": 614,
+              "caption": "황혼빛 석양과 유화풍 고해상도 원화로 그려진 여주인공·항해사의 드라마틱한 후반부 엔딩 컷신",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "legend-of-heroes-5",
+      "title": "영웅전설 5: 바다의 함가",
+      "originalTitle": "The Legend of Heroes V: A Cagesong of the Ocean",
+      "year": 1999,
+      "platform": "PC (Windows 95/98)",
+      "genre": "RPG",
+      "coverImage": "./screenshots/legend-of-heroes-5/01.webp",
+      "dossier": {
+        "releaseDate": "1999년 12월 (한국어 정식 발매 2000년)",
+        "developer": "Nihon Falcom",
+        "publisher": "이소프넷 (한국어 정식 발매)",
+        "nativeResolution": "640×480 (4:3)",
+        "mediaSpec": "CD 2장 · Windows 95/98 한국어판",
+        "iconicQuote": "할아버지 맥베인과 폴트·우나의 유랑악단 — 수저 멜로디와 공명석을 찾아 떠나는 가갈브 대단원.",
+        "keywords": [
+          "영웅전설 5",
+          "영전5",
+          "바다의 함가",
+          "폴트",
+          "우나",
+          "맥베인",
+          "공명석",
+          "가갈브",
+          "팔콤"
+        ],
+        "magazineColumn": "가갈브 트릴로지(영웅전설 3·4·5)의 대미를 장식한 작품으로, 무거운 구원 서사로 시작했던 전작과 달리 류트 연주자 소년 폴트와 소꿉친구 우나, 노익장 격투가 할아버지 맥베인이 '맥베인 유랑악단'을 꾸려 세계 각지를 여행하는 밝고 낭만적인 로드무비 감성으로 큰 사랑을 받았습니다. 후반부 전작의 영웅들이 한자리에 모이는 이계 결전은 시리즈 팬들에게 잊지 못할 전율을 안겼습니다.",
+        "magazineTips": [
+          "[공명석 합주 비기] 전투 중 공격·회복 공명석을 단독으로 쓰기보다, 폴트·우나· 동료들의 음색이 겹치도록 인접 배치해 '공명 마법(앙상블)'을 발동하면 마력 소모 대비 광역 피해와 전체 치유 효율이 2배 이상 뛰어오릅니다.",
+          "[숨겨진 수집 책자] 각 도시 여관과 책장, NPC 대화를 꼼꼼히 뒤져 '사기꾼 프로도' 전권을 빠짐없이 모으면 후반부 최상급 특전 장비와 교환할 수 있으므로 장(Chapter)이 넘어가기 전에 반드시 마을 순회를 마치세요.",
+          "[보스전 어그로 관리] 전열 맷집이 압도적인 맥베인의 바위 깨기·권법 스킬로 보스의 시선을 묶어 두고, 후열의 폴트와 우나는 거리 유지를 통해 영창 끊김(캔슬)을 방지하는 것이 가갈브 보스전의 정석입니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "여권 수속을 마치고 출항하는 맥베인 유랑악단의 첫걸음",
+          "nostalgiaNote": "고향 마을을 떠나 정기 여객선 갑판 위에서 바다 바람을 맞으며 전설의 음악가 레오네의 흔적을 쫓기 시작하는 설렘 가득한 오프닝입니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/legend-of-heroes-5/01.webp",
+              "width": 498,
+              "height": 306,
+              "caption": "국경 관문 사무소에서 폴트 일행이 여권 수속을 마치고 본격적인 유랑악단 모험에 나서는 한글판 초반",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "폴트·우나·강아지 얀과 함께하는 푸른 가도 유랑",
+          "nostalgiaNote": "잔잔한 어쿠스틱 음악과 함께 숲길과 항구 마을을 순회하며 즉석 거리 공연으로 여비를 모으던 가갈브 특유의 낭만이 살아 있습니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/legend-of-heroes-5/02.webp",
+              "width": 635,
+              "height": 475,
+              "caption": "정기 여객선 갑판 위에서 맥베인 할아버지와 동료들이 바다를 가르며 연주 여행의 주의사항을 나누는 항해 컷",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "음악학교 강당을 점거한 스윙단과의 정면 대결",
+          "nostalgiaNote": "그랜드 피아노가 놓인 강당과 험준한 협곡에서 보물과 공명석을 노리는 스윙단 일당을 악기 연주와 권법으로 물리치는 유쾌하고 박진감 넘치는 승부입니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/legend-of-heroes-5/03.webp",
+              "width": 583,
+              "height": 354,
+              "caption": "푸른 숲이 우거진 가도에서 폴트·우나·맥베인과 반려견 얀이 다음 공연 마을을 향해 걸어가는 평화로운 필드",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "수저의 멜로디 완성으로 열리는 가갈브 3부작의 피날레",
+          "nostalgiaNote": "어둠의 파동을 잠재우는 공명석의 대합주가 울려 퍼지며 영웅전설 3·4·5 세 세계의 이야기가 하나로 이어지는 감동적인 대단원입니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/legend-of-heroes-5/04.webp",
+              "width": 576,
+              "height": 348,
+              "caption": "그랜드 피아노가 놓인 음악학교 강당에서 보물을 노리고 난입한 스윙단 두목 일당과 맞서는 이벤트",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "tiberian-sun",
+      "title": "커맨드 앤 컨커: 타이베리안 선",
+      "originalTitle": "Command & Conquer: Tiberian Sun",
+      "year": 1999,
+      "platform": "PC (Windows 95/98)",
+      "genre": "RTS",
+      "coverImage": "./screenshots/tiberian-sun/01.webp",
+      "dossier": {
+        "releaseDate": "1999년 8월",
+        "developer": "Westwood Studios",
+        "publisher": "Electronic Arts / EA코리아",
+        "nativeResolution": "800×600 (복셀 3D 유닛 + 변형 지형)",
+        "mediaSpec": "CD 2장 · 제임스 얼 존스·마이클 빈 실사 영상",
+        "iconicQuote": "“Kane lives in death!” — 이온 폭풍과 변형 지형, 묵직한 세기말 SF RTS.",
+        "keywords": [
+          "타이베리안 선",
+          "GDI",
+          "Nod",
+          "케인",
+          "맘모스 Mk.II",
+          "이온 캐논"
+        ],
+        "magazineColumn": "폭격으로 땅이 실제로 패이고 얼음이 깨지며, 제임스 얼 존스와 마이클 빈이 출연한 할리우드급 실사 컷신과 복셀 기반 거대 이족보행 병기(타이탄·맘모스 Mk.II)로 1999년 전 세계 게이머를 설레게 한 대작 RTS입니다.",
+        "magazineTips": [
+          "[지형 활용] 타이베리안 선은 포격으로 다리와 얼음 강을 무너뜨릴 수 있습니다. 적 탱크 부대가 얼음 위나 다리를 건널 때 아틸러리나 디스럽터로 강제 사격(Ctrl+클릭)하면 전 부대를 수장시킬 수 있습니다.",
+          "[Nod 지하 침투] Nod의 지하 병력수송차(Subterranean APC)와 데빌즈 텅 화염전차는 땅속으로 침투하므로, GDI 방어 시 기지 바닥에 콘크리트 포장(Pavement)을 깔아 두면 지하 돌파를 완벽히 차단할 수 있습니다.",
+          "[초병기 운용] GDI의 거대 4족 병기 '맘모스 Mk.II'는 공중·지상 모두 초토화하지만 기동력이 느리므로, 캐리올(Carryall) 수송기로 적 본진 뒷마당에 직접 투하하는 기습이 최강 전술이었습니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "2030년 타이베리움 오염 지구와 케인의 귀환",
+          "nostalgiaNote": "죽은 줄 알았던 Nod 지도자 케인이 다시 모습을 드러내며 GDI와 Nod의 제2차 타이베리움 전쟁이 발발합니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/tiberian-sun/01.webp",
+              "width": 640,
+              "height": 480,
+              "caption": "고원 절벽 위에 발전소와 정제소, 병영을 세우고 이족보행 병기 생산을 시작하는 GDI 초기 기지",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "타이탄 워커와 오벨리스크 레이저가 격돌하는 야간 전선",
+          "nostalgiaNote": "이온 폭풍이 몰아치는 황폐한 지구에서 광원 효과가 번쩍이는 미래 기갑전이 펼쳐집니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/tiberian-sun/02.webp",
+              "width": 800,
+              "height": 600,
+              "caption": "타이베리움 오염으로 버려진 고층 빌딩 도심 폐허 속에 보병과 기갑 부대를 주둔시킨 시가전 전초기지",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "맘모스 Mk.II 출격과 카이로 피라미드 최종 결전",
+          "nostalgiaNote": "이온 캐논과 핵미사일이 쏟아지는 가운데 적 사령부와 거대 피라미드 신전을 향해 최종 공세를 감행합니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/tiberian-sun/03.webp",
+              "width": 800,
+              "height": 600,
+              "caption": "해안가 절벽을 붉은 레이저 장벽과 빛의 오벨리스크(Obelisk of Light) 방어탑으로 봉쇄한 노드(Nod) 요새",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "케인과의 최후 담판과 엇갈린 인류의 미래",
+          "nostalgiaNote": "GDI의 지구 정화 혹은 Nod의 타이베리움 세계 변혁이라는 압도적 실사 엔딩으로 대서사를 마무리합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/tiberian-sun/04.webp",
+              "width": 800,
+              "height": 600,
+              "caption": "초록빛 타이베리움 광맥 지대에서 GDI 타이탄(Titan) 이족보행 메카 대군이 적 방어선을 짓밟으며 진격하는 전면전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6191,9 +6777,9 @@
             {
               "id": "01",
               "src": "./screenshots/diablo-2/01.webp",
-              "width": 640,
-              "height": 480,
-              "caption": "[디아블로 2] 로그 캠프의 빗소리와 타락한 방랑자 추적의 서막",
+              "width": 950,
+              "height": 720,
+              "caption": "로그 캠프 천막 앞에서 와리브(Warriv)가 트리스트럼의 비극을 전하며 첫 퀘스트를 건네는 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6207,9 +6793,9 @@
             {
               "id": "02",
               "src": "./screenshots/diablo-2/02.webp",
-              "width": 640,
-              "height": 480,
-              "caption": "[디아블로 2] 루트 골레인·쿠라스트 밀림을 누비는 스킬 트리와 파밍",
+              "width": 800,
+              "height": 600,
+              "caption": "차가운 평원(Cold Plains) 어둠 속에서 번개와 냉기 마법이 폭발하며 타락자 무리를 섬멸하는 야간 사냥",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6225,7 +6811,7 @@
               "src": "./screenshots/diablo-2/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[디아블로 2] 혼돈의 성역 다섯 봉인 해제와 공포의 군주 디아블로 결전",
+              "caption": "아케인 생츄어리 끝자락 마법 문양 제단 위에서 소환술사(The Summoner) 보스와 대치하는 격전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6241,7 +6827,7 @@
               "src": "./screenshots/diablo-2/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[디아블로 2] 영혼석 파괴와 아리앗 산·세계석으로 이어지는 장엄한 여운",
+              "caption": "사막 성소 최심부의 타오르는 화염 화로 주변에서 성소 버프를 확인하며 다음 액트 보스로 향하는 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6290,7 +6876,7 @@
               "src": "./screenshots/deus-ex/01.webp",
               "width": 800,
               "height": 640,
-              "caption": "[데이어스 엑스] 2052년 자유의 여신상 야간 침투와 UNATCO 요원 JC 덴튼",
+              "caption": "은빛 나노 공학 엠블럼과 'DEUS EX' 금속 타이포그래피가 어둠 속에 빛나는 2000년 오리지널 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6306,7 +6892,7 @@
               "src": "./screenshots/deus-ex/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[데이어스 엑스] 뉴욕·홍콩·파리의 음모 추적과 나노 증강 개조",
+              "caption": "자유의 여신상 섬 부두의 야간 초소 경비탑을 저격 소총 스코프 너머로 정찰하며 잠입 루트를 재는 JC 덴튼",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6322,7 +6908,7 @@
               "src": "./screenshots/deus-ex/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[데이어스 엑스] 안나 나바레·건터 헤르만과의 숙적 대결 및 51구역 돌입",
+              "caption": "헬기 착륙장 격납고에서 UNATCO 요원들과 접선해 테러 조직 NSF의 배후 음모를 추궁하는 대화",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6338,7 +6924,7 @@
               "src": "./screenshots/deus-ex/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[데이어스 엑스] 통제·자유·AI 융합, 인류의 미래를 결정하는 3대 엔딩",
+              "caption": "푸른 홀로그램 관 속에 융합된 인공지능 헬리오스·다이달로스 인터페이스와 인류의 미래를 놓고 대면하는 최종장",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6387,7 +6973,7 @@
               "src": "./screenshots/cnc-red-alert-2/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿 2] 소련군 뉴욕 침공과 자유의 여신상 상공의 키로프 편대",
+              "caption": "초원 한복판 크로노 광물 정제소와 군수공장을 펼치고 프리즘·그리즐리 전차를 생산하는 연합군 초기 기지",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6403,7 +6989,7 @@
               "src": "./screenshots/cnc-red-alert-2/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿 2] 프리즘 탱크·아포칼립스 탱크와 시가지 건물 주둔전",
+              "caption": "도심 고층 빌딩과 교량을 끼고 소련군 아포칼립스·라이노 전차 군단이 시가전 방어선을 밀어붙이는 전장",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6419,7 +7005,7 @@
               "src": "./screenshots/cnc-red-alert-2/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿 2] 크렘린 궁전·펜타곤 총공격과 초무기 웨더 스톰·핵미사일",
+              "caption": "눈 덮인 설원 기지에서 테슬라 코일과 대공 방어망을 세워 연합군 공습에 대비하는 소련군 요새",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6435,7 +7021,7 @@
               "src": "./screenshots/cnc-red-alert-2/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 레드 얼럿 2] 세계 평화 탈환 혹은 소비에트 세계 제패 실사 엔딩",
+              "caption": "대도시 중심부 관공서 건물을 양 진영 기갑 대군이 포위해 최후의 화력을 퍼붓는 총력전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6484,7 +7070,7 @@
               "src": "./screenshots/the-sims/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심즈] 심빌리지 이사 첫날과 소박한 첫 주택 건축",
+              "caption": "심 만들기(Create a Sim) 화면에서 깔끔함·외향성 등 5대 성격 스탯과 의상을 조합해 새 가족을 탄생시키는 시작",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6500,7 +7086,7 @@
               "src": "./screenshots/the-sims/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심즈] 이웃 초대 파티와 인테리어·직업 승진의 소소한 행복",
+              "caption": "정원 분수대 옆에서 이웃 심을 클릭해 칭찬·춤추기·포옹 등 파이형 상호작용 메뉴로 호감도를 쌓는 일상",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6516,7 +7102,7 @@
               "src": "./screenshots/the-sims/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심즈] 부엌 화재·도둑 침입·저승사자 방문의 아찔한 위기",
+              "caption": "요리 스킬이 부족한 심이 가스레인지를 다루다 주방 전체에 대형 화재가 번져 패닉에 빠진 아찔한 해프닝",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6532,7 +7118,7 @@
               "src": "./screenshots/the-sims/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[심즈] 최고 연봉 달성과 꿈의 대저택 완성",
+              "caption": "꾸준한 승진과 자금 축적으로 완성한 2층 규모 초호화 대저택의 지붕과 실내 배치를 조망하는 건축 전경",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6582,7 +7168,7 @@
               "src": "./screenshots/counter-strike/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[카운터-스트라이크] “Go! Go! Go!” — 라운드 시작 무기 구매와 돌입",
+              "caption": "중동 사막 골목(더스트 계열 맵)에서 테러리스트 분대가 소총을 거머쥐고 폭탄 설치 구역으로 돌입하는 라운드 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6598,7 +7184,7 @@
               "src": "./screenshots/counter-strike/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[카운터-스트라이크] 더스트·아즈텍·인페르노의 치열한 5:5 팀 교전",
+              "caption": "아치형 석조 다리와 성벽 위에서 스나이퍼와 돌격병이 연막과 엄폐물을 끼고 교전 각을 재는 대치",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6614,7 +7200,7 @@
               "src": "./screenshots/counter-strike/03.webp",
               "width": 960,
               "height": 579,
-              "caption": "[카운터-스트라이크] 1 대 다수 클러치 상황과 C4 해체 1초 전 사투",
+              "caption": "폭파 지점 상자 엄폐물 뒤에서 돌입해 오는 대테러부대(CT)와 근거리 점사 승부를 벌이는 클러치 상황",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6630,7 +7216,7 @@
               "src": "./screenshots/counter-strike/04.webp",
               "width": 960,
               "height": 579,
-              "caption": "[카운터-스트라이크] “Bomb has been defused. Counter-Terrorists Win!”",
+              "caption": "어두운 실내 창고 통로에서 독일 대테러부대(GSG-9) 요원이 방패와 소총으로 인질·폭탄 구역을 수색하는 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6679,7 +7265,7 @@
               "src": "./screenshots/shogun-total-war/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[쇼군: 토탈 워] 16세기 전국시대 일본 전략 지도와 가문 출정",
+              "caption": "붉은 비단 병풍 위에 'SHOGUN: TOTAL WAR' 금박 서예 로고와 캠페인 메뉴가 펼쳐진 전국시대 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6695,7 +7281,7 @@
               "src": "./screenshots/shogun-total-war/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[쇼군: 토탈 워] 안개 낀 3D 전장에서 맞부딪히는 수천 사무라이 대군",
+              "caption": "일본 열도 양피지 전략 지도 위에서 다이묘 가문별 영지 국경과 군세 말(駒)을 이동시키는 턴제 내정 화면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6711,7 +7297,7 @@
               "src": "./screenshots/shogun-total-war/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[쇼군: 토탈 워] 교토 진군과 천하의 패권을 건 세키가하라급 대회전",
+              "caption": "안개 낀 구릉지대에서 수천 명의 창병(야리 아시가루)과 궁병 대열이 언덕 고지를 점령해 격돌하는 실시간 회전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6727,7 +7313,7 @@
               "src": "./screenshots/shogun-total-war/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[쇼군: 토탈 워] 쇼군 책봉과 전국시대 천하 통일 대업 완수",
+              "caption": "다다미 천수각 접견실에서 무장 사절의 알현을 받으며 동맹과 항복 여부를 결단하는 다이묘 연출",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6776,7 +7362,7 @@
               "src": "./screenshots/nox/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[녹스] TV 브라운관 속으로 빨려 들어간 잭과 비행선 불시착",
+              "caption": "상단 격자형 인벤토리 창을 열어 마법 지팡이와 로브 장비를 착용하고 어두운 동굴 던전에 첫발을 딛는 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6792,7 +7378,7 @@
               "src": "./screenshots/nox/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[녹스] 트루사이트 실시간 시야와 화끈한 3직업 액션 전투",
+              "caption": "시야 원뿔(True Sight) 시스템으로 벽 너머가 어둠에 가려진 푸른 석조 유적 방을 조심스레 수색하는 액션",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6808,7 +7394,7 @@
               "src": "./screenshots/nox/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[녹스] 망각의 지팡이 완성과 강령술사 여왕 헤쿠바 최종 결전",
+              "caption": "초록빛 독성 함정과 언데드가 도사린 지하 묘지 다리 위에서 빠른 마법 시전으로 적들을 제압하는 교전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6824,7 +7410,7 @@
               "src": "./screenshots/nox/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[녹스] 헤쿠바 격파와 현실 세계 지구로의 유쾌한 귀환",
+              "caption": "어두운 협곡 요새 외곽의 마법 함정 지대를 돌파하며 네크로맨서 여왕 헤쿠바의 본거지로 진격하는 후반부",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6874,7 +7460,7 @@
               "src": "./screenshots/cheonnyeon-sinhwa/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[천년의 신화] 고구려·백제·신라 삼국 쟁패의 서막과 영웅 출정",
+              "caption": "돌기둥 장식 브리핑 창에서 고구려·백제·신라 삼국의 역사 캠페인 배경 스토리를 읽어 내려가는 시작 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6890,7 +7476,7 @@
               "src": "./screenshots/cheonnyeon-sinhwa/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[천년의 신화] 수공과 화공이 난무하는 삼국시대 실시간 대격전",
+              "caption": "산성 언덕 요새 위로 화염 포격과 화살 세례가 작렬하며 공성 부대와 수성 병력이 뒤엉키는 한반도 고대 전장",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -6906,7 +7492,7 @@
               "src": "./screenshots/cheonnyeon-sinhwa/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[천년의 신화] 황산벌·평양성·공산 전투, 역사를 가르는 총력 결전",
+              "caption": "강줄기 나루터와 목책 진지를 사이에 두고 기마병과 창병 대군이 도하 작전을 벌이는 중반 격전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -6922,7 +7508,7 @@
               "src": "./screenshots/cheonnyeon-sinhwa/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[천년의 신화] 천하 통일 대업 완수와 찬란한 삼국 신화의 완성",
+              "caption": "우측 한반도 미니맵과 영웅 초상화 UI 아래 대군을 이끌고 적 본영 성채를 함락 직전까지 몰아붙인 총공세",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -6970,7 +7556,7 @@
               "src": "./screenshots/alice-2000/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아메리칸 맥기의 앨리스] 러틀리지 정신병원에서 소환된 뒤틀린 원더랜드",
+              "caption": "비틀린 이상한 나라의 목조 광장에서 피 묻은 보팔 나이프를 든 앨리스가 토끼·주민의 단서를 쫓는 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -6986,7 +7572,7 @@
               "src": "./screenshots/alice-2000/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아메리칸 맥기의 앨리스] 미친 모자장수의 시계탑과 기괴한 체스판 성채 탐험",
+              "caption": "음산한 지하 동굴 통로에서 체셔 캣의 수수께끼 조언을 뒤로하고 기괴한 트럼프 병사들과 맞서는 교전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7002,7 +7588,7 @@
               "src": "./screenshots/alice-2000/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아메리칸 맥기의 앨리스] 재버워키와 붉은 성채의 괴물 하트 여왕 최후 결전",
+              "caption": "거대한 흑백 체스판으로 변한 창백한 왕국의 성 내부에서 체스 말 전사들과 칼날·마법 도구를 겨루는 구간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7018,7 +7604,201 @@
               "src": "./screenshots/alice-2000/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[아메리칸 맥기의 앨리스] 악몽에서 깨어나 빛을 되찾은 원더랜드와 앨리스의 퇴원",
+              "caption": "붉은 촉수와 용암이 들끓는 하트 여왕의 성 최심부에서 광기의 보스전으로 치닫는 다크 판타지 클라이맥스",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "genesis-3-part-2",
+      "title": "창세기전 3: 파트 2",
+      "originalTitle": "The War of Genesis III: Part 2",
+      "year": 2000,
+      "platform": "PC (Windows 98)",
+      "genre": "RPG",
+      "coverImage": "./screenshots/genesis-3-part-2/01.webp",
+      "dossier": {
+        "releaseDate": "2000년 12월",
+        "developer": "소프트맥스 (Softmax)",
+        "publisher": "소프트맥스",
+        "nativeResolution": "800×600 (4:3)",
+        "mediaSpec": "CD 4장 · 창세기전 시리즈 대장정 최종 완결편",
+        "iconicQuote": "“뫼비우스의 우주를 끊고, 마침내 완성되는 창세기전 6년 대서사시의 눈물겨운 완결.”",
+        "keywords": [
+          "창세기전 3 파트 2",
+          "살라딘",
+          "세라자드",
+          "베라모드",
+          "아르케",
+          "뫼비우스의 우주"
+        ],
+        "magazineColumn": "중세 판타지 안타리아에서 미래 SF 행성 아르케로 무대를 넓혀, 1995년 창세기전 1부터 6년간 이어져 온 뫼비우스의 우주·흑태자·살라딘·베라모드의 모든 떡밥을 장엄하게 회수한 한국 패키지 RPG 역사의 기념비적 완결편입니다.",
+        "magazineTips": [
+          "[스킬·리벤지 관리] 파트 2는 리얼타임 요소가 가미된 개량 턴제 전투와 어빌리티 포인트 분배가 핵심입니다. 살라딘의 '설화난영참'·'아수라파천무' 등 필살기 트리를 조기에 개방해 두면 보스전이 한결 수월합니다.",
+          "[리차드·엠블라 구간] 행성 아르케에서 펼쳐지는 챕터별 파티 교체 시, 장비와 회복 아이템이 특정 캐릭터에게 묶이지 않도록 챕터 종료 직전 공용 창고·인벤토리를 정리해 두세요.",
+          "[스토리 감상] 전작 창세기전 2·서풍의 광시곡·창세기전 3 파트 1의 복선이 베라모드의 진실과 아델룬 우주선 오딧세이에서 하나로 합쳐지므로, 이벤트 대사와 용어 사전을 꼼꼼히 읽는 것이 최고의 재미입니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "행성 아르케의 서막과 살라딘·세라자드의 재회",
+          "nostalgiaNote": "안타리아의 비극 이후 미래 과학 문명 행성 아르케에서 펼쳐지는 새로운 시대의 막이 오릅니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/genesis-3-part-2/01.webp",
+              "width": 798,
+              "height": 618,
+              "caption": "어두운 우주·기계 도시 배경 위로 여성 캐릭터의 정교한 원화 포트레이트와 보랏빛 대사창이 흐르는 오프닝 이벤트",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "화려한 필살기 연출과 아르케·안타리아를 잇는 대서사",
+          "nostalgiaNote": "김형태 화백의 강렬한 캐릭터 원화와 초필살기 컷인이 결합해 2000년 한국 RPG 연출의 정점을 보여 줍니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/genesis-3-part-2/02.webp",
+              "width": 866,
+              "height": 608,
+              "caption": "금속 격벽으로 구획된 미래형 기지 복도에서 파티원들이 기계 병기와 대치하며 진형을 이동하는 전술 전투",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "베라모드와 앙그라 마이뉴, 시공을 초월한 최후의 결전",
+          "nostalgiaNote": "뫼비우스의 우주를 지탱해 온 충격적인 진실이 밝혀지며 모든 영웅들이 운명을 건 최종전에 돌입합니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/genesis-3-part-2/03.webp",
+              "width": 662,
+              "height": 486,
+              "caption": "거대한 푸른 행성이 내려다보이는 궤도 시설 갑판 위에서 하얀 예복의 인물들이 운명적 진실과 마주하는 장면",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "창세기전 대서사시의 영원한 마침표와 눈물의 에필로그",
+          "nostalgiaNote": "수많은 한국 게이머들의 가슴에 영원히 남은 아련하고 장엄한 최종 엔딩으로 6년 대장정을 닫습니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/genesis-3-part-2/04.webp",
+              "width": 661,
+              "height": 483,
+              "caption": "군복 차림의 병사들이 쓰러진 동료 주변을 에워싼 채 비극적인 사건의 파장을 목도하는 후반부 드라마 컷",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "ys-2-eternal",
+      "title": "이스 2 이터널",
+      "originalTitle": "Ys II Eternal",
+      "year": 2000,
+      "platform": "PC (Windows 98)",
+      "genre": "액션 RPG",
+      "coverImage": "./screenshots/ys-2-eternal/01.webp",
+      "dossier": {
+        "releaseDate": "2000년 7월 (한국 정발 2001년)",
+        "developer": "Nihon Falcom",
+        "publisher": "아ру온 / 아타리코리아",
+        "nativeResolution": "640×480 (고해상도 2D 스프라이트)",
+        "mediaSpec": "CD 2장 · 마코토 신카이 오프닝 애니메이션 참여",
+        "iconicQuote": "마코토 신카이의 전설적 오프닝과 'To Make the End of Battle', 몸통 박치기 액션의 정점.",
+        "keywords": [
+          "이스 2 이터널",
+          "팔콤",
+          "아돌 크리스틴",
+          "리리아",
+          "마코토 신카이",
+          "루의 마법"
+        ],
+        "magazineColumn": "당시 팔콤 사원이었던 신카이 마코토가 제작한 전설의 오프닝 영상과 가슴 뛰는 록 편곡 사운드트랙, 쾌적한 반칸 어긋나기 몸통 박치기+마법 시스템으로 한국 PC 게이머들에게 영원한 추억을 남긴 액션 RPG 걸작입니다.",
+        "magazineTips": [
+          "[반칸 어긋나기] 이스 이터널의 기본 전투는 정면 충돌이 아니라 적 중심에서 '반 칸 옆으로 비켜 부딪히는' 각도로 돌진해야 아돌이 피해를 입지 않고 적에게 연속 타격을 꽂아 넣을 수 있습니다.",
+          "[루의 마법 활용] 마물로 변신하는 '루의 마법(Roos)'을 쓰면 던전 안 몬스터들과 대화해 귀중한 힌트와 숨겨진 아이템 위치를 얻을 수 있으며, 보스전 외 구간에서 위험 회피용으로도 만능입니다.",
+          "[파이어 마법 연사] 파이어 마법과 호크(매) 반지를 조합하면 탄환이 적을 자동 추적하므로, 거대 보스들의 탄막을 피하면서 원거리에서 안전하게 폭딜을 넣을 수 있습니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "고대 왕국 이스로 떨어진 아돌과 소녀 리리아의 만남",
+          "nostalgiaNote": "다암의 탑 정상에서 천공의 고대 왕국 이스로 날아온 붉은 머리 모험가 아돌이 랜스 마을에서 눈을 뜹니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/ys-2-eternal/01.webp",
+              "width": 960,
+              "height": 723,
+              "caption": "장려한 대리석 프레임 안에서 붉은 머리 검사 아돌이 솔로몬의 신전 석조 유적과 한글 비문을 조사하는 초반",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "폐광·빙벽·용암지대를 달리는 초고속 몸통 박치기와 마법",
+          "nostalgiaNote": "경쾌한 팔콤 사운드트랙과 함께 화염 마법·루의 변신 마법을 구사하며 거대 던전을 종횡무진 누빕니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/ys-2-eternal/02.webp",
+              "width": 960,
+              "height": 723,
+              "caption": "성채 입구에서 갑옷 차림의 청년 기사(란스 마을·성역 인물)와 한글 대화창으로 단서를 나누는 스토리 장면",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "살몬 신전 돌파와 마왕 다암(Darm) 최후의 대결",
+          "nostalgiaNote": "마법이 봉인되는 충격과 여섯 신관의 도움을 거쳐, 이스의 모든 비극을 일으킨 최종 보스 다암과 사투를 벌입니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/ys-2-eternal/03.webp",
+              "width": 960,
+              "height": 723,
+              "caption": "어두운 용암·지하 동굴 미궁을 파이어 마법 광원으로 밝히며 마물들을 몸통 박치기와 마법으로 돌파하는 사투",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "피나·레아 쌍둥이 여신의 이별과 새로운 모험의 시작",
+          "nostalgiaNote": "천공의 이스가 대지로 내려앉고 여신 피나와의 애틋한 이별을 뒤로한 채 아돌의 모험은 계속됩니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/ys-2-eternal/04.webp",
+              "width": 960,
+              "height": 723,
+              "caption": "돌감옥과 지하 유적에서 청초한 히로인 리리아와 재회해 따뜻한 대화를 나누는 감동적인 후반 이벤트",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7213,7 +7993,7 @@
               "src": "./screenshots/max-payne/01.webp",
               "width": 960,
               "height": 768,
-              "caption": "[맥스 페인] 눈보라 치는 뉴욕 로스코 지하철역 잠입과 복수의 시작",
+              "caption": "눈보라 치는 뉴욕 밤거리와 가죽 재킷 차림 맥스 페인의 흑백 느와르 초상이 강렬한 2001년 메인 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7229,7 +8009,7 @@
               "src": "./screenshots/max-payne/02.webp",
               "width": 960,
               "height": 768,
-              "caption": "[맥스 페인] 쌍권총 불릿 타임 다이빙과 하드보일드 그래픽 노블",
+              "caption": "NYPD 경찰차가 출동한 로스코 역·지하철 범죄 현장에서 사건의 비극이 시작되는 그래픽 노블풍 초반",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7245,7 +8025,7 @@
               "src": "./screenshots/max-payne/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[맥스 페인] 에이사 코퍼레이션 마천루 돌입과 무장 헬기·용병단 격전",
+              "caption": "어두운 창고 계단 아래로 몸을 날리는 불릿 타임(Bullet Time) 슬로모션 다이빙 사격으로 갱단을 제압하는 순간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7261,7 +8041,7 @@
               "src": "./screenshots/max-payne/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[맥스 페인] 안테나 붕괴와 눈 내리는 옥상의 씁쓸한 미소",
+              "caption": "초고층 이지스 빌딩 펜트하우스 집무실에서 쓰러진 적을 뒤로하고 복수의 마침표를 찍는 피날레",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7308,9 +8088,9 @@
             {
               "id": "01",
               "src": "./screenshots/commandos-2/01.webp",
-              "width": 960,
-              "height": 540,
-              "caption": "[코만도스 2: 맨 오브 커리지] 야간 잠수함 기지 침투와 8인 특공대 재집결",
+              "width": 950,
+              "height": 720,
+              "caption": "에메랄드빛 태평양 해변 모래사장과 철조망 진지를 정밀한 4:3 고해상도 배경으로 구현한 상륙 침투 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7324,9 +8104,9 @@
             {
               "id": "02",
               "src": "./screenshots/commandos-2/02.webp",
-              "width": 960,
-              "height": 540,
-              "caption": "[코만도스 2: 맨 오브 커리지] 버마 콰이강의 다리와 태평양 사보 섬 대잠입 작전",
+              "width": 950,
+              "height": 720,
+              "caption": "야자수 밀림 사이 일본군 해안 포대 벙커의 시야망을 피해 대원들이 우회로를 개척하는 전술 화면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7340,9 +8120,9 @@
             {
               "id": "03",
               "src": "./screenshots/commandos-2/03.webp",
-              "width": 960,
-              "height": 540,
-              "caption": "[코만도스 2: 맨 오브 커리지] 콜디츠 성 포로 탈출과 점령된 파리 해방 대작전",
+              "width": 950,
+              "height": 720,
+              "caption": "목조 부두 잔교와 보급선이 정박한 항만 초소에서 수병과 그린베레가 적 보초를 무음 제압하는 작전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7356,9 +8136,9 @@
             {
               "id": "04",
               "src": "./screenshots/commandos-2/04.webp",
-              "width": 960,
-              "height": 540,
-              "caption": "[코만도스 2: 맨 오브 커리지] 에펠탑을 뒤로한 파리 해방과 특공대의 승리",
+              "width": 950,
+              "height": 720,
+              "caption": "울창한 열대 암벽 해안 요새 상단의 대형 해안포 진지를 폭파·점령하며 미션 목표를 완수하는 클라이맥스",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7407,7 +8187,7 @@
               "src": "./screenshots/rtcw/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[리턴 투 캐슬 울펜슈타인] 울펜슈타인 성 지하 감옥 탈옥과 케이블카 탈출",
+              "caption": "차가운 푸른 화염 안개 위로 'RETURN TO CASTLE WOLFENSTEIN' 로고가 떠오르는 오컬트 FPS 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7423,7 +8203,7 @@
               "src": "./screenshots/rtcw/02.webp",
               "width": 960,
               "height": 768,
-              "caption": "[리턴 투 캐슬 울펜슈타인] 지하 묘지 언데드 각성과 비밀 로켓 기지 잠입전",
+              "caption": "케이블카 산악 초소 위 독일군 경비병을 스나이퍼 라이플 조준경으로 정밀 저격하는 초반 탈출 작전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7439,7 +8219,7 @@
               "src": "./screenshots/rtcw/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[리턴 투 캐슬 울펜슈타인] 초인 병기 위버솔다트와 부활한 암흑 군주 하인리히 1세",
+              "caption": "비밀 병기 공장과 지하 벙커에서 화염방사기와 기관단총 화염이 폭발하는 격렬한 근접 총격전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7455,7 +8235,7 @@
               "src": "./screenshots/rtcw/04.webp",
               "width": 960,
               "height": 768,
-              "caption": "[리턴 투 캐슬 울펜슈타인] 암흑 의식 저지와 연합군 사령부의 비밀 승리",
+              "caption": "어두운 고대 지하 납골당에서 방패와 도끼를 든 되살아난 언데드 기사단과 맞붙는 초자연 보스전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7504,7 +8284,7 @@
               "src": "./screenshots/civilization-3/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[문명 3] 고대 대륙 첫 수도 건설과 문화 국경선 확장",
+              "caption": "대륙 형태·기후·야만족 활동성과 플레이할 문명 지도자를 고르는 문명 3 세계 생성(Choose Your World) 화면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7520,7 +8300,7 @@
               "src": "./screenshots/civilization-3/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[문명 3] 전략 자원 쟁탈전과 외교 테이블의 치열한 수싸움",
+              "caption": "강줄기와 초원 주변에 첫 수도와 도로망을 닦으며 국경 문화권(보라·노란 경계선)을 넓혀 가는 고대·중세 대륙",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7536,7 +8316,7 @@
               "src": "./screenshots/civilization-3/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[문명 3] 현대 전차·항공모함·ICBM이 충돌하는 대륙 패권전",
+              "caption": "철도가 거미줄처럼 깔린 산업 시대 본토 해안에서 철갑함과 기병·보병 대군을 집결시키는 패권 전쟁",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7552,7 +8332,7 @@
               "src": "./screenshots/civilization-3/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[문명 3] 문화·외교·우주선·정복, 다채로운 문명 승리 달성",
+              "caption": "시민들의 환호 속에 대리석 기둥과 정원수로 궁전(Palace)을 화려하게 증축해 제국의 영광을 기리는 기념 화면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7601,7 +8381,7 @@
               "src": "./screenshots/black-and-white/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[블랙 앤 화이트] 신의 손 강림과 첫 크리처(소·호랑이·원숭이) 선택",
+              "caption": "불타는 원시 마을 상공에서 신의 손(Hand)으로 주민들을 구원하고 신앙심을 얻기 시작하는 갓 게임 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7617,7 +8397,7 @@
               "src": "./screenshots/black-and-white/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[블랙 앤 화이트] 마우스 제스처 기적 시전과 살아 숨 쉬는 크리처 교감",
+              "caption": "푸른 해안선이 굽어보이는 에덴 섬 전체를 자유로운 줌인·줌아웃 카메라로 내려다보며 사원을 세우는 전경",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7633,7 +8413,7 @@
               "src": "./screenshots/black-and-white/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[블랙 앤 화이트] 사악한 신 네메시스의 저주와 거대 크리처 격투전",
+              "caption": "거대한 갈색 곰 크리처(Creature)가 초원 위에 드러누워 신의 쓰다듬기·훈육 손길에 반응하는 교감 장면",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7649,7 +8429,7 @@
               "src": "./screenshots/black-and-white/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[블랙 앤 화이트] 네메시스 신전 붕괴와 에덴의 유일신 등극",
+              "caption": "붉은 악마 성향으로 각성한 크리처가 강력한 기적 마법 원반을 발동해 적대 신의 영역을 압도하는 후반 결전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7698,7 +8478,7 @@
               "src": "./screenshots/gothic-1/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[고딕] 마법 장벽 너머 죄수 광산 계곡으로 던져진 이름 없는 영웅",
+              "caption": "마법 장벽이 드리운 광산 계곡 성채 위로 투박한 금속 'GOTHIC' 로고가 타오르는 다크 판타지 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7714,7 +8494,7 @@
               "src": "./screenshots/gothic-1/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[고딕] 올드·뉴·늪지대 3대 캠프의 치열한 세력 다툼과 야생 탐험",
+              "caption": "수용소 야생 협곡에서 이름 없는 죄수가 양손검을 뽑아 들고 늑대·스캐빈저 무리와 실전 칼싸움을 벌이는 모습",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7730,7 +8510,7 @@
               "src": "./screenshots/gothic-1/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[고딕] 고대 지하 신전 침투와 악마 '슬리퍼(The Sleeper)' 봉인전",
+              "caption": "어스름한 저녁 안개에 잠긴 숲속 목조 다리와 폐허 지대를 횃불도 없이 긴장감 속에 탐사하는 여정",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7746,7 +8526,7 @@
               "src": "./screenshots/gothic-1/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[고딕] 푸른 마법 장벽의 대붕괴와 해방된 계곡",
+              "caption": "구캠프·신캠프의 험상궂은 용병 거처에서 갑옷을 걸친 동료와 슬리퍼(Sleeper) 신전의 비밀을 논하는 후반부",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7795,7 +8575,7 @@
               "src": "./screenshots/arcanum/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[아카넘: 스팀웍스 앤 매직 옵스큐라] 비행선 제피르 추락 사고와 유일한 생존자의 각성",
+              "caption": "추락한 비행선 제퍼 호 생존자 버질과 마주 앉아 인물 초상화·대화 선택지로 운명의 반지 사연을 듣는 첫 장면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7811,7 +8591,7 @@
               "src": "./screenshots/arcanum/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[아카넘: 스팀웍스 앤 매직 옵스큐라] 증기 기관차와 마법이 공존하는 대도시 타란트 탐험",
+              "caption": "불타는 비행선 잔해가 널린 추락 지점 황무지에서 톱니바퀴 스팀펑크 UI와 함께 단서를 수색하는 필드",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7827,7 +8607,7 @@
               "src": "./screenshots/arcanum/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[아카넘: 스팀웍스 앤 매직 옵스큐라] 공허(The Void) 차원 돌입과 최강의 강령술사 케르간 대면",
+              "caption": "증기 기관차(Steam Engine)가 정차한 타란트 역 플랫폼에서 마법과 기계 문명이 공존하는 대도시로 들어서는 순간",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7843,7 +8623,7 @@
               "src": "./screenshots/arcanum/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[아카넘: 스팀웍스 앤 매직 옵스큐라] 마법과 기술의 미래, 내 선택이 기록한 대륙의 후일담",
+              "caption": "산업 도시 상점가 광장에서 동료 파티원들과 화승총·마법 장비를 정비하며 흑막의 행방을 추적하는 중후반",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7892,7 +8672,7 @@
               "src": "./screenshots/kingdom-under-fire/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[킹덤 언더 파이어] 베르시아 대륙의 전운과 인간 연합 영웅 큐리안 출정",
+              "caption": "지하 던전 RPG 미션에서 영웅 초상화와 레벨·능력치 창을 띄운 채 함정 통로를 돌파하는 영웅 액션 파트",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -7908,7 +8688,7 @@
               "src": "./screenshots/kingdom-under-fire/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[킹덤 언더 파이어] RTS 대규모 판타지 전투와 영웅 RPG 지하 던전 탐험",
+              "caption": "푸른 마나 수정 광맥 옆에 인간 연합(Human Alliance) 본진 성채와 병영을 세우고 병력을 모으는 RTS 기지",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -7924,7 +8704,7 @@
               "src": "./screenshots/kingdom-under-fire/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[킹덤 언더 파이어] 암흑 군주 릭 블러드·니블과 성검을 건 최후의 결전",
+              "caption": "초원 구릉지에서 기사단·궁수 부대와 암흑 동맹 오크·오거 군단이 정면으로 충돌하는 한타 회전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -7940,7 +8720,7 @@
               "src": "./screenshots/kingdom-under-fire/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[킹덤 언더 파이어] 빛과 어둠의 균형, 장대한 판타지 대서사의 완성",
+              "caption": "목조 다리가 놓인 강변 협곡 요충지에서 투석기와 공중 유닛까지 가세해 도하 공방전을 벌이는 후반 대전투",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -7989,7 +8769,7 @@
               "src": "./screenshots/serious-sam/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시리어스 샘: 더 퍼스트 인카운터] 고대 이집트 하트셉수트 신전 강림과 화력전 개막",
+              "caption": "고대 이집트 사원 석조 복도에서 양손 리볼버를 겨누고 첫 적의 기습을 맞이하는 시리어스 샘 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8005,7 +8785,7 @@
               "src": "./screenshots/serious-sam/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시리어스 샘: 더 퍼스트 인카운터] 오아시스와 카르낙 신전을 뒤덮는 수백 마리 괴물 웨이브",
+              "caption": "푸른 오아시스 수영장이 있는 하트셉수트 신전 마당에서 쌍권총을 난사하며 괴수 웨이브를 막아내는 교전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8021,7 +8801,7 @@
               "src": "./screenshots/serious-sam/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시리어스 샘: 더 퍼스트 인카운터] 대피라미드 앞 초거대 보스 우그-잔 3세(Ugh-Zan III) 결전",
+              "caption": "끝없이 펼쳐진 사막 모래언덕 위에서 샷건을 장전한 채 수백 마리 헤드리스 카미카제의 돌진을 받아치는 광경",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8037,7 +8817,7 @@
               "src": "./screenshots/serious-sam/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[시리어스 샘: 더 퍼스트 인카운터] 외계 우주선 탑승과 “I'm coming for you, Mental!”",
+              "caption": "거대한 석조 피라미드 입구 앞에서 더블 배럴 샷건을 들고 보스 우그잔(Ugh-Zan)과의 최후 결전지로 들어서는 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8086,7 +8866,7 @@
               "src": "./screenshots/tropico/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[트로피코] 에메랄드빛 카리브해 섬 대통령궁 취임 첫날",
+              "caption": "푸른 카리브해에 둘러싸인 작은 열대 섬 전체를 조망하며 대통령궁과 첫 농장을 설계하는 집권 초기",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8102,7 +8882,7 @@
               "src": "./screenshots/tropico/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[트로피코] 시가 공장·해변 리조트·성당이 들어서는 활기찬 열대 도시",
+              "caption": "만(Bay)을 따라 항구와 수출용 담배·설탕 농장, 광산을 연결해 재정을 불려 나가는 중반 섬 개발",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8118,7 +8898,7 @@
               "src": "./screenshots/tropico/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[트로피코] 치열한 대통령 선거전과 반군 습격·초강대국 침공 위기",
+              "caption": "백사장 해변에 호텔과 리조트 관광 단지를 조성해 미국·소련 외교 관계와 달러 수입을 동시에 잡는 운영",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8134,7 +8914,104 @@
               "src": "./screenshots/tropico/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[트로피코] 임기 완주와 역대 엘 프레지덴테 종합 성적표",
+              "caption": "고급 아파트 단지와 성당을 완공해 주민 행복도를 관리하며 장기 집권 비자금을 축적한 엘 프레지덴테의 낙원",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "zwei",
+      "title": "쯔바이!!",
+      "originalTitle": "Zwei!!",
+      "year": 2001,
+      "platform": "PC (Windows 98/2000/XP)",
+      "genre": "액션 RPG",
+      "coverImage": "./screenshots/zwei/01.webp",
+      "dossier": {
+        "releaseDate": "2001년 12월 (한국 정발 2002년)",
+        "developer": "Nihon Falcom",
+        "publisher": "한국 후지쯔 / 아루온",
+        "nativeResolution": "640×480 (수채화풍 2D 도트)",
+        "mediaSpec": "CD 2장 · 음식을 먹어 레벨업하는 유쾌한 팔콤 액션 RPG",
+        "iconicQuote": "몬스터를 잡아 떨어뜨린 카레·케이크를 10개 모아 더 맛있는 요리로 바꿔 먹는 레벨업의 묘미!",
+        "keywords": [
+          "쯔바이",
+          "팔콤",
+          "피피로",
+          "포클",
+          "음식 레벨업",
+          "부유 대륙 아르제스"
+        ],
+        "magazineColumn": "부유 대륙 아르제스를 무대로 천방지축 마법사 소녀 피피로와 검객 소년 포클을 실시간 교체하며 싸우는 팔콤의 사랑스러운 액션 RPG입니다. 음식을 모아 상위 요리로 교환해 먹고 레벨업하는 독특한 시스템으로 한국에서 큰 인기를 얻었습니다.",
+        "magazineTips": [
+          "[음식 10개 교환 법칙] 몬스터가 떨어뜨린 음식을 바로 먹지 말고 반드시 10개씩 모아 마을 식당에서 상위 요리로 교환해 드세요! 10개를 따로 먹는 것보다 교환한 고급 요리 1개가 경험치를 훨씬 더 많이 줍니다.",
+          "[피피로·포클 교체] 근접전과 장애물 파괴는 포클, 원거리 속성 마법과 보스전 안전 딜링은 피피로로 수시로 교대(Tab/우클릭)하고, 펫(강아지·고양이)에게 먹이를 챙겨 주면 자동 공격·아이템 회수가 매우 편해집니다.",
+          "[미니게임·도감] 던전에서 모은 미니게임 디스크(타이핑·모나모나 등)와 보물상자 아이템을 박물관에 기증하면 희귀 장비와 추가 특전을 얻을 수 있으니 마을을 꼼꼼히 들러 보세요."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "부유 대륙 아르제스 푸크 마을과 피피로·포클의 출발",
+          "nostalgiaNote": "따뜻한 동화풍 수채화 그래픽 속에서 의남매 피피로와 포클이 도둑맞은 6개의 신상을 찾아 모험에 나섭니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/zwei/01.webp",
+              "width": 643,
+              "height": 495,
+              "caption": "따스한 노을빛이 비치는 부유섬 푸크 마을 풍차 집 앞에서 피피로와 포크루가 티격태격 만담을 나누는 오프닝",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "속성 마법과 펫 동행, 맛있는 음식 수집 던전 액션",
+          "nostalgiaNote": "불·물·바람·땅 속성 던전을 누비며 콤보를 쌓고 음식을 모으는 경쾌한 액션과 유쾌한 만담이 빛납니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/zwei/02.webp",
+              "width": 644,
+              "height": 489,
+              "caption": "초록빛 잔디가 우거진 마을 외곽 언덕길에서 귀여운 펫과 함께 신상 회수 모험에 나서는 파스텔톤 필드",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "부유 요새 베스퍼와 마왕 베스퍼·패러다이스 결전",
+          "nostalgiaNote": "거대 기계 병기와 강력한 마법 보스들의 탄막을 피해 피피로와 포클의 합체 오의를 터뜨리는 클라이맥스입니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/zwei/03.webp",
+              "width": 668,
+              "height": 510,
+              "caption": "어두운 지하 유적 보스 방에서 화려한 화염·번개 마법 탄막을 퍼부으며 거대 마수를 공략하는 액션 전투",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "아르제스 대륙의 평화와 유쾌한 일상으로의 귀환",
+          "nostalgiaNote": "위기를 막아 내고 푸크 마을 주민들의 환호 속에 돌아오는 따뜻하고 유쾌한 팔콤식 대단원입니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/zwei/04.webp",
+              "width": 641,
+              "height": 492,
+              "caption": "천사 조각상이 마주 선 고대 신전 제단 앞에서 잃어버린 신상의 진실과 마주하는 후반부 클라이맥스",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8183,7 +9060,7 @@
               "src": "./screenshots/morrowind/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[엘더스크롤 3: 모로윈드] 세이다 닌 항구 죄수선 하선과 바덴펠 섬 첫 발걸음",
+              "caption": "붉은 화산재 폭풍이 불어오는 레드 마운틴 기슭 황무지를 로브 차림 여행자가 홀로 걸어 올라가는 장엄한 풍경",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8199,7 +9076,7 @@
               "src": "./screenshots/morrowind/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[엘더스크롤 3: 모로윈드] 발모라·비벡 시티와 실트 스트라이더가 거니는 환상 대륙",
+              "caption": "집채만 한 거대 버섯 나무(엠퍼러 파라솔)들이 하늘을 뒤덮은 바덴펠 섬 특유의 이질적인 판타지 생태계",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8215,7 +9092,7 @@
               "src": "./screenshots/morrowind/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[엘더스크롤 3: 모로윈드] 레드 마운틴 화산 심층부, 다고스 우르와 로칸의 심장 결전",
+              "caption": "정교하게 세공된 중갑옷과 방패로 완전 무장한 네레바린이 대도시 석조 성벽 앞에서 전열을 가다듬는 모습",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8231,7 +9108,7 @@
               "src": "./screenshots/morrowind/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[엘더스크롤 3: 모로윈드] 예언의 영웅 네레바린 각성과 바덴펠의 해방",
+              "caption": "안개 자욱한 고대 다에드릭·드웨머 폐허 첨탑 사이로 다고스 우르의 비밀을 향해 나아가는 종반 모험",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8280,7 +9157,7 @@
               "src": "./screenshots/mafia-1/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[마피아] 1930년 로스트 헤븐, 택시 기사 토미 안젤로의 우연한 추격전",
+              "caption": "벽난로가 타오르는 살리에리 바 응접실에서 토미 안젤로가 형사에게 1930년대 마피아 일대기를 회상하는 액자식 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8296,7 +9173,7 @@
               "src": "./screenshots/mafia-1/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[마피아] 클래식카 질주와 금주법 시대 로스트 헤븐의 화려한 도심",
+              "caption": "클래식 중절모와 정장 차림 조직원들이 1930년대 빈티지 세단에 올라타 로스트 헤븐 거리로 나서는 임무 출발",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8312,7 +9189,7 @@
               "src": "./screenshots/mafia-1/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[마피아] 미술관 총격전, 영원한 동료 폴리의 비극과 샘과의 결판",
+              "caption": "황금빛 석양이 비치는 외곽 고속도로를 우측 하단 아날로그 속도계를 보며 질주하는 사실적인 드라이빙",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8328,7 +9205,7 @@
               "src": "./screenshots/mafia-1/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[마피아] “Mr. Salieri sends his regards.” — 전설의 느와르 엔딩",
+              "caption": "촛불 켜진 이탈리안 레스토랑 테이블에 패밀리 간부들이 둘러앉아 폭풍 전야의 대화를 나누는 느와르 명장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8377,7 +9254,7 @@
               "src": "./screenshots/gta-3/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토 3] 칼라한 대교 호송차 폭파와 포틀랜드 암흑가 탈출",
+              "caption": "리버티 시티 칼라한 다리 폭발 현장에서 스포츠카가 공중으로 튕겨 오르며 탈옥극이 시작되는 강렬한 초반",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8393,7 +9270,7 @@
               "src": "./screenshots/gta-3/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토 3] 포틀랜드·스톤턴 아일랜드·쇼어사이드 베일의 3D 자유 활주",
+              "caption": "네온 불빛이 젖은 아스팔트에 비치는 도심 골목에서 야구방망이를 든 주인공 클로드가 추격전을 벌이는 밤거리",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8409,7 +9286,7 @@
               "src": "./screenshots/gta-3/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토 3] 코크레인 댐 최종 습격과 카탈리나의 무장 헬기 격추",
+              "caption": "화염에 휩싸인 빨간 밴시(Banshee) 스포츠카가 경찰차 바리케이드 사이를 뚫고 폭주하는 도심 카체이싱",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8425,7 +9302,7 @@
               "src": "./screenshots/gta-3/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토 3] 리버티 시티 복수 완수와 3D 오픈월드 시대의 개막",
+              "caption": "세련된 해안 언덕 저택 진입로에서 오픈카 스탤리온(Stallion)을 몰고 마피아 보스의 마지막 의뢰로 향하는 장면",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8474,7 +9351,7 @@
               "src": "./screenshots/battlefield-1942/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[배틀필드 1942] 웅장한 배틀필드 테마와 2차 대전 주요 전역 출격",
+              "caption": "태평양 상공에서 프로펠러 전투기 조종석 1인칭 시점으로 적 폭격기 편대의 꼬리를 물고 기총을 퍼붓는 공중전",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8490,7 +9367,7 @@
               "src": "./screenshots/battlefield-1942/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[배틀필드 1942] 전차·전투기·함포가 한 화면에 쏟아지는 육해공 합동전",
+              "caption": "사막 참호와 모래주머니 진지에서 보병이 소총 사격을 가하며 거점 깃발(Conquest)을 사수하는 북아프리카 전선",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8506,7 +9383,7 @@
               "src": "./screenshots/battlefield-1942/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[배틀필드 1942] 스탈린그라드 시가전과 미드웨이·벌지 대전투 거점 혈전",
+              "caption": "전함·수송함의 대공 기관포 사수석에 탑승해 급강하하는 적 함재기를 격추하는 입체 육해공 합동전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8522,7 +9399,7 @@
               "src": "./screenshots/battlefield-1942/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[배틀필드 1942] 전선 거점 장악과 연합군·추축국 전역 승리",
+              "caption": "포연에 휩싸인 유럽 성당 종탑 아래서 대전차 화기와 보병 분대가 최후 티켓 승리를 향해 진격하는 시가전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8571,7 +9448,7 @@
               "src": "./screenshots/neverwinter-nights/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[네버윈터 나이츠] 울부짖는 죽음의 역병이 덮친 네버윈터 아카데미 습격",
+              "caption": "푸른 마법 눈동자 문양과 바이오웨어 로고가 새겨진 'NEVERWINTER NIGHTS' D&D 3판 RPG 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8587,7 +9464,7 @@
               "src": "./screenshots/neverwinter-nights/02.webp",
               "width": 960,
               "height": 768,
-              "caption": "[네버윈터 나이츠] 풀 3D로 펼쳐지는 D&D 3판 마법 효과와 4개 구역 조사",
+              "caption": "역병이 창궐한 네버윈터 도심 야간 거리에서 도적·전사 캐릭터가 바리케이드 너머 반란군과 교전하는 초반",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8603,7 +9480,7 @@
               "src": "./screenshots/neverwinter-nights/03.webp",
               "width": 960,
               "height": 768,
-              "caption": "[네버윈터 나이츠] 타락한 성기사 아립스와의 비극적 대결과 여왕 모라그 결전",
+              "caption": "거대한 불길과 붉은 날개를 펼친 발록형 상급 악마(Pit Fiend 계열) 보스와 검·마법으로 맞붙는 지하 결전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8619,7 +9496,7 @@
               "src": "./screenshots/neverwinter-nights/04.webp",
               "width": 960,
               "height": 768,
-              "caption": "[네버윈터 나이츠] 네버윈터의 구원과 끝없이 이어지는 오로라 모험의 세계",
+              "caption": "평화로운 숲속 캠프파이어 천막 옆에서 사슴과 드루이드 동료가 잠시 숨을 고르는 모험의 막간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8668,7 +9545,7 @@
               "src": "./screenshots/age-of-mythology/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 미쏠로지] 아틀란티스 해변 방어와 트로이 공성전 출항",
+              "caption": "지중해 세계 지도 위에서 아틀란티스 영웅 아르칸토스의 트로이 원정 항로를 가리키는 캠페인 브리핑",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8684,7 +9561,7 @@
               "src": "./screenshots/age-of-mythology/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 미쏠로지] 그리스·이집트·북유럽 3대 신화 유닛과 신력 격돌",
+              "caption": "푸른 파도가 치는 해안가에 항구와 목조 성벽을 세우고 삼단노선 함대로 상륙 거점을 마련하는 고전 시대",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8700,7 +9577,7 @@
               "src": "./screenshots/age-of-mythology/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 미쏠로지] 포세이돈의 살아 움직이는 거대 석상과 가가렌시스 결전",
+              "caption": "사막 오아시스 지형에서 그리스·이집트 신전과 기념비를 올리고 신화 괴수 유닛을 소환하는 중반 확장",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8716,7 +9593,7 @@
               "src": "./screenshots/age-of-mythology/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[에이지 오브 미쏠로지] 가라앉는 아틀란티스와 신의 반열에 오른 영웅 아르칸토스",
+              "caption": "거대한 석조 성문 앞에서 공성 병기와 신의 권능(God Power), 영웅 부대가 총동원되어 신화 전쟁의 종지부를 찍는 결전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8765,7 +9642,7 @@
               "src": "./screenshots/mohaa/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[메달 오브 아너: 얼라이드 어썰트] 북아프리카 알제리 침투와 U-보트 비밀 기지 폭파",
+              "caption": "작전 상황실 칠판과 서류 책상 위에서 노르망디·북아프리카 극비 침투 임무를 수령하는 OSS 브리핑 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8781,7 +9658,7 @@
               "src": "./screenshots/mohaa/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[메달 오브 아너: 얼라이드 어썰트] 1944년 6월 6일 노르망디 오마하 해변 상륙작전",
+              "caption": "모래바람 부는 북아프리카 비행장 트럭 뒤의 독일군 보초를 저격 소총 스코프로 조준하는 잠입 저격",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8797,7 +9674,7 @@
               "src": "./screenshots/mohaa/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[메달 오브 아너: 얼라이드 어썰트] 스나이퍼 타운 사투와 티거 탱크 격파·지크프리트 요새 돌파",
+              "caption": "안개 자욱한 프랑스 노르망디 마을의 파괴된 성당 앞 묘지에서 콜트 권총을 들고 독일군 저격수를 수색하는 시가전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8813,7 +9690,7 @@
               "src": "./screenshots/mohaa/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[메달 오브 아너: 얼라이드 어썰트] 슈메르첸 요새 대폭파와 기차 탈출의 짜릿한 승리",
+              "caption": "전 캠페인 무공을 기리는 미군 훈장 케이스에 수훈 십자장과 퍼플 하트 메달이 나란히 수여된 명예로운 엔딩",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8862,7 +9739,7 @@
               "src": "./screenshots/stronghold-crusader/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스트롱홀드 크루세이더] 십자군 사막 오아시스에 첫 성채와 식량 창고 건설",
+              "caption": "십자군 성전사들과 살라딘의 기마군이 검을 치켜든 박력 만점의 'STRONGHOLD CRUSADER' 원화 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8878,7 +9755,7 @@
               "src": "./screenshots/stronghold-crusader/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스트롱홀드 크루세이더] 빵·맥주 생산 라인과 겹겹이 세운 석조 성벽 방어선",
+              "caption": "사막 한가운데 실오라기 같은 강줄기 오아시스 녹지를 확보해 농장과 석재 채석장을 일구는 초기 영지",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8894,7 +9771,7 @@
               "src": "./screenshots/stronghold-crusader/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스트롱홀드 크루세이더] 사자심왕 리처드·살라딘·울프 영주와의 대공성 결전",
+              "caption": "사각형 석조 성벽과 망루 위에 궁병을 배치하고 성문 앞 화염 함정으로 아랍·십자군 공세를 막아내는 수성전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -8910,7 +9787,7 @@
               "src": "./screenshots/stronghold-crusader/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스트롱홀드 크루세이더] 50개 크루세이더 트레일 정복과 사막의 대영주 등극",
+              "caption": "성채 도시 전체를 겹겹의 이중 성벽과 공성 투석기 진지로 요새화해 사막 영주들을 굴복시킨 철옹성 전경",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -8959,7 +9836,7 @@
               "src": "./screenshots/dungeon-siege/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[던전 시즈] 크러그 습격을 받은 농장과 스톤브리지를 향한 여정",
+              "caption": "불타는 용암 다리 위에서 거대 화염 악마 보스를 향해 8인 파티가 궁술과 화염 마법을 일제 사격하는 명장면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -8975,7 +9852,7 @@
               "src": "./screenshots/dungeon-siege/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[던전 시즈] 로딩 없이 이어지는 설산·늪지·지하 유적의 8인 파티 행군",
+              "caption": "깎아지른 절벽 목조 다리 위에서 로딩 화면 끊김 없이 이어지는 심리스 협곡 전투와 석궁·마법 연계",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -8991,7 +9868,7 @@
               "src": "./screenshots/dungeon-siege/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[던전 시즈] 고블린 거대 로봇과 고대 악마 곰(Gom) 최후의 결전",
+              "caption": "푸른 얼음 동굴에 박힌 거대 드래곤 두개골 화석 앞을 노새(Pack Mule)와 함께 지나가는 설원 모험",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9007,7 +9884,7 @@
               "src": "./screenshots/dungeon-siege/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[던전 시즈] 에브 왕국 해방과 전설이 된 농부 영웅단",
+              "caption": "늪지대 고블린·스켈레톤 야영지를 파티 전원이 포위해 전리품을 쓸어 담는 후반부 핵 앤 슬래시 난전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9056,7 +9933,7 @@
               "src": "./screenshots/hitman-2/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[히트맨 2: 사일런트 어쌔신] 시칠리아 수도원의 평온과 비토리오 신부 납치 사건",
+              "caption": "순백색 배경 위에 쌍권총 실버볼러를 든 코드네임 47이 선 'HITMAN 2: SILENT ASSASSIN' 시그니처 타이틀",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9072,7 +9949,7 @@
               "src": "./screenshots/hitman-2/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히트맨 2: 사일런트 어쌔신] 상트페테르부르크·교토 설성·쿠알라룸푸르 쌍둥이 빌딩 잠입",
+              "caption": "눈보라 치는 일본 산악 성채(가츠야마 성) 외곽에서 경비 닌자의 순찰 동선을 살피며 잠입하는 암살 작전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9088,7 +9965,7 @@
               "src": "./screenshots/hitman-2/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히트맨 2: 사일런트 어쌔신] 시칠리아 성당으로 돌아온 마피아 흑막 세르게이와의 최종 대결",
+              "caption": "이탈리아 시칠리아 대저택의 분수대 중정을 검은 정장과 빨간 넥타이 차림으로 유유히 걸어 나가는 47",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9104,7 +9981,7 @@
               "src": "./screenshots/hitman-2/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[히트맨 2: 사일런트 어쌔신] 신부님과의 이별, 다시 어둠의 길을 택하는 암살자 47",
+              "caption": "유럽 도심 광장에서 현지 복장으로 위장한 채 좌상단 의심 게이지(Suspicion)를 유지하며 타깃에 접근하는 침투",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9153,7 +10030,7 @@
               "src": "./screenshots/syberia/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[시베리아] 비 내리는 알프스 발라딜렌 마을과 태엽 장례 행렬",
+              "caption": "눈 내리는 알프스 발라딜렌 역과 호텔 앞에서 뉴욕 변호사 케이트 워커가 자동인형 장인의 유산을 마주하는 첫 장면",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9169,7 +10046,7 @@
               "src": "./screenshots/syberia/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[시베리아] 태엽 기관사 오스카와 동유럽 아르누보 기차역 횡단",
+              "caption": "정교한 프리렌더링 아르누보 건축물이 늘어선 유럽 시계공 마을 거리를 걸으며 태엽 장치 단서를 모으는 여정",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9185,7 +10062,7 @@
               "src": "./screenshots/syberia/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[시베리아] 아랄바드 온천 리조트 잠입과 전설의 발명가 한스 보랄베르그 대면",
+              "caption": "고풍스러운 침실 안에서 노신사·자동인형 관계자와 대화를 나누며 한스 보랄버그의 행적을 추적하는 이벤트",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9201,7 +10078,398 @@
               "src": "./screenshots/syberia/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[시베리아] 뉴욕행 비행기를 뒤로하고 한스와 매머드의 섬으로 향하는 선택",
+              "caption": "거대한 청동 매머드 조각상 두 기가 서 있는 전설의 동토 종착역에서 태엽 기차의 마지막 기적을 울리는 후반부",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "warcraft-3",
+      "title": "워크래프트 3: 레인 오브 카오스",
+      "originalTitle": "Warcraft III: Reign of Chaos",
+      "year": 2002,
+      "platform": "PC (Windows 98/ME/2000/XP)",
+      "genre": "RTS",
+      "coverImage": "./screenshots/warcraft-3/01.webp",
+      "dossier": {
+        "releaseDate": "2002년 7월",
+        "developer": "Blizzard Entertainment",
+        "publisher": "한빛소프트 (우리말 완전 더빙 정식 발매)",
+        "nativeResolution": "800×600 / 1024×768 (4:3)",
+        "mediaSpec": "CD 1장 · Battle.net 공식 지원",
+        "iconicQuote": "“왕위를 계승하는 중입니다, 아버지.” — 영웅 중심 3D RTS와 유즈맵 카오스·도타의 모태.",
+        "keywords": [
+          "워크래프트 3",
+          "워3",
+          "워크3",
+          "레인 오브 카오스",
+          "아서스",
+          "쓰랄",
+          "일리단",
+          "카오스",
+          "프로즌 쓰론"
+        ],
+        "magazineColumn": "휴먼·오크·언데드·나이트 엘프 4종족 체제와 레벨업·아이템을 갖춘 '영웅(Hero)' 시스템을 RTS에 완벽히 융합한 블리자드의 불후의 명작입니다. 타락해 가는 아서스 왕자의 충격적인 캠페인 연출과 한국 성우진의 명품 더빙은 물론, 월드 에디터에서 탄생한 '카오스(Chaos)'와 각종 디펜스 유즈맵으로 2000년대 한국 PC방을 다시 한번 제패했습니다.",
+        "magazineTips": [
+          "[인구수 유지비(Upkeep)] 인구수가 41(구버전)/51을 넘는 순간 '낮은 유지비'가 걸려 금광 채취량이 10골드에서 7골드로 줄어드므로, 한타 교전 직전까지는 인구수 한계선 직전에 멈추어 자원을 모으고 한꺼번에 병력을 뽑는 것이 필수 정석입니다.",
+          "[영웅 생존 컨트롤] 영웅이 전사하면 부활 비용과 시간 손실이 막대하므로 상점에서 '귀환 두루마리(Scroll of Town Portal)'와 무적·회복 포션을 항상 소지하고, Alt 키(또는 옵션 체력바 고정)로 빈사 유닛을 뒤로 빼는 마이크로 컨트롤이 승패를 가릅니다.",
+          "[싱글 치트 코드] 캠페인 중 Enter를 치고 'whosyourdaddy'(무적 및 일격필살), 'greedisgood 10000'(금·목재 10000 추가), 'iseedeadpeople'(지도 전체 밝히기), 'warpten'(고속 생산·건설)을 입력할 수 있습니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "로데론 전장의 막이 오르는 오리지널 4:3 로비와 본진 건설",
+          "nostalgiaNote": "낮과 밤이 교차하는 원형 시계 UI와 묵직한 석조 인터페이스 위에서 농부(Peasant)들이 타운 홀과 배럭, 왕의 제단(Altar of Kings)을 세우며 영웅의 강림을 준비합니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/warcraft-3/01.webp",
+              "width": 950,
+              "height": 720,
+              "caption": "전통의 4:3 석조 프레임 로비에서 부티 베이(Booty Bay) 지도와 종족·팀 핸디캡을 설정하는 배틀넷·커스텀 게임 화면",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "영웅을 중심으로 사냥(크리핑)과 진형을 펼치는 주야간 교전",
+          "nostalgiaNote": "중립 몬스터를 사냥해 경험치와 아이템을 챙기고 밤의 안개 속에서 멀티 기지를 확장하는 영웅 중심 전략이 기존 물량전 RTS와 완전히 다른 손맛을 만들어 냈습니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/warcraft-3/02.webp",
+              "width": 950,
+              "height": 720,
+              "caption": "초록빛 로데론 평원에서 휴먼 농부들이 타운 홀과 배럭을 짓고 금광을 채굴하며 초반 빌드를 올리는 본진",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "4종족 영웅 스킬과 대부대 마법이 격돌하는 전면전",
+          "nostalgiaNote": "성기사의 홀리 라이트, 파 시어의 체인 라이트닝, 데스 나이트의 데스 코일이 전장을 가로지르며 한 끗 차이 영웅 점사로 승부가 뒤집히는 명승부가 펼쳐집니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/warcraft-3/03.webp",
+              "width": 950,
+              "height": 720,
+              "caption": "상단 주야간 시계가 밤으로 넘어간 시각, 왕의 제단(Altar of Kings)에서 첫 영웅을 소환해 멀티 확장을 준비하는 기지",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "하이잘 산 세계수 결전과 새로운 아제로스의 시대",
+          "nostalgiaNote": "불타는 군단 아키몬드의 침공 앞에 휴먼·오크·나이트 엘프가 세계수 아래 결집해 운명을 건 최후 방어전을 치르며 장대한 오리지널 대서사시를 완성합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/warcraft-3/04.webp",
+              "width": 950,
+              "height": 720,
+              "caption": "눈 덮인 설원 전장에서 오크 그레이트 홀 본진과 영웅·그런트 부대가 적 기지를 압박하며 교전하는 한타 승부",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "astonishia-story-r",
+      "title": "어스토니시아 스토리 R",
+      "originalTitle": "Astonishia Story R",
+      "year": 2002,
+      "platform": "PC (Windows 98/2000/XP)",
+      "genre": "RPG",
+      "coverImage": "./screenshots/astonishia-story-r/01.webp",
+      "dossier": {
+        "releaseDate": "2002년 7월 (PC판 · 2002년 GP32 동시 전개)",
+        "developer": "손노리 (Sonnori)",
+        "publisher": "손노리",
+        "nativeResolution": "640×480 (고해상도 2D 스프라이트)",
+        "mediaSpec": "CD 2장 · 1994년 한국 RPG 전설의 2002년 완전 신작급 재탄생",
+        "iconicQuote": "“지팡이를 뺏긴 로이드 기사단, 패스맨과 함께 다시 쓰는 한국 PC RPG의 원점.”",
+        "keywords": [
+          "어스토니시아 스토리 R",
+          "손노리",
+          "로이드",
+          "일레느",
+          "카이난의 지팡이",
+          "패스맨"
+        ],
+        "magazineColumn": "1994년 도스 명작의 감동을 2002년 감각의 고해상도 2D 도트 그래픽, 화려해진 일러스트, 경쾌한 턴제 택티컬 전투와 손노리 특유의 유쾌한 개그 이벤트로 완벽히 다듬어 낸 한국 PC 패키지 황금기 최후반의 보석 같은 RPG입니다.",
+        "magazineTips": [
+          "[방향 보너스] 턴제 격자 전투에서 적의 정면보다 측면·후면(백어택)에서 타격하면 명중률과 피해량이 크게 증가하므로, 이동력(AP)을 계산해 항상 적 등 뒤를 잡는 습관이 중요합니다.",
+          "[초반 골드·포션] 초반 라테인 산맥과 마을 이동 중 만나는 상점과 숨겨진 상자에서 회복약과 고급 무기를 꾸준히 갱신하고, 마법사 동료의 광역 주문 타이밍을 아껴 다수 적을 한 번에 정리하세요.",
+          "[패스맨 이벤트] 손노리 게임의 상징인 '패스맨(Passman)'과 게임 속 개발자 패러디 이벤트를 놓치지 않고 찾아내는 것이 어스토니시아 스토리 R 특유의 유쾌한 즐길 거리입니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "카이난의 지팡이 수송대와 기습 당한 로이드 기사단",
+          "nostalgiaNote": "왕국의 보물 카이난의 지팡이를 호위하던 로이드가 브림힐트의 습격으로 전우를 잃고 추적에 나섭니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/astonishia-story-r/01.webp",
+              "width": 604,
+              "height": 461,
+              "caption": "고풍스러운 금빛 테두리 프레임 안에 마을 농장과 도트 캐릭터들이 정겹게 그려진 어스토니시아 스토리 R 필드",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "일레느·러덕·핫타이크와의 합류 및 전략 격자 전투",
+          "nostalgiaNote": "정교한 2D 도트 모션과 재치 넘치는 대사 속에 개성 강한 동료들이 모여 여정을 함께합니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/astonishia-story-r/02.webp",
+              "width": 604,
+              "height": 465,
+              "caption": "푸른 숲길 입구에서 기사 로이드와 엘프 일레인이 마주치며 카이난의 지팡이 추격전이 본격화되는 초반 만남",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "브림힐트·란스와의 숙적 대결과 흑막과의 최종 결전",
+          "nostalgiaNote": "지팡이를 둘러싼 왕국의 음모가 드러나며 강력한 마법과 필살기가 교차하는 결전이 펼쳐집니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/astonishia-story-r/03.webp",
+              "width": 594,
+              "height": 459,
+              "caption": "전술 격자 전장 한복판에서 화면을 가득 메우는 대화염 폭발 마법으로 적 기병과 마물들을 쓸어 버리는 전투",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "카이난의 지팡이 회수와 영웅 로이드의 새로운 내일",
+          "nostalgiaNote": "전우의 한을 풀고 진실을 지켜 낸 로이드와 동료들이 따뜻한 여운 속에 모험을 마무리합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/astonishia-story-r/04.webp",
+              "width": 603,
+              "height": 460,
+              "caption": "연회장 식탁에 동료들이 모두 둘러앉아 로이드와 익살스러운 한국어 만담을 나누는 손노리 감성 엔딩·회식 컷",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "narcillion",
+      "title": "나르실리온",
+      "originalTitle": "Narcillion",
+      "year": 2002,
+      "platform": "PC (Windows 98/2000/XP)",
+      "genre": "액션 RPG",
+      "coverImage": "./screenshots/narcillion/01.webp",
+      "dossier": {
+        "releaseDate": "2002년 7월",
+        "developer": "그리곤 엔터테인먼트 (Grigon)",
+        "publisher": "비엔비 / 그리곤",
+        "nativeResolution": "800×600 (수려한 2D 애니메이션 도트)",
+        "mediaSpec": "CD 3장 · 한국어 풀 보이스 & 실시간 액션 RPG",
+        "iconicQuote": "2002년 한국 패키지 시장의 마지막 불꽃을 아름답게 태운 국산 정통 2D 액션 RPG.",
+        "keywords": [
+          "나르실리온",
+          "그리곤",
+          "리안",
+          "에리안",
+          "한국어 풀보이스",
+          "국산 액션 RPG"
+        ],
+        "magazineColumn": "한국 패키지 게임 시장이 온라인으로 급격히 넘어가던 2002년, 수준 높은 2D 도트 그래픽과 화려한 실시간 콤보 액션, 정상급 한국어 성우진의 풀 보이스 연기로 열성 팬덤을 남긴 숨은 국산 명작입니다.",
+        "magazineTips": [
+          "[실시간 콤보와 캔슬] 나르실리온은 캐릭터 교체와 연속기·필살기 캔슬이 핵심입니다. 일반 공격 마지막 타격 직전에 스킬을 연계하면 빈틈을 줄이고 보스에게 폭딜을 넣을 수 있습니다.",
+          "[호감도·서브 퀘스트] 마을과 필드 곳곳의 NPC 대화와 서브 의뢰를 꼼꼼히 챙기면 주력 캐릭터들의 고유 스킬과 강력한 장비, 숨겨진 스토리 이벤트를 모두 감상할 수 있습니다.",
+          "[보스 패턴 회피] 중후반 보스들은 광역 공격 전 뚜렷한 예비 동작을 보이므로, 무리한 맞딜 대신 대시로 반경 밖으로 빠진 뒤 빈틈에 연타를 꽂는 히트 앤 런이 공략의 정석입니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "용병 리안의 의뢰와 운명적인 소녀들과의 만남",
+          "nostalgiaNote": "화려한 2D 애니메이션 풍경 속에서 주인공 리안이 거대한 대륙의 음모에 휘말리며 모험이 열립니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/narcillion/01.webp",
+              "width": 635,
+              "height": 467,
+              "caption": "수려한 금발 엘프·기사 일러스트와 푸른 반투명 한글 대사창으로 판타지 대서사의 막을 여는 스토리 대화",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "쾌적한 실시간 검기 콤보와 한국어 성우 풀 보이스 드라마",
+          "nostalgiaNote": "매끄러운 2D 도트 액션과 감성적인 BGM, 성우들의 열연이 어우러져 높은 몰입감을 선사합니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/narcillion/02.webp",
+              "width": 644,
+              "height": 485,
+              "caption": "횃불 두 기가 타오르는 음산한 지하 석조 성문 앞에서 주인공이 미궁 깊숙이 발을 들이는 던전 탐색",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "거대 마수와 운명의 숙적을 향한 화려한 오의 대결",
+          "nostalgiaNote": "화면 전체를 수놓는 필살기와 마법을 주고받으며 거대 보스들과 긴박한 실시간 사투를 벌입니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/narcillion/03.webp",
+              "width": 640,
+              "height": 481,
+              "caption": "초록빛 숲 전장에서 갑옷 전사들과 엘프 궁수가 턴제·전술 대형을 이루고 적 부대와 교전하는 중반 전투",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "엇갈린 운명 끝의 해방과 한국 패키지 RPG의 아련한 기억",
+          "nostalgiaNote": "긴 여정을 함께한 동료들의 결말을 비추며 2002년 국산 패키지 명작의 진한 여운을 남깁니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/narcillion/04.webp",
+              "width": 629,
+              "height": 473,
+              "caption": "새하얀 눈과 얼음 기둥으로 뒤덮인 빙하 동굴 지형을 헤치며 고대 봉인의 진실로 다가가는 후반부 여정",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "rollercoaster-tycoon-2",
+      "title": "롤러코스터 타이쿤 2",
+      "originalTitle": "RollerCoaster Tycoon 2",
+      "year": 2002,
+      "platform": "PC (Windows 98/2000/XP)",
+      "genre": "시뮬레이션",
+      "coverImage": "./screenshots/rollercoaster-tycoon-2/01.webp",
+      "dossier": {
+        "releaseDate": "2002년 10월",
+        "developer": "Chris Sawyer",
+        "publisher": "Infogrames / 아타리코리아",
+        "nativeResolution": "800×600 / 1024×768 (4:3)",
+        "mediaSpec": "CD 1장 · 식스 플래그 실제 공원 & 커스텀 시나리오 에디터",
+        "iconicQuote": "식스 플래그 실제 테마파크와 무한 건축 자유도, 2D 아이소메트릭 타이쿤의 완성형.",
+        "keywords": [
+          "롤러코스터 타이쿤 2",
+          "크리스 소여",
+          "식스 플래그",
+          "ATM",
+          "시나리오 에디터",
+          "테마파크"
+        ],
+        "magazineColumn": "전작의 완벽한 엔진에 실제 미국 테마파크 '식스 플래그(Six Flags)' 5개 지점, 다층 건축과 테마 장식 쌓기(Shift 키), 현금인출기(ATM), 시나리오 에디터를 추가해 2D 놀이공원 경영의 궁극적 완성형으로 군림한 작품입니다.",
+        "magazineTips": [
+          "[입장료 vs 기구료] RCT 2는 공원마다 '무료 입장+기구별 요금' 방식과 '유료 입장+기구 무료' 방식이 명확히 나뉩니다. 기구별 요금 공원에서는 인기가 높은 새 코스터 탑승료를 흥분도 수치 근처까지 과감히 올리고 ATM을 곳곳에 두면 수익이 폭증합니다.",
+          "[Shift 건축 비기] 벽이나 지붕·장식을 배치할 때 'Shift' 키를 누른 채 마우스를 위아래로 움직이면 높이를 자유롭게 조절해 2층·3층짜리 웅장한 실내 스테이션과 중세 성곽을 꾸밀 수 있습니다.",
+          "[사진 수익] 롤러코스터의 최고 낙하 직전 구간에 '탑승 사진 촬영(On-Ride Photo)' 트랙을 설치하면 관람객들이 기념 사진을 사 가면서 안정적인 추가 현금 흐름을 만들어 줍니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "식스 플래그 매직 마운틴과 새로운 거대 부지 개장",
+          "nostalgiaNote": "실제 테마파크를 옮겨 놓은 화려한 입구와 함께 한층 방대해진 놀이기구 카탈로그가 펼쳐집니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/rollercoaster-tycoon-2/01.webp",
+              "width": 800,
+              "height": 600,
+              "caption": "거대한 주황·파란 스틸 코스터가 실시간으로 질주하는 배경 위에 'RollerCoaster Tycoon 2' 로고가 떠 있는 메인 화면",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "복층 테마 건축과 거대 기가·플라잉 코스터 설계",
+          "nostalgiaNote": "기구와 어우러지는 성채·정글·미래 도시 테마 장식과 하늘을 가르는 대형 코스터가 장관을 이룹니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/rollercoaster-tycoon-2/02.webp",
+              "width": 800,
+              "height": 600,
+              "caption": "울창한 침엽수림 언덕 지형을 따라 클래식 목재(Wooden) 롤러코스터 트랙이 구불구불 이어진 숲속 공원",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "고난이도 극한 시나리오와 메가 파크 인파·예산 제어",
+          "nostalgiaNote": "제한된 지형과 까다로운 흥분도 조건의 코스터 10종 건설 미션을 정밀 설계로 돌파합니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/rollercoaster-tycoon-2/03.webp",
+              "width": 800,
+              "height": 600,
+              "caption": "연속 코르크스크류 회전 루프를 자랑하는 진홍색 대형 철제 코스터에 탑승객 열차가 치솟는 하이라이트",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "전 시나리오 제패와 나만의 꿈의 테마파크 완성",
+          "nostalgiaNote": "최고 평점과 수많은 관람객의 환호 속에 2D 경영 시뮬레이션의 영원한 걸작을 완성합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/rollercoaster-tycoon-2/04.webp",
+              "width": 960,
+              "height": 720,
+              "caption": "복수의 초대형 메가 코스터 트랙이 공원 전체를 입체적으로 감싸며 수천 명의 관람객을 끌어모은 식스 플래그급 대공원",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9412,7 +10680,7 @@
               "src": "./screenshots/call-of-duty/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[콜 오브 듀티] 노르망디 야간 공수 강하와 생 메르 에글리즈 탈환",
+              "caption": "노르망디 강하 훈련소 캠프 토코아의 선전 포스터와 철조망 앞에서 기본 사격·기동 훈련을 받는 미 공수부대 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9428,7 +10696,7 @@
               "src": "./screenshots/call-of-duty/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[콜 오브 듀티] 영국군 페가수스 다리 사수와 소련군 스탈린그라드 도하",
+              "caption": "야간 조명탄과 포화가 터지는 프랑스 전선 참호 속에서 분대원들과 함께 독일군 기관총 진지를 돌파하는 야간전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9444,7 +10712,7 @@
               "src": "./screenshots/call-of-duty/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[콜 오브 듀티] 파블로프의 집 4분 혈투와 베를린 국회의사당 총돌격",
+              "caption": "붉은 벽돌 폐허 건물 내부에서 부상당한 전우 옆을 지키며 MP40·톰슨 기관단총으로 백병전을 치르는 시가전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9460,7 +10728,7 @@
               "src": "./screenshots/call-of-duty/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[콜 오브 듀티] 베를린 국회의사당 옥상에 휘날리는 승리의 깃발",
+              "caption": "어두운 지하 배수로 터널 끝의 빛을 향해 트럭·분대와 함께 적 방어선 후방으로 탈출하는 종반 작전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9510,7 +10778,7 @@
               "src": "./screenshots/kotor/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스타워즈: 구 공화국의 기사단] 공화국 함선 엔다 스파이어 피습과 타리스 행성 탈출",
+              "caption": "푸른 홀로그램 인터페이스 위에 'STAR WARS: KNIGHTS OF THE OLD REPUBLIC' 로고가 빛나는 오리지널 메인 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9526,7 +10794,7 @@
               "src": "./screenshots/kotor/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스타워즈: 구 공화국의 기사단] 단투인 제다이 아카데미 수련과 나만의 광선검 제작",
+              "caption": "공화국 함선 엔다 스파이어(Endar Spire) 호가 시스 함대의 습격을 받아 복도에서 블래스터 교전이 벌어지는 오프닝",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9542,7 +10810,7 @@
               "src": "./screenshots/kotor/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[스타워즈: 구 공화국의 기사단] 리바이어던 호의 충격적 진실과 스타 포지 다스 말락 결전",
+              "caption": "우주복을 착용하고 심우주 정거장 외벽 통로를 걸어 나가는 압도적인 스케일의 SF 잠입 시퀀스",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9558,7 +10826,7 @@
               "src": "./screenshots/kotor/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[스타워즈: 구 공화국의 기사단] 은하 공화국의 구원자 혹은 시스 제국의 암흑 군주",
+              "caption": "모래바람이 흩날리는 사막 행성 타투인에서 광선검과 포스를 각성한 주인공 파티가 고대 별지도를 쫓는 중후반",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9607,7 +10875,7 @@
               "src": "./screenshots/gta-vice-city/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토: 바이스 시티] 1986년 오션 비치 네온 야경과 토미 버세티의 시작",
+              "caption": "1980년대 마이애미풍 사무실에서 하와이안 셔츠 차림 토미 버세티와 변호사 켄 로젠버그가 뒷거래를 모의하는 컷신",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9623,7 +10891,7 @@
               "src": "./screenshots/gta-vice-city/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토: 바이스 시티] 해변 도로 오토바이 질주와 디아즈 대저택 인수",
+              "caption": "야자수와 파스텔 네온 간판이 빛나는 오션 비치 밤거리를 스포츠카를 몰고 질주하는 80년대 레트로 야경",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9639,7 +10907,7 @@
               "src": "./screenshots/gta-vice-city/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토: 바이스 시티] 버세티 저택 최후의 총격전, 소니 포렐리 일당과의 혈전",
+              "caption": "푸른 바이스 시티 해안 스카이라인 상공을 경찰 헬기를 탈취해 가로지르며 도시 전역을 누비는 공중 기동",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9655,7 +10923,7 @@
               "src": "./screenshots/gta-vice-city/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[그랜드 테프트 오토: 바이스 시티] 바이스 시티의 유일한 제왕 토미 버세티",
+              "caption": "붉은 석양이 물든 열대 항구 부두 위로 보트와 요트가 정박한 낙원 같은 해변에서 제국의 정점에 선 황혼",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9704,7 +10972,7 @@
               "src": "./screenshots/simcity-4/01.webp",
               "width": 640,
               "height": 360,
-              "caption": "[심시티 4] 신(God) 모드 지형 창조와 첫 교외 마을 개척",
+              "caption": "자유의 여신상 랜드마크 주변으로 초고층 마천루와 대교가 빼곡히 들어선 메트로폴리스 도심 중심가",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9720,7 +10988,7 @@
               "src": "./screenshots/simcity-4/02.webp",
               "width": 640,
               "height": 360,
-              "caption": "[심시티 4] 낮과 밤이 교차하는 초정밀 디오라마와 거대 교통망",
+              "caption": "정원이 딸린 부유층 대저택과 가로수길이 평화롭게 구획된 교외 고급 주거 단지(Suburb)의 정교한 디테일",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9736,7 +11004,7 @@
               "src": "./screenshots/simcity-4/03.webp",
               "width": 640,
               "height": 360,
-              "caption": "[심시티 4] 교통 마비·재정 위기 극복 및 대재난(화산·로봇) 방어",
+              "caption": "야간 조명이 켜진 도심 유원지 상공으로 비행선이 유유히 떠다니는 살아 숨 쉬는 심들의 밤 풍경",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9752,7 +11020,7 @@
               "src": "./screenshots/simcity-4/04.webp",
               "width": 640,
               "height": 360,
-              "caption": "[심시티 4] 수백만 인구가 숨 쉬는 광역 메갈로폴리스 완성",
+              "caption": "거대한 활화산 분화로 시뻘건 용암과 검은 화산재가 마천루 스카이라인 바로 옆을 덮치는 대재앙 시뮬레이션",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9801,7 +11069,7 @@
               "src": "./screenshots/cnc-generals/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 제너럴] 현대 전장 기지 전개와 미국·중국·GLA 3진영 개전",
+              "caption": "미군·중국군·GLA 전차 부대가 사막 기지에서 포화를 주고받는 배경 위에 세워진 제너럴 메인 메뉴",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9817,7 +11085,7 @@
               "src": "./screenshots/cnc-generals/02.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 제너럴] 오버로드 탱크 진격과 오로라 초음속 폭격기 공습",
+              "caption": "눈 덮인 산악 협곡 기지에서 중국군 오버로드 전차와 벙커 방어선을 구축해 적의 진격을 저지하는 설원전",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9833,7 +11101,7 @@
               "src": "./screenshots/cnc-generals/03.webp",
               "width": 800,
               "height": 600,
-              "caption": "[커맨드 앤 컨커: 제너럴] 파티클 캐논·핵미사일·스커드 스톰 초무기 총력 결전",
+              "caption": "사막 평원 한복판에서 험비·크루세이더 전차 기갑 대열이 먼지 구름을 일으키며 GLA 거점을 급습하는 기동전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9849,7 +11117,7 @@
               "src": "./screenshots/cnc-generals/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[커맨드 앤 컨커: 제너럴] 전 세계 분쟁 지역 제압과 캠페인 3부작 완결",
+              "caption": "파티클 캐논·스커드 폭풍 등 슈퍼무기가 적 본진 한복판에 내리꽂히며 화염 속에 승패가 갈리는 클라이맥스",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9898,7 +11166,7 @@
               "src": "./screenshots/nfs-underground/01.webp",
               "width": 960,
               "height": 540,
-              "caption": "[니드 포 스피드: 언더그라운드] 올림픽 시티의 네온 밤거리와 첫 튜닝카 출고",
+              "caption": "젖은 도심 아스팔트 위에서 'PERFECT SHIFT'와 드리프트 콤보 점수를 터뜨리며 네온 거리를 미끄러지는 야간 레이스",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -9914,7 +11182,7 @@
               "src": "./screenshots/nfs-underground/02.webp",
               "width": 960,
               "height": 540,
-              "caption": "[니드 포 스피드: 언더그라운드] 니트로 모션 블러 질주와 차고지 풀 커스텀 튜닝",
+              "caption": "모션 블러가 걸릴 만큼 폭발적인 니트로(NOS) 부스트를 분사하며 터널 직선 주로에서 시속 200km를 돌파하는 질주",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -9930,7 +11198,7 @@
               "src": "./screenshots/nfs-underground/03.webp",
               "width": 960,
               "height": 540,
-              "caption": "[니드 포 스피드: 언더그라운드] 이스트사이더즈 보스 에디(Eddie)와 멜리사의 최후 대결",
+              "caption": "차고 커스터마이즈 샵에서 마젠타색 쿠페에 화려한 드래곤 바이닐 데칼과 에어로 파츠를 튜닝하는 모습",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -9946,7 +11214,7 @@
               "src": "./screenshots/nfs-underground/04.webp",
               "width": 960,
               "height": 540,
-              "caption": "[니드 포 스피드: 언더그라운드] 올림픽 시티 최강 스트리트 레이서 등극",
+              "caption": "닛산 스카이라인 GT-R 차체에 커스텀 데칼과 네온 언더글로우를 입혀 스트리트 최강자로 완성한 쇼룸",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -9995,7 +11263,7 @@
               "src": "./screenshots/prince-of-persia-sot/01.webp",
               "width": 800,
               "height": 533,
-              "caption": "[페르시아의 왕자: 시간의 모래] 아자드 왕궁의 비극, 해방된 시간의 모래와 단검",
+              "caption": "황금빛 시간의 모래 입자가 흩날리는 궁전 회랑에서 왕자가 모래 괴물들을 상대로 아크로바틱 검술을 펼치는 전투",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -10011,7 +11279,7 @@
               "src": "./screenshots/prince-of-persia-sot/02.webp",
               "width": 800,
               "height": 533,
-              "caption": "[페르시아의 왕자: 시간의 모래] 황금빛 페르시아 궁전 벽 타기와 거대 함정 파쿠르",
+              "caption": "거대한 황금 해시계와 회전 레버 장치가 설치된 고대 페르시아 천문대 홀의 입체 기믹 퍼즐",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -10027,7 +11295,7 @@
               "src": "./screenshots/prince-of-persia-sot/03.webp",
               "width": 800,
               "height": 533,
-              "caption": "[페르시아의 왕자: 시간의 모래] 모래가 된 아버지와의 비극적 사투 및 탑 정상 비지르 결전",
+              "caption": "아찔한 높이의 성채 철제 격자 난간 끝에 매달려 벽 달리기와 도약 타이밍을 재는 파르쿠르 액션",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -10043,7 +11311,7 @@
               "src": "./screenshots/prince-of-persia-sot/04.webp",
               "width": 800,
               "height": 533,
-              "caption": "[페르시아의 왕자: 시간의 모래] “카콜루키아” — 시간을 되돌려 모든 비극을 바꾼 명엔딩",
+              "caption": "햇살이 쏟아지는 정원 테라스에서 활을 든 공주 파라(Farah)와 함께 시간의 단검으로 운명을 되돌리려는 후반부",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -10092,7 +11360,7 @@
               "src": "./screenshots/splinter-cell/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[톰 클랜시의 스플린터 셀] NSA 서드 에셜론 훈련장과 조지아 트빌리시 야간 침투",
+              "caption": "초록빛 삼안 야시경(3- Lens Goggles)을 빛내며 어두운 목조 창고 상자 뒤에 몸을 숨긴 샘 피셔의 시그니처 포즈",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -10108,7 +11376,7 @@
               "src": "./screenshots/splinter-cell/02.webp",
               "width": 581,
               "height": 436,
-              "caption": "[톰 클랜시의 스플린터 셀] CIA 본부·중국 대사관 잠입과 전설의 스플릿 점프",
+              "caption": "천장 배관 파이프에 두 팔로 매달린 채 아래로 지나가는 경비병의 머리 위를 소리 없이 통과하는 고난도 잠입",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -10124,7 +11392,7 @@
               "src": "./screenshots/splinter-cell/03.webp",
               "width": 581,
               "height": 436,
-              "caption": "[톰 클랜시의 스플린터 셀] 조지아 대통령궁 잠입과 니콜라제 음모 최후 저지",
+              "caption": "수직 외벽에서 레펠 로프를 타고 내려오며 창문 너머 실내 경비 동향을 살피는 야간 침투 작전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -10140,7 +11408,7 @@
               "src": "./screenshots/splinter-cell/04.webp",
               "width": 640,
               "height": 512,
-              "caption": "[톰 클랜시의 스플린터 셀] 보이지 않는 영웅의 귀환, 어둠 속으로 사라지는 샘 피셔",
+              "caption": "조명이 켜진 작전실 문가 그림자에서 적 병사를 뒤에서 제압해 심문·무력화하는 숨 막히는 스텔스 순간",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -10189,7 +11457,7 @@
               "src": "./screenshots/freelancer/01.webp",
               "width": 960,
               "height": 720,
-              "caption": "[프리랜서] 프리포트 7 기지 대폭파와 맨해튼 행성에서의 새 출발",
+              "caption": "네온 불빛의 우주 정거장 주점 임무 게시판(Job Board)에서 현상금 사냥과 교역 호위 의뢰를 수락하는 트렌트",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -10205,7 +11473,7 @@
               "src": "./screenshots/freelancer/02.webp",
               "width": 960,
               "height": 720,
-              "caption": "[프리랜서] 트레이드 레인 초광속 항해와 화려한 성운 우주 도그파이트",
+              "caption": "시리우스 섹터 성계 항법 지도(Nav Map)를 열어 뉴 도쿄 행성과 점프 게이트 무역 항로를 설정하는 화면",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -10221,7 +11489,7 @@
               "src": "./screenshots/freelancer/03.webp",
               "width": 960,
               "height": 720,
-              "caption": "[프리랜서] 노마드(Nomad) 외계 함대 침공과 다이슨 스피어 최종 결전",
+              "caption": "거대한 우주 점프 게이트의 푸른 중력 링 안으로 전투기를 몰고 돌입해 초공간 도약을 시작하는 장관",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -10237,7 +11505,7 @@
               "src": "./screenshots/freelancer/04.webp",
               "width": 960,
               "height": 720,
-              "caption": "[프리랜서] 하이퍼게이트 봉인과 광활한 시리우스 은하의 영원한 자유",
+              "caption": "심우주 푸른 성운 한복판의 미지의 외계 구조물과 노마드(Nomad) 함대를 상대로 에너지 포화를 주고받는 최종전",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -10286,7 +11554,7 @@
               "src": "./screenshots/beyond-good-and-evil/01.webp",
               "width": 800,
               "height": 600,
-              "caption": "[비욘드 굿 앤 이블] 등대 고아원 습격과 호버크래프트·카메라 모험의 시작",
+              "caption": "초록색 립스틱과 카메라를 멘 여기자 제이드(Jade)가 등대 은신처에서 진실을 기록할 준비를 마치는 오프닝",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -10302,7 +11570,7 @@
               "src": "./screenshots/beyond-good-and-evil/02.webp",
               "width": 960,
               "height": 763,
-              "caption": "[비욘드 굿 앤 이블] 호버크래프트 레이싱과 생태 사진 촬영·반군 아이리스 잠입 취재",
+              "caption": "황금빛 석양이 물든 힐리스 행성 해안 기지에서 돼지 삼촌 페이즈와 함께 호버크래프트 정비를 마친 모습",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -10318,7 +11586,7 @@
               "src": "./screenshots/beyond-good-and-evil/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[비욘드 굿 앤 이블] 도살장 탈출과 달 궤도 돔즈 대사제 최후의 결전",
+              "caption": "어두운 지하 기지에서 녹색 광선 봉(다이조 스태프)을 휘둘러 거대 외계 생물 돔즈(DomZ) 괴수와 맞붙는 보스전",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -10334,7 +11602,7 @@
               "src": "./screenshots/beyond-good-and-evil/04.webp",
               "width": 800,
               "height": 600,
-              "caption": "[비욘드 굿 앤 이블] 힐리스 해방과 진실의 보도, 전설로 남은 엔딩 여운",
+              "caption": "기지의 레이저 보안 구역 안에서 중무장한 알파 섹션 경비병의 약점 탱크를 후방 타격으로 공략하는 협동 액션",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]
@@ -10383,7 +11651,7 @@
               "src": "./screenshots/ys-6-napishtim/01.webp",
               "width": 640,
               "height": 480,
-              "caption": "[이스 6: 나피쉬팀의 상자] 카난 대소용돌이 조난과 레다족 자매 올하·이샤의 구출",
+              "caption": "숲의 정령이 깃든 카난 제도에서 붉은 머리 모험가 아돌과 용병 가슈가 마주해 날 선 대화를 나누는 원화 이벤트",
               "momentTag": "1막 · 오프닝"
             }
           ]
@@ -10399,7 +11667,7 @@
               "src": "./screenshots/ys-6-napishtim/02.webp",
               "width": 640,
               "height": 480,
-              "caption": "[이스 6: 나피쉬팀의 상자] 3D 배경 위 3대 속성 마검 액션과 미려한 카난 제도의 유적",
+              "caption": "부드러운 3D 쿼터뷰 필드 위를 도트 캐릭터 아돌이 세 자루 에메라스 검을 휘두르며 질주하는 상쾌한 탐색",
               "momentTag": "2막 · 명장면"
             }
           ]
@@ -10415,7 +11683,7 @@
               "src": "./screenshots/ys-6-napishtim/03.webp",
               "width": 640,
               "height": 480,
-              "caption": "[이스 6: 나피쉬팀의 상자] 에른스트의 3대 요정과 고대 병기 나피쉬팀의 상자 최종전",
+              "caption": "고대 유적 지하 동굴에서 화려한 화염 날개를 지닌 보스·정령 존재와 조우해 결전을 벌이는 클라이맥스",
               "momentTag": "3막 · 클라이맥스"
             }
           ]
@@ -10431,7 +11699,104 @@
               "src": "./screenshots/ys-6-napishtim/04.webp",
               "width": 640,
               "height": 480,
-              "caption": "[이스 6: 나피쉬팀의 상자] 대소용돌이의 소멸과 다시 돛을 올리는 모험가 아돌",
+              "caption": "야자수와 초가지붕이 평화로운 레다 부락(Rehdan Village)에서 무녀 올하·이샤 자매와 작별을 준비하는 여운",
+              "momentTag": "4막 · 엔딩/후반"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "cheollang-yeoljeon",
+      "title": "천랑열전",
+      "originalTitle": "Cheollang Yeoljeon (The Legend of Sky Wolf)",
+      "year": 2003,
+      "platform": "PC (Windows 98/2000/XP)",
+      "genre": "액션 RPG",
+      "coverImage": "./screenshots/cheollang-yeoljeon/01.webp",
+      "dossier": {
+        "releaseDate": "2003년 8월",
+        "developer": "그리곤 엔터테인먼트 (Grigon)",
+        "publisher": "그리곤 엔터테인먼트",
+        "nativeResolution": "800×600 (4:3 2D 무협 도트)",
+        "mediaSpec": "CD 3장 · 박성우 원작 만화 기반 무협 액션 RPG",
+        "iconicQuote": "파군성 연오랑과 월하랑, 2003년 한국 PC 패키지 시장 최후의 해를 장식한 무협 명작!",
+        "keywords": [
+          "천랑열전",
+          "박성우",
+          "연오랑",
+          "월하랑",
+          "무협 액션 RPG",
+          "그리곤"
+        ],
+        "magazineColumn": "인기 만화가 박성우의 대작 무협 만화 '천랑열전'을 원작으로, 화려한 2D 도트 무공 연출과 묵직한 타격감, 성우 풀 보이스를 담아내며 2003년 한국 PC 패키지 게임 황금기의 마지막 페이지를 뜨겁게 장식한 수작입니다.",
+        "magazineTips": [
+          "[무공 수련과 연계] 주인공 연오랑의 파군성 무공과 동료들의 초식은 숙련도를 높일수록 위력과 타격 범위가 확장되므로, 초반부터 주력 광역 초식을 자주 사용해 빠르게 단계를 올려 두세요.",
+          "[초반 체력·내공 관리] 무협 액션 특성상 다수의 적에게 포위되면 순식간에 경직에 빠지므로, 측면 이동과 구르기로 포위망을 풀며 금창약과 내공 회복약을 넉넉히 챙겨 다니는 것이 안전합니다.",
+          "[원작 이벤트 감상] 만화 원작의 명장면(연오랑과 월하랑의 만남, 사천당가·무림 고수들과의 대결)이 고스란히 인게임 이벤트로 녹아 있어, 마을 인물 대화를 꼼꼼히 읽으며 진행하면 감동이 배가됩니다."
+        ]
+      },
+      "scenes": [
+        {
+          "sceneId": "opening",
+          "sceneType": "오프닝",
+          "sceneTitle": "중원 무림에 발을 들인 고구려 유민 무사 연오랑",
+          "nostalgiaNote": "파군성의 운명을 지닌 청년 연오랑이 스승의 뜻을 품고 광활한 중원 강호로 나섭니다.",
+          "frames": [
+            {
+              "id": "01",
+              "src": "./screenshots/cheollang-yeoljeon/01.webp",
+              "width": 638,
+              "height": 445,
+              "caption": "붉은 석양과 먹선 만화풍 컷 연출 속에서 스승 파군성과 연오랑이 비장한 무림의 숙명을 마주하는 오프닝",
+              "momentTag": "1막 · 오프닝"
+            }
+          ]
+        },
+        {
+          "sceneId": "highlight",
+          "sceneType": "명장면",
+          "sceneTitle": "월하랑과의 인연과 화려한 2D 도트 무공·검기 대결",
+          "nostalgiaNote": "거침없는 검기와 장풍이 800×600 무협 필드 위에 터져 나오는 호쾌한 실시간 전투가 이어집니다.",
+          "frames": [
+            {
+              "id": "02",
+              "src": "./screenshots/cheollang-yeoljeon/02.webp",
+              "width": 638,
+              "height": 470,
+              "caption": "노란 은행잎과 초원이 펼쳐진 중원 들판에서 연오랑이 검을 뽑아 들고 자객들과 실시간·반턴제 무공 대결을 벌이는 필드",
+              "momentTag": "2막 · 명장면"
+            }
+          ]
+        },
+        {
+          "sceneId": "boss",
+          "sceneType": "보스전",
+          "sceneTitle": "중원 절정 고수들과의 사투 및 숙명의 강호 결전",
+          "nostalgiaNote": "강력한 내공을 뿜어내는 무림 최강 고수들을 상대로 비장의 절초를 주고받으며 격돌합니다.",
+          "frames": [
+            {
+              "id": "03",
+              "src": "./screenshots/cheollang-yeoljeon/03.webp",
+              "width": 638,
+              "height": 470,
+              "caption": "단풍이 흩날리는 숲길에서 백발·은발의 히로인 월하랑과 애틋한 한국어 대사를 주고받는 서정적인 명장면",
+              "momentTag": "3막 · 클라이맥스"
+            }
+          ]
+        },
+        {
+          "sceneId": "ending",
+          "sceneType": "엔딩",
+          "sceneTitle": "강호에 새겨진 천랑의 전설과 한국 패키지 시대의 여운",
+          "nostalgiaNote": "수많은 시련과 인연을 넘어 진정한 무인으로 거듭나며 2003년 국산 PC 패키지 명작의 대미를 장식합니다.",
+          "frames": [
+            {
+              "id": "04",
+              "src": "./screenshots/cheollang-yeoljeon/04.webp",
+              "width": 639,
+              "height": 468,
+              "caption": "푸른 검기(劍氣) 파동이 화면을 대각선으로 가르며 천랑의 비기를 각성해 숙적을 베어 넘기는 무협 클라이맥스",
               "momentTag": "4막 · 엔딩/후반"
             }
           ]

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BookMarked,
   BookOpen,
   BookOpenText,
   Camera,
@@ -19,6 +20,7 @@ import { MagazineStoryView } from './components/MagazineStoryView';
 import { MobileDockBar } from './components/MobileDockBar';
 import { SceneIndexPanel } from './components/SceneIndexPanel';
 import { ScreenshotStage } from './components/ScreenshotStage';
+import { StrategyHandbookView } from './components/StrategyHandbookView';
 import { useArchiveTheater } from './hooks/useArchiveTheater';
 import type {
   ArchiveData,
@@ -42,6 +44,13 @@ import {
   parseArchiveHash,
   shareOrCopyLink,
 } from './utils/deepLink';
+import {
+  getGameNicknames,
+  getMacroGenre,
+  matchesCurationTheme,
+  textMatchesQuery,
+  type CurationThemeId,
+} from './utils/genreCatalog';
 
 type SidebarTab = 'index' | 'editor';
 
@@ -49,8 +58,9 @@ const SHORTCUT_ITEMS: Array<{ key: string; desc: string }> = [
   { key: '← / →', desc: '이전 / 다음 원작 스크린샷 전환' },
   { key: '↑ / ↓', desc: '이전 / 다음 명작 게임으로 이동' },
   { key: '1 ~ 4', desc: '현재 작품의 1막(오프닝)~4막(엔딩) 즉시 점프' },
+  { key: 'R', desc: '랜덤 명작 소환 (아직 안 본 작품 우선)' },
   { key: 'Space', desc: '자동 화보 정주행 시작 / 일시정지' },
-  { key: 'M', desc: '감상 모드 순환 (정주행 극장 · 잡지 특집호 · 전체 화보)' },
+  { key: 'M', desc: '감상 모드 순환 (정주행 극장 · 잡지 특집호 · 도감 · 부록 공략집)' },
   { key: 'F', desc: '전체화면 확대 라이트박스 열기 / 닫기' },
   { key: 'C / P', desc: 'CRT 브라운관 스캔라인 / 2D 도트 선명화 토글' },
   { key: 'S', desc: '현재 장면을 내 추억 스크랩북에 저장 / 해제' },
@@ -68,6 +78,7 @@ export function App() {
   });
   const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
   const [selectedGenre, setSelectedGenre] = useState<string>('all');
+  const [selectedTheme, setSelectedTheme] = useState<CurationThemeId>('all');
   const [selectedSceneType, setSelectedSceneType] = useState<SceneType | 'all'>('all');
   const [favoritesOnly, setFavoritesOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -130,8 +141,6 @@ export function App() {
     [allGames],
   );
 
-  const genres = useMemo(() => Array.from(new Set(allGames.map((g) => g.genre))), [allGames]);
-
   const viewedSet = useMemo(
     () => new Set(userState.viewedFrameKeys),
     [userState.viewedFrameKeys],
@@ -151,26 +160,59 @@ export function App() {
     [allGames],
   );
 
-  // 연도·장르·장면 유형·검색어·스크랩북 조건에 맞는 1차원 정주행 프레임 시퀀스 생성
+  // 연도·대분류 장르·테마 큐레이션·장면 유형·약칭/띄어쓰기 무관 검색어·스크랩북 조건에 맞는 1차원 정주행 시퀀스 생성
   const { filteredGames, flatFrames } = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const query = searchQuery.trim();
+    const qNorm = query.toLowerCase().replace(/[\s\-_:·.,!?'"+/()[\]]+/g, '');
+    // '카스' 검색 시 '루카스아츠(LucasArts)'가 오탐 매칭되는 현상을 막기 위해, 등록된 약칭과 정확히 일치하는 작품이 있으면 약칭·제목·키워드 일치를 우선 적용
+    const hasExactNicknameTarget =
+      qNorm.length >= 2 &&
+      allGames.some((g) =>
+        getGameNicknames(g.gameId).some(
+          (nn) => nn.toLowerCase().replace(/[\s\-_:·.,!?'"+/()[\]]+/g, '') === qNorm,
+        ),
+      );
+
     const matchedGames = [];
     const list: FlatFrameItem[] = [];
 
     for (let gIdx = 0; gIdx < allGames.length; gIdx += 1) {
       const game = allGames[gIdx];
       if (selectedYear !== 'all' && game.year !== selectedYear) continue;
-      if (selectedGenre !== 'all' && game.genre !== selectedGenre) continue;
+      if (
+        selectedGenre !== 'all' &&
+        getMacroGenre(game.genre) !== selectedGenre &&
+        game.genre !== selectedGenre
+      ) {
+        continue;
+      }
+      if (!matchesCurationTheme(game, selectedTheme)) continue;
 
-      const gameMatchesQuery =
-        !query ||
-        game.title.toLowerCase().includes(query) ||
-        (game.originalTitle?.toLowerCase().includes(query) ?? false) ||
-        game.genre.toLowerCase().includes(query) ||
-        String(game.year).includes(query) ||
-        game.dossier.developer.toLowerCase().includes(query) ||
-        game.dossier.keywords.some((kw) => kw.toLowerCase().includes(query)) ||
-        game.dossier.magazineTips.some((tip) => tip.toLowerCase().includes(query));
+      const nicknames = getGameNicknames(game.gameId);
+      const exactNicknameHit =
+        qNorm.length >= 2 &&
+        nicknames.some(
+          (nn) => nn.toLowerCase().replace(/[\s\-_:·.,!?'"+/()[\]]+/g, '') === qNorm,
+        );
+
+      const gameMatchesQuery = !query
+        ? true
+        : hasExactNicknameTarget
+          ? exactNicknameHit ||
+            game.title.toLowerCase().replace(/[\s\-_:·.,!?'"+/()[\]]+/g, '').startsWith(qNorm) ||
+            game.dossier.keywords.some(
+              (kw) => kw.toLowerCase().replace(/[\s\-_:·.,!?'"+/()[\]]+/g, '') === qNorm,
+            )
+          : textMatchesQuery(game.title, query) ||
+            textMatchesQuery(game.originalTitle, query) ||
+            textMatchesQuery(game.genre, query) ||
+            textMatchesQuery(getMacroGenre(game.genre), query) ||
+            String(game.year).includes(query) ||
+            textMatchesQuery(game.dossier.developer, query) ||
+            textMatchesQuery(game.dossier.publisher, query) ||
+            game.dossier.keywords.some((kw) => textMatchesQuery(kw, query)) ||
+            nicknames.some((nn) => textMatchesQuery(nn, query)) ||
+            game.dossier.magazineTips.some((tip) => textMatchesQuery(tip, query));
 
       const gameFramesTemp: Array<{
         sceneIndex: number;
@@ -183,17 +225,19 @@ export function App() {
         if (selectedSceneType !== 'all' && scene.sceneType !== selectedSceneType) return;
         const sceneMatchesQuery =
           gameMatchesQuery ||
-          scene.sceneTitle.toLowerCase().includes(query) ||
-          scene.nostalgiaNote.toLowerCase().includes(query) ||
-          scene.sceneType.includes(query);
+          (!hasExactNicknameTarget &&
+            (textMatchesQuery(scene.sceneTitle, query) ||
+              textMatchesQuery(scene.nostalgiaNote, query) ||
+              textMatchesQuery(scene.sceneType, query)));
 
         scene.frames.forEach((frame, fIdx) => {
           const frameKey = `${game.gameId}::${scene.sceneId}::${frame.id}`;
           if (favoritesOnly && !favoriteSet.has(frameKey)) return;
           const frameMatchesQuery =
             sceneMatchesQuery ||
-            frame.caption.toLowerCase().includes(query) ||
-            (frame.momentTag?.toLowerCase().includes(query) ?? false);
+            (!hasExactNicknameTarget &&
+              (textMatchesQuery(frame.caption, query) ||
+                textMatchesQuery(frame.momentTag, query)));
           if (!frameMatchesQuery) return;
 
           gameFramesTemp.push({
@@ -232,6 +276,7 @@ export function App() {
     allGames,
     selectedYear,
     selectedGenre,
+    selectedTheme,
     selectedSceneType,
     favoritesOnly,
     favoriteSet,
@@ -393,9 +438,47 @@ export function App() {
 
   const cycleViewMode = useCallback(() => {
     setViewMode((prev) =>
-      prev === 'theater' ? 'magazine' : prev === 'magazine' ? 'gallery' : 'theater',
+      prev === 'theater'
+        ? 'magazine'
+        : prev === 'magazine'
+          ? 'gallery'
+          : prev === 'gallery'
+            ? 'handbook'
+            : 'theater',
     );
   }, []);
+
+  const randomToastHandlerRef = useRef<((msg: string) => void) | null>(null);
+
+  const handleRandomGame = useCallback(() => {
+    if (filteredGames.length === 0) return;
+    const currentGid = activeItem?.game.gameId ?? null;
+    const candidates =
+      filteredGames.length > 1
+        ? filteredGames.filter((g) => g.gameId !== currentGid)
+        : filteredGames;
+
+    // 아직 한 장도 보지 않은 작품을 우선 추천
+    const unviewedGames = candidates.filter((g) =>
+      g.scenes.every((sc) =>
+        sc.frames.every((fr) => !viewedSet.has(`${g.gameId}::${sc.sceneId}::${fr.id}`)),
+      ),
+    );
+    const pool = unviewedGames.length > 0 ? unviewedGames : candidates;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    if (!picked) return;
+
+    const nextIdx = flatFrames.findIndex((f) => f.game.gameId === picked.gameId);
+    if (nextIdx !== -1) {
+      handleActiveIndexChange(nextIdx);
+      if (viewMode === 'gallery' || viewMode === 'handbook') {
+        setViewMode('theater');
+      }
+      randomToastHandlerRef.current?.(
+        `랜덤 추억 소환: [${picked.year}] ${picked.title} (${picked.genre})`,
+      );
+    }
+  }, [activeItem?.game.gameId, filteredGames, flatFrames, handleActiveIndexChange, viewMode, viewedSet]);
 
   const theater = useArchiveTheater({
     flatFrames,
@@ -417,7 +500,15 @@ export function App() {
     onToggleFavoriteCurrent: toggleFavoriteCurrent,
     onCycleViewMode: cycleViewMode,
     onToggleShortcutHelp: () => setIsShortcutHelpOpen((prev) => !prev),
+    onRandomGame: handleRandomGame,
   });
+
+  useEffect(() => {
+    randomToastHandlerRef.current = (msg: string) => {
+      theater.stopSlideshow();
+      theater.pushToast('info', msg);
+    };
+  }, [theater]);
 
   const handleShareItem = useCallback(
     async (item: FlatFrameItem) => {
@@ -445,18 +536,19 @@ export function App() {
   const handleResetFilters = () => {
     setSelectedYear('all');
     setSelectedGenre('all');
+    setSelectedTheme('all');
     setSelectedSceneType('all');
     setFavoritesOnly(false);
     setSearchQuery('');
     setActiveFlatIndex(0);
   };
 
-  // 타임라인에서 작품을 눌렀을 때: 잡지 특집호 모드면 특집호 유지, 갤러리면 극장으로 자연스럽게 전환
+  // 타임라인에서 작품을 눌렀을 때: 잡지 특집호 모드면 특집호 유지, 도감/부록이면 극장으로 자연스럽게 전환
   const handleSelectGame = (gameId: string) => {
     const idx = flatFrames.findIndex((f) => f.game.gameId === gameId);
     if (idx !== -1) {
       theater.goToFrame(idx);
-      if (viewMode === 'gallery') {
+      if (viewMode === 'gallery' || viewMode === 'handbook') {
         setViewMode('theater');
       }
     }
@@ -517,7 +609,7 @@ export function App() {
                   ISSUE 1996—2003
                 </span>
                 <span>·</span>
-                <span>한국 PC 게임 잡지 화보 아카이브</span>
+                <span>한국 PC 게임 잡지 화보 & 공략 아카이브</span>
               </div>
               <h1 className="font-editorial mt-1 break-keep text-lg font-black tracking-tight text-[#f2ece1] sm:text-2xl lg:text-3xl">
                 1996~2003 명작 게임 원작 스크린샷 화보집
@@ -540,11 +632,11 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start">
-            {/* 3가지 감상 모드 전환: 정주행 극장 · 잡지 특집호 · 전체 화보 */}
+            {/* 4가지 감상 모드 전환: 정주행 극장 · 잡지 특집호 · 도감/화보 · 별책부록 공략집 */}
             <div
               role="tablist"
               aria-label="감상 모드 선택"
-              className="inline-flex rounded-md border border-[#342f28] bg-[#1b1915] p-0.5 text-xs"
+              className="grid w-full grid-cols-4 rounded-md border border-[#342f28] bg-[#1b1915] p-0.5 text-xs sm:inline-flex sm:w-auto"
             >
               <button
                 id="mode-theater"
@@ -552,14 +644,15 @@ export function App() {
                 aria-selected={viewMode === 'theater'}
                 type="button"
                 onClick={() => setViewMode('theater')}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold transition-colors sm:px-3 ${
+                className={`inline-flex items-center justify-center gap-1 rounded px-2 py-1.5 font-semibold transition-colors sm:gap-1.5 sm:px-3 ${
                   viewMode === 'theater'
                     ? 'bg-[#c94a2f] text-white'
                     : 'text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
-                <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>정주행 극장</span>
+                <Film className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">극장</span>
+                <span className="hidden sm:inline">정주행 극장</span>
               </button>
 
               <button
@@ -571,14 +664,15 @@ export function App() {
                   theater.stopSlideshow();
                   setViewMode('magazine');
                 }}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold transition-colors sm:px-3 ${
+                className={`inline-flex items-center justify-center gap-1 rounded px-2 py-1.5 font-semibold transition-colors sm:gap-1.5 sm:px-3 ${
                   viewMode === 'magazine'
                     ? 'bg-[#c94a2f] text-white'
                     : 'text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
-                <BookOpenText className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>잡지 특집호</span>
+                <BookOpenText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">특집호</span>
+                <span className="hidden sm:inline">잡지 특집호</span>
               </button>
 
               <button
@@ -590,14 +684,35 @@ export function App() {
                   theater.stopSlideshow();
                   setViewMode('gallery');
                 }}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-semibold transition-colors sm:px-3 ${
+                className={`inline-flex items-center justify-center gap-1 rounded px-2 py-1.5 font-semibold transition-colors sm:gap-1.5 sm:px-3 ${
                   viewMode === 'gallery'
                     ? 'bg-[#c94a2f] text-white'
                     : 'text-[#c5bba9] hover:text-[#f2ece1]'
                 }`}
               >
-                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>도감 · 화보</span>
+                <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">도감</span>
+                <span className="hidden sm:inline">도감 · 화보</span>
+              </button>
+
+              <button
+                id="mode-handbook"
+                role="tab"
+                aria-selected={viewMode === 'handbook'}
+                type="button"
+                onClick={() => {
+                  theater.stopSlideshow();
+                  setViewMode('handbook');
+                }}
+                className={`inline-flex items-center justify-center gap-1 rounded px-2 py-1.5 font-semibold transition-colors sm:gap-1.5 sm:px-3 ${
+                  viewMode === 'handbook'
+                    ? 'bg-[#c94a2f] text-white'
+                    : 'text-[#c5bba9] hover:text-[#f2ece1]'
+                }`}
+              >
+                <BookMarked className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">공략집</span>
+                <span className="hidden sm:inline">부록 공략집</span>
               </button>
             </div>
 
@@ -639,7 +754,7 @@ export function App() {
         </div>
       </header>
 
-      {/* 비-극장 모드(잡지 특집호/갤러리)에서의 공유 완료 등 글로벌 토스트 표시 */}
+      {/* 비-극장 모드(잡지 특집호/도감/공략집)에서의 공유 완료 등 글로벌 토스트 표시 */}
       {viewMode !== 'theater' && theater.toasts.length > 0 && (
         <div
           aria-live="polite"
@@ -674,14 +789,14 @@ export function App() {
           </div>
         )}
 
-        {/* 1996→2003 연대기 타임라인 및 접이식 필터·검색 바 */}
+        {/* 1996→2003 연대기 타임라인, 테마 큐레이션, 랜덤 명작 및 통합 필터·검색 바 */}
         <ChronologyTimeline
           allGames={allGames}
           filteredGames={filteredGames}
           years={years}
-          genres={genres}
           selectedYear={selectedYear}
           selectedGenre={selectedGenre}
+          selectedTheme={selectedTheme}
           selectedSceneType={selectedSceneType}
           favoritesOnly={favoritesOnly}
           favoriteCount={favoriteSet.size}
@@ -694,6 +809,10 @@ export function App() {
           }}
           onSelectGenre={(g) => {
             setSelectedGenre(g);
+            setActiveFlatIndex(0);
+          }}
+          onSelectTheme={(th) => {
+            setSelectedTheme(th);
             setActiveFlatIndex(0);
           }}
           onSelectSceneType={(st) => {
@@ -710,12 +829,30 @@ export function App() {
           }}
           onResetFilters={handleResetFilters}
           onSelectGame={handleSelectGame}
+          onRandomGame={handleRandomGame}
         />
 
         {/* 메인 콘텐츠 영역 */}
-        {viewMode === 'gallery' ? (
+        {viewMode === 'handbook' ? (
+          <StrategyHandbookView
+            filteredGames={filteredGames}
+            activeGameId={activeItem?.game.gameId ?? null}
+            onSelectGameInTheater={(gid) => {
+              const idx = flatFrames.findIndex((f) => f.game.gameId === gid);
+              if (idx !== -1) handleSelectInTheater(idx);
+            }}
+            onSelectGameInMagazine={(gid) => {
+              const idx = flatFrames.findIndex((f) => f.game.gameId === gid);
+              if (idx !== -1) theater.goToFrame(idx);
+              theater.stopSlideshow();
+              setViewMode('magazine');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onResetFilters={handleResetFilters}
+          />
+        ) : viewMode === 'gallery' ? (
           <GalleryGridView
-            key={`${selectedYear}-${selectedGenre}-${selectedSceneType}-${favoritesOnly}-${searchQuery}`}
+            key={`${selectedYear}-${selectedGenre}-${selectedTheme}-${selectedSceneType}-${favoritesOnly}-${searchQuery}`}
             filteredGames={filteredGames}
             flatFrames={flatFrames}
             activeGameId={activeItem?.game.gameId ?? null}
@@ -800,6 +937,11 @@ export function App() {
                 setViewMode('magazine');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onOpenHandbook={() => {
+                theater.stopSlideshow();
+                setViewMode('handbook');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               onOpenLightbox={() => setIsLightboxOpen(true)}
               onDismissToast={theater.dismissToast}
             />
@@ -869,7 +1011,7 @@ export function App() {
       <footer className="mt-8 border-t border-[#26221d] bg-[#12100e] py-5">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 text-xs text-[#9b9182] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            1996~2003 명작 PC 게임 원작 스크린샷 화보 아카이브 · 외부 영상 버퍼링 없이 원작 오리지널 화면만 엄선해 제공합니다.
+            1996~2003 명작 PC 게임 원작 스크린샷 화보 & 공략 아카이브 · 외부 영상 버퍼링 없이 원작 오리지널 화면만 엄선해 제공합니다.
           </p>
           <p className="font-mono-code">
             로컬 WebP 정적 호스팅 · 원본 4:3 비율 보존 · 모바일/데스크톱 최적화
@@ -893,7 +1035,7 @@ export function App() {
         />
       )}
 
-      {/* 모바일 전용 12편·48막 빠른 이동 바텀시트 드로어 */}
+      {/* 모바일 전용 전 작품·4막 빠른 이동 바텀시트 드로어 */}
       {isMobileIndexOpen && (
         <div
           id="mobile-index-drawer"

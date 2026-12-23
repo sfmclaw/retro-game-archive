@@ -17,6 +17,7 @@ interface UseArchiveTheaterOptions {
   onToggleFavoriteCurrent: () => void;
   onCycleViewMode: () => void;
   onToggleShortcutHelp: () => void;
+  onRandomGame?: () => void;
 }
 
 export interface UseArchiveTheaterResult {
@@ -56,6 +57,7 @@ export function useArchiveTheater({
   onToggleFavoriteCurrent,
   onCycleViewMode,
   onToggleShortcutHelp,
+  onRandomGame,
 }: UseArchiveTheaterOptions): UseArchiveTheaterResult {
   const [isSlideshowPlaying, setIsSlideshowPlaying] = useState(false);
   const [slideshowProgress, setSlideshowProgress] = useState(0);
@@ -327,6 +329,9 @@ export function useArchiveTheater({
       } else if (e.key.toLowerCase() === 'm' && !isLightboxOpen) {
         e.preventDefault();
         onCycleViewMode();
+      } else if (e.key.toLowerCase() === 'r' && !isLightboxOpen && onRandomGame) {
+        e.preventDefault();
+        onRandomGame();
       }
     };
 
@@ -342,6 +347,7 @@ export function useArchiveTheater({
     isModalOverlayOpen,
     onCloseOverlays,
     onCycleViewMode,
+    onRandomGame,
     onToggleCrt,
     onToggleFavoriteCurrent,
     onToggleLightbox,

@@ -6,7 +6,7 @@ export interface ArchiveDeepLinkState {
   mode?: ViewMode;
 }
 
-const VALID_MODES: ViewMode[] = ['theater', 'magazine', 'gallery'];
+const VALID_MODES: ViewMode[] = ['theater', 'magazine', 'gallery', 'handbook'];
 
 /**
  * URL 해시(#game=genesis-2&frame=03&mode=theater)에서 감상 위치 상태를 파싱합니다.
@@ -27,7 +27,7 @@ export function parseArchiveHash(hash: string): ArchiveDeepLinkState {
 export function buildArchiveHash({ gameId, frameId, mode }: ArchiveDeepLinkState): string {
   const params = new URLSearchParams();
   if (gameId) params.set('game', gameId);
-  if (frameId && mode !== 'magazine') params.set('frame', frameId);
+  if (frameId && mode !== 'magazine' && mode !== 'handbook') params.set('frame', frameId);
   if (mode && mode !== 'theater') params.set('mode', mode);
   const serialized = params.toString();
   return serialized ? `#${serialized}` : '';

@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Grid2x2,
+  Lightbulb,
   Monitor,
   Pause,
   Play,
@@ -14,6 +15,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { FlatFrameItem } from '../types/archive';
+import { TipBodyWithCopyChips } from './MagazineTipsBox';
 
 interface LightboxModalProps {
   item: FlatFrameItem;
@@ -61,6 +63,7 @@ export function LightboxModal({
   });
   const [showChrome, setShowChrome] = useState(true);
   const [showNote, setShowNote] = useState(false);
+  const [showTips, setShowTips] = useState(false);
 
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -357,13 +360,33 @@ export function LightboxModal({
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-2 text-[11px] text-[#9b9182]">
                 <button
+                  id="lightbox-toggle-note"
                   type="button"
                   onClick={() => setShowNote((prev) => !prev)}
-                  className="inline-flex items-center gap-1 rounded border border-[#332e27] bg-[#1b1814] px-2 py-1 text-[11px] text-[#dfd8cb] hover:border-[#d49b35]"
+                  className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] ${
+                    showNote
+                      ? 'border-[#d49b35] bg-[#2a2215] text-[#f3ca78]'
+                      : 'border-[#332e27] bg-[#1b1814] text-[#dfd8cb] hover:border-[#d49b35]'
+                  }`}
                 >
                   <BookOpen className="h-3 w-3 text-[#d49b35]" aria-hidden="true" />
                   <span>{showNote ? '해설 접기' : '추억 해설'}</span>
                 </button>
+                {item.game.dossier.magazineTips.length > 0 && (
+                  <button
+                    id="lightbox-toggle-tips"
+                    type="button"
+                    onClick={() => setShowTips((prev) => !prev)}
+                    className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] ${
+                      showTips
+                        ? 'border-[#d49b35] bg-[#2a2215] text-[#f3ca78]'
+                        : 'border-[#332e27] bg-[#1b1814] text-[#dfd8cb] hover:border-[#d49b35]'
+                    }`}
+                  >
+                    <Lightbulb className="h-3 w-3 text-[#f3ca78]" aria-hidden="true" />
+                    <span>{showTips ? '공략 접기' : '공략 팁'}</span>
+                  </button>
+                )}
                 <span className="font-mono-code">
                   {item.frame.width}×{item.frame.height}
                 </span>
@@ -378,6 +401,27 @@ export function LightboxModal({
               <p className="rounded border border-[#28231d] bg-[#161310] px-3 py-2 text-xs leading-6 text-[#cfc6b7]">
                 {item.scene.nostalgiaNote}
               </p>
+            )}
+
+            {showTips && item.game.dossier.magazineTips.length > 0 && (
+              <ul
+                id="lightbox-tips-panel"
+                className="flex flex-col gap-1.5 rounded border border-[#d49b35]/35 bg-[#18140e] px-3 py-2.5 text-xs text-[#e2dacb]"
+              >
+                {item.game.dossier.magazineTips.map((rawTip, idx) => {
+                  const m = rawTip.match(/^\[([^\]]+)\]\s*(.*)$/);
+                  const tag = m ? m[1] : `TIP ${idx + 1}`;
+                  const body = m ? m[2] : rawTip;
+                  return (
+                    <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                      <span className="font-mono-code mt-0.5 shrink-0 rounded border border-[#d49b35]/40 bg-[#2a2214] px-1.5 py-0.5 text-[10px] font-bold text-[#f3ca78]">
+                        {tag}
+                      </span>
+                      <TipBodyWithCopyChips text={body} />
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </div>
         </div>

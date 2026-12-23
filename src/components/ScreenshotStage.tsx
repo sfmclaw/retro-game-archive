@@ -62,6 +62,7 @@ interface ScreenshotStageProps {
   onToggleFavorite: (frameKey: string) => void;
   onShareCurrent: () => void;
   onSwitchToMagazine: () => void;
+  onOpenHandbook?: () => void;
   onOpenLightbox: () => void;
   onDismissToast: (id: number) => void;
 }
@@ -111,6 +112,7 @@ export function ScreenshotStage({
   onToggleFavorite,
   onShareCurrent,
   onSwitchToMagazine,
+  onOpenHandbook,
   onOpenLightbox,
   onDismissToast,
 }: ScreenshotStageProps) {
@@ -490,21 +492,9 @@ export function ScreenshotStage({
               {activeItem.scene.nostalgiaNote}
             </p>
           </div>
-
-          {/* 게임 잡지 편집부 공략 팁 · 비기 노트 */}
-          {activeItem.game.dossier.magazineTips.length > 0 && (
-            <div className="mt-3">
-              <MagazineTipsBox
-                id="stage-magazine-tips"
-                gameTitle={activeItem.game.title}
-                tips={activeItem.game.dossier.magazineTips}
-                compact
-              />
-            </div>
-          )}
         </div>
 
-        {/* 필름스트립 썸네일 레일 (현재 게임의 모든 원작 스크린샷 한눈에 점프) */}
+        {/* 필름스트립 썸네일 레일 (모바일에서도 스크롤 없이 현재 게임의 4막 장면을 즉시 점프) */}
         <div className="border-b border-[#2e2a24] bg-[#12100e] px-3 py-2.5 sm:px-4">
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-[#9b9182]">
             <span className="font-mono-code min-w-0 truncate tracking-wide">
@@ -569,6 +559,19 @@ export function ScreenshotStage({
             })}
           </div>
         </div>
+
+        {/* 게임 잡지 편집부 공략 팁 · 비기 노트 (원탭 치트 복사 및 별책부록 전체 연결) */}
+        {activeItem.game.dossier.magazineTips.length > 0 && (
+          <div className="border-b border-[#2e2a24] bg-[#151310] px-3 py-2.5 sm:px-4 sm:py-3">
+            <MagazineTipsBox
+              id="stage-magazine-tips"
+              gameTitle={activeItem.game.title}
+              tips={activeItem.game.dossier.magazineTips}
+              compact
+              onOpenHandbook={onOpenHandbook}
+            />
+          </div>
+        )}
 
         {/* 정주행 컨트롤 & 화면 효과 바 (모바일에서는 하단 독 바와 중복되는 버튼을 숨겨 간결화) */}
         <div className="flex flex-col gap-2.5 bg-[#181613] px-3.5 py-3 sm:px-4">

@@ -3,7 +3,7 @@
 
 export type SceneType = '오프닝' | '명장면' | '보스전' | '엔딩';
 
-export type ViewMode = 'theater' | 'magazine' | 'gallery';
+export type ViewMode = 'theater' | 'magazine' | 'gallery' | 'handbook';
 
 export type SlideshowIntervalSec = 3 | 5 | 8 | 12;
 
@@ -61,6 +61,8 @@ export interface ArchiveGameEntry {
   year: number;
   platform: string;
   genre: string;
+  /** 한국 게이머 테마 큐레이션 태그 (예: "korean-dev", "pcbang-legend", "magazine-korean") */
+  curationTags?: string[];
   /** 대표 썸네일 이미지 경로 */
   coverImage: string;
   dossier: GameDossier;

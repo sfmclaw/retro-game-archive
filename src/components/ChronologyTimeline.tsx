@@ -1,14 +1,33 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Compass, Filter, Search, Star, X } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  Dices,
+  Filter,
+  Search,
+  Sparkles,
+  Star,
+  X,
+} from 'lucide-react';
 import type { ArchiveGameEntry, SceneType } from '../types/archive';
+import {
+  CURATION_THEMES,
+  getMacroGenre,
+  MACRO_GENRE_ORDER,
+  matchesCurationTheme,
+  type CurationThemeId,
+  type MacroGenre,
+} from '../utils/genreCatalog';
 
 interface ChronologyTimelineProps {
   allGames: ArchiveGameEntry[];
   filteredGames: ArchiveGameEntry[];
   years: number[];
-  genres: string[];
   selectedYear: number | 'all';
   selectedGenre: string;
+  selectedTheme: CurationThemeId;
   selectedSceneType: SceneType | 'all';
   favoritesOnly: boolean;
   favoriteCount: number;
@@ -17,27 +36,27 @@ interface ChronologyTimelineProps {
   viewedFrameKeys: Set<string>;
   onSelectYear: (year: number | 'all') => void;
   onSelectGenre: (genre: string) => void;
+  onSelectTheme: (theme: CurationThemeId) => void;
   onSelectSceneType: (sceneType: SceneType | 'all') => void;
   onToggleFavoritesOnly: () => void;
   onChangeSearchQuery: (query: string) => void;
   onResetFilters: () => void;
   onSelectGame: (gameId: string) => void;
+  onRandomGame: () => void;
 }
 
 const SCENE_TYPES: SceneType[] = ['오프닝', '명장면', '보스전', '엔딩'];
 
 /**
- * 1996→2003 연대기 작품 썸네일 타임라인, 빠른 작품 점프 및 접이식 필터·검색 바.
- * 100편 규모에서도 원하는 연도·작품으로 1초 만에 이동할 수 있도록 연도별 편수 표기,
- * 빠른 작품 선택 드롭다운, 활성 작품 자동 중앙 스크롤을 지원합니다.
+ * 1996→2003 연대기 작품 썸네일 타임라인, 테마 큐레이션, 랜덤 명작 소환 및 통합 대분류 필터·검색 바.
  */
 export function ChronologyTimeline({
   allGames,
   filteredGames,
   years,
-  genres,
   selectedYear,
   selectedGenre,
+  selectedTheme,
   selectedSceneType,
   favoritesOnly,
   favoriteCount,
@@ -46,11 +65,13 @@ export function ChronologyTimeline({
   viewedFrameKeys,
   onSelectYear,
   onSelectGenre,
+  onSelectTheme,
   onSelectSceneType,
   onToggleFavoritesOnly,
   onChangeSearchQuery,
   onResetFilters,
   onSelectGame,
+  onRandomGame,
 }: ChronologyTimelineProps) {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const activeCardRef = useRef<HTMLButtonElement | null>(null);
@@ -59,6 +80,31 @@ export function ChronologyTimeline({
     const map = new Map<number, number>();
     for (const g of allGames) {
       map.set(g.year, (map.get(g.year) ?? 0) + 1);
+    }
+    return map;
+  }, [allGames]);
+
+  const macroGenresWithCounts = useMemo(() => {
+    const counts = new Map<MacroGenre, number>();
+    for (const g of allGames) {
+      const mg = getMacroGenre(g.genre);
+      counts.set(mg, (counts.get(mg) ?? 0) + 1);
+    }
+    return MACRO_GENRE_ORDER.filter((mg) => (counts.get(mg) ?? 0) > 0).map((mg) => ({
+      genre: mg,
+      count: counts.get(mg) ?? 0,
+    }));
+  }, [allGames]);
+
+  const themeCounts = useMemo(() => {
+    const map = new Map<CurationThemeId, number>();
+    for (const t of CURATION_THEMES) {
+      map.set(
+        t.id,
+        t.id === 'all'
+          ? allGames.length
+          : allGames.filter((g) => matchesCurationTheme(g, t.id)).length,
+      );
     }
     return map;
   }, [allGames]);
@@ -76,6 +122,7 @@ export function ChronologyTimeline({
   const activeFilterCount =
     (selectedYear !== 'all' ? 1 : 0) +
     (selectedGenre !== 'all' ? 1 : 0) +
+    (selectedTheme !== 'all' ? 1 : 0) +
     (selectedSceneType !== 'all' ? 1 : 0) +
     (favoritesOnly ? 1 : 0) +
     (searchQuery.trim() ? 1 : 0);
@@ -85,9 +132,9 @@ export function ChronologyTimeline({
       aria-label="1996~2003 명작 게임 연대기 타임라인 및 필터"
       className="archive-sheet rounded-lg p-3 sm:p-4"
     >
-      {/* 상단 필터 토글(모바일) + 빠른 작품 점프 + 스크랩북 바 */}
+      {/* 상단 필터 토글(모바일) + 빠른 작품 점프 + 랜덤 명작 + 스크랩북 바 */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             id="btn-toggle-filters"
             type="button"
@@ -95,7 +142,7 @@ export function ChronologyTimeline({
             className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#3a332a] bg-[#211e19] px-2.5 py-1.5 text-xs font-medium text-[#efe8dc] hover:bg-[#2b2620] md:hidden"
           >
             <Filter className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
-            <span>필터 · 검색</span>
+            <span>필터·검색</span>
             {activeFilterCount > 0 && (
               <span className="font-mono-code rounded bg-[#c94a2f] px-1.5 py-0.5 text-[10px] font-semibold text-white">
                 {activeFilterCount}
@@ -108,14 +155,17 @@ export function ChronologyTimeline({
             )}
           </button>
 
-          <span className="font-mono-code hidden text-[11px] tracking-wider text-[#82796b] lg:inline">
+          <span className="font-mono-code hidden text-[11px] tracking-wider text-[#82796b] xl:inline">
             CHRONOLOGY // 1996 → 2003 ({filteredGames.length}/{allGames.length}편)
           </span>
 
-          {/* 100편 규모 작품 즉시 점프 드롭다운 (모바일·데스크톱 공통) */}
+          {/* 전 작품 즉시 점프 드롭다운 (모바일·데스크톱 공통) */}
           {filteredGames.length > 0 && (
             <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:max-w-xs">
-              <Compass className="hidden h-3.5 w-3.5 shrink-0 text-[#d49b35] sm:block" aria-hidden="true" />
+              <Compass
+                className="hidden h-3.5 w-3.5 shrink-0 text-[#d49b35] sm:block"
+                aria-hidden="true"
+              />
               <label htmlFor="timeline-quick-jump" className="sr-only">
                 작품 빠른 이동
               </label>
@@ -141,7 +191,20 @@ export function ChronologyTimeline({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            id="btn-random-game"
+            type="button"
+            onClick={onRandomGame}
+            disabled={filteredGames.length <= 1}
+            title="아직 안 본 명작을 우선으로 랜덤 소환 (단축키 R)"
+            className="inline-flex items-center gap-1 rounded-md border border-[#4a3c24] bg-[#241d12] px-2.5 py-1.5 text-xs font-semibold text-[#f3ca78] transition-colors hover:border-[#d49b35] hover:bg-[#2f2617] disabled:opacity-40"
+          >
+            <Dices className="h-3.5 w-3.5 text-[#d49b35]" aria-hidden="true" />
+            <span className="hidden sm:inline">랜덤 명작</span>
+            <span className="sm:hidden">랜덤</span>
+          </button>
+
           <button
             id="filter-favorites-toggle"
             type="button"
@@ -157,7 +220,7 @@ export function ChronologyTimeline({
               fill={favoritesOnly ? 'currentColor' : 'none'}
               aria-hidden="true"
             />
-            <span>스크랩북</span>
+            <span className="hidden sm:inline">스크랩북</span>
             <span className="font-mono-code text-[11px] opacity-80">{favoriteCount}</span>
           </button>
 
@@ -169,16 +232,51 @@ export function ChronologyTimeline({
               className="inline-flex items-center gap-1 rounded-md border border-[#3a332a] bg-[#211e19] px-2 py-1.5 text-xs text-[#b4aa99] hover:text-[#efe8dc]"
             >
               <X className="h-3 w-3" aria-hidden="true" />
-              <span className="hidden sm:inline">필터 초기화</span>
+              <span className="hidden sm:inline">초기화</span>
             </button>
           )}
         </div>
       </div>
 
+      {/* 한국 게이머 추억 테마 큐레이션 레일 (모바일·데스크톱 모두 즉시 원탭 전환 가능) */}
+      <div
+        role="group"
+        aria-label="한국 게이머 추억 테마 큐레이션"
+        className="archive-scroll mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1"
+      >
+        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#9b9182]">
+          <Sparkles className="h-3 w-3 text-[#d49b35]" aria-hidden="true" />
+          테마
+        </span>
+        {CURATION_THEMES.map((theme) => {
+          const isSelected = selectedTheme === theme.id;
+          return (
+            <button
+              key={theme.id}
+              id={`filter-theme-${theme.id}`}
+              type="button"
+              onClick={() => onSelectTheme(theme.id)}
+              title={theme.description}
+              className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                isSelected
+                  ? 'border-[#e05d42] bg-[#c94a2f] text-white'
+                  : 'border-[#302b24] bg-[#1b1814] text-[#c5bba9] hover:border-[#4b4338] hover:text-[#f2ece1]'
+              }`}
+            >
+              <span className="sm:hidden">{theme.shortLabel}</span>
+              <span className="hidden sm:inline">{theme.label}</span>{' '}
+              <span className="font-mono-code text-[10px] opacity-80">
+                ({themeCounts.get(theme.id) ?? 0})
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* 필터 상세 영역 (데스크톱 항상 표시, 모바일 접이식) */}
       <div
         className={`${
-          mobileFilterOpen ? 'mt-3 flex' : 'hidden md:mt-3 md:flex'
+          mobileFilterOpen ? 'mt-2.5 flex' : 'hidden md:mt-2.5 md:flex'
         } flex-col gap-2.5 border-t border-[#2a2620] pt-3`}
       >
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
@@ -209,14 +307,13 @@ export function ChronologyTimeline({
                     : 'bg-[#211e19] text-[#b4aa99] hover:bg-[#2a2620] hover:text-[#efe8dc]'
                 }`}
               >
-                {year}{' '}
-                <span className="opacity-75">({yearCounts.get(year) ?? 0})</span>
+                {year} <span className="opacity-75">({yearCounts.get(year) ?? 0})</span>
               </button>
             ))}
           </div>
 
-          {/* 검색창 (작품명·장면·게임팁·치트 통합 검색) */}
-          <div className="relative w-full lg:w-72">
+          {/* 검색창 (작품명·약칭·장면·게임팁·치트 통합 검색) */}
+          <div className="relative w-full lg:w-80">
             <Search
               className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#82796b]"
               aria-hidden="true"
@@ -226,7 +323,7 @@ export function ChronologyTimeline({
               type="search"
               value={searchQuery}
               onChange={(e) => onChangeSearchQuery(e.target.value)}
-              placeholder="작품명·장면·공략 팁 검색 (예: 흑태자, 치트)"
+              placeholder="작품명·약칭·공략·치트 검색 (예: 워3, 카스, 디2, 대항4)"
               aria-label="아카이브 검색"
               className="w-full rounded-md border border-[#332e27] bg-[#141210] py-1.5 pl-8 pr-3 text-xs text-[#efe8dc] placeholder-[#6e6659] focus:border-[#d49b35] focus:outline-none"
             />
@@ -234,7 +331,7 @@ export function ChronologyTimeline({
         </div>
 
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-          {/* 장르 필터 */}
+          {/* 정돈된 대분류 장르 필터 (25개 파편화 장르 -> 11개 직관적 대분류 + 편수) */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-[11px] font-medium text-[#82796b]">장르</span>
             <button
@@ -249,7 +346,7 @@ export function ChronologyTimeline({
             >
               전체 장르
             </button>
-            {genres.map((genre) => (
+            {macroGenresWithCounts.map(({ genre, count }) => (
               <button
                 key={genre}
                 id={`filter-genre-${genre}`}
@@ -261,7 +358,8 @@ export function ChronologyTimeline({
                     : 'bg-[#211e19] text-[#b4aa99] hover:bg-[#2a2620] hover:text-[#efe8dc]'
                 }`}
               >
-                {genre}
+                {genre}{' '}
+                <span className="font-mono-code text-[10px] opacity-75">({count})</span>
               </button>
             ))}
           </div>
